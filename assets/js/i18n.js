@@ -93,7 +93,7 @@ window.PORTFOLIO_I18N = {
       'case.nav': 'Điều hướng dự án',
       'case.challenge': 'Thách thức',
       'case.contribution': 'Đóng góp',
-      'case.deliverables': 'Sản phẩm bàn giao',
+      'case.deliverables': 'Bàn giao',
       'case.outcomes': 'Kết quả',
       'case.challengeTitle': 'Điều cần làm rõ',
       'case.context': 'Bối cảnh',
