@@ -9,7 +9,7 @@ window.PORTFOLIO_DATA = {
     location: { en: 'Hanoi, Vietnam', vi: 'Hà Nội, Việt Nam' },
     languages: { en: 'Vietnamese · English', vi: 'Tiếng Việt · Tiếng Anh' },
     email: 'vantheduy2000@gmail.com',
-    summary: 'I turn complex workflows into clear, scalable digital products — connecting user experience, business requirements, and technical delivery.',
+    summary: 'Complex workflows turned into clear, scalable digital products, connecting user experience, business requirements, and technical delivery.',
     yearsProduct: '5+ years',
     yearsBA: '3+ years'
   },
@@ -22,11 +22,11 @@ window.PORTFOLIO_DATA = {
       title: { en: 'Requirements & Product', vi: 'Yêu cầu & sản phẩm' },
       icon: 'account_tree',
       statement: {
-        en: 'Use AI-assisted discovery to turn stakeholder input into PRDs, user stories, and acceptance criteria a team can review and approve.',
-        vi: 'Dùng AI hỗ trợ khám phá để biến ý kiến các bên liên quan thành PRD, user story và tiêu chí nghiệm thu mà đội có thể review và duyệt.'
+        en: 'AI-assisted discovery turns stakeholder input into PRDs, user stories, and acceptance criteria a team can review and approve.',
+        vi: 'Tìm hiểu nhu cầu cùng AI, rồi chuyển ý kiến các bên thành PRD, user story và tiêu chí nghiệm thu để đội rà soát và duyệt.'
       },
       skills: [
-        { en: 'AI-assisted discovery', vi: 'Khám phá có AI hỗ trợ' },
+        { en: 'AI-assisted discovery', vi: 'Tìm hiểu nhu cầu cùng AI' },
         { en: 'PRD & user stories', vi: 'PRD & user story' },
         'BRD / FRD / SRS',
         { en: 'Acceptance criteria', vi: 'Tiêu chí nghiệm thu' },
@@ -40,15 +40,15 @@ window.PORTFOLIO_DATA = {
       title: { en: 'UX & Product Design', vi: 'Thiết kế UX & sản phẩm' },
       icon: 'draw',
       statement: {
-        en: 'Move from flows to tested prototypes faster by pairing design judgment with AI-assisted exploration and prototyping.',
-        vi: 'Đi từ luồng tới prototype đã kiểm thử nhanh hơn, nhờ kết hợp phán đoán thiết kế với AI hỗ trợ khám phá và dựng prototype.'
+        en: 'Design judgment paired with AI-assisted exploration gets from flows to tested prototypes faster.',
+        vi: 'Kết hợp con mắt thiết kế với AI để thử nhanh nhiều phương án, đi từ user flow tới prototype đã kiểm thử trong thời gian ngắn hơn.'
       },
       skills: [
         { en: 'User flows', vi: 'User flow' },
-        { en: 'AI-assisted prototyping', vi: 'Prototype có AI hỗ trợ' },
+        { en: 'AI-assisted prototyping', vi: 'Dựng prototype cùng AI' },
         { en: 'Design systems', vi: 'Design system' },
         { en: 'Wireframes', vi: 'Wireframe' },
-        { en: 'Usability testing', vi: 'Kiểm thử khả dụng' },
+        { en: 'Usability testing', vi: 'Kiểm thử tính dễ dùng' },
         { en: 'Responsive design', vi: 'Thiết kế responsive' }
       ]
     },
@@ -58,11 +58,11 @@ window.PORTFOLIO_DATA = {
       title: { en: 'Solution & Systems', vi: 'Giải pháp & hệ thống' },
       icon: 'hub',
       statement: {
-        en: 'Define the workflows, API behavior, data, and dashboards a build depends on, written so people and AI tools work from the same spec.',
-        vi: 'Xác định quy trình, hành vi API, dữ liệu và dashboard mà việc xây dựng phụ thuộc vào, viết sao cho người và công cụ AI cùng làm từ một bản đặc tả.'
+        en: 'Workflows, API behavior, data, and dashboards are defined in one spec that both people and AI tools can work from.',
+        vi: 'Luồng hệ thống, API, dữ liệu và dashboard được mô tả trong cùng một bản đặc tả, để cả người lẫn công cụ AI đều làm việc từ đó.'
       },
       skills: [
-        { en: 'System workflows', vi: 'Quy trình hệ thống' },
+        { en: 'System workflows', vi: 'Luồng hệ thống' },
         { en: 'API integration', vi: 'Tích hợp API' },
         { en: 'Dashboard UX', vi: 'UX dashboard' },
         { en: 'SQL & data modeling', vi: 'SQL & mô hình dữ liệu' },
@@ -76,14 +76,14 @@ window.PORTFOLIO_DATA = {
       title: { en: 'Delivery with AI', vi: 'Triển khai cùng AI' },
       icon: 'psychology',
       statement: {
-        en: 'Carry specs into planning, UAT, and handoff, using AI tools for documentation and workflow automation with a person reviewing each step.',
-        vi: 'Đưa đặc tả vào lập kế hoạch, UAT và bàn giao, dùng công cụ AI cho tài liệu và tự động hoá quy trình, luôn có người review từng bước.'
+        en: 'Specs carry through to planning, UAT, and handoff, with AI tools handling documentation and automation and a person reviewing each step.',
+        vi: 'Đưa đặc tả vào lập kế hoạch, UAT và bàn giao. Công cụ AI lo phần tài liệu và tự động hoá, còn mỗi bước đều có người rà soát.'
       },
       skills: [
         { en: 'Workflow automation', vi: 'Tự động hoá quy trình' },
         { en: 'UAT support', vi: 'Hỗ trợ UAT' },
         'Prompt engineering',
-        { en: 'AI-assisted development', vi: 'Phát triển có AI hỗ trợ' },
+        { en: 'AI-assisted development', vi: 'Lập trình cùng AI' },
         { en: 'Agentic AI concepts', vi: 'Khái niệm Agentic AI' },
         { en: 'Frontend handoff', vi: 'Bàn giao cho frontend' }
       ]
@@ -104,12 +104,12 @@ window.PORTFOLIO_DATA = {
       },
       challenge: {
         en: 'Bring multiple high-density trading workflows into a coherent product experience while keeping business logic, interface behavior, and implementation aligned.',
-        vi: 'Đưa nhiều quy trình giao dịch mật độ thông tin cao về một trải nghiệm sản phẩm thống nhất, đồng thời giữ cho logic nghiệp vụ, hành vi giao diện và phần triển khai khớp nhau.'
+        vi: 'Đưa nhiều quy trình giao dịch dày đặc thông tin về một trải nghiệm sản phẩm thống nhất, đồng thời giữ cho logic nghiệp vụ, hành vi giao diện và phần triển khai khớp nhau.'
       },
       contributions: [
         {
           en: 'Defined requirements and end-to-end workflows across trading, wallet, transaction, reporting, and monitoring modules.',
-          vi: 'Xác định yêu cầu và quy trình đầu-cuối cho các module giao dịch, ví, lịch sử giao dịch, báo cáo và giám sát.'
+          vi: 'Xác định yêu cầu và quy trình từ đầu đến cuối cho các module giao dịch, ví, lịch sử giao dịch, báo cáo và giám sát.'
         },
         {
           en: 'Designed realtime dashboards, market monitoring, position tracking, and portfolio experiences for web platforms.',
@@ -130,7 +130,7 @@ window.PORTFOLIO_DATA = {
       ],
       deliverables: [
         { en: 'Requirement map', vi: 'Bản đồ yêu cầu' },
-        { en: 'End-to-end trading flows', vi: 'Luồng giao dịch đầu-cuối' },
+        { en: 'End-to-end trading flows', vi: 'Luồng giao dịch từ đầu đến cuối' },
         { en: 'Realtime dashboard UX', vi: 'UX dashboard thời gian thực' },
         { en: 'Design system', vi: 'Design system' },
         { en: 'Interaction specifications', vi: 'Đặc tả tương tác' },
@@ -147,12 +147,12 @@ window.PORTFOLIO_DATA = {
         },
         {
           en: 'Supported iterative validation through UAT and cross-functional review.',
-          vi: 'Hỗ trợ kiểm chứng lặp qua UAT và các buổi review liên phòng ban.'
+          vi: 'Hỗ trợ kiểm chứng qua nhiều vòng UAT và các buổi rà soát giữa các bộ phận.'
         }
       ],
       disclosure: {
-        en: 'Public CV summary. Product screens, metrics, and confidential implementation details are intentionally omitted.',
-        vi: 'Tóm tắt từ CV công khai. Màn hình sản phẩm, số liệu và chi tiết triển khai bảo mật được chủ động lược bỏ.'
+        en: 'Summary only. Product screens, metrics, and confidential implementation details are left out.',
+        vi: 'Chỉ là bản tóm tắt. Màn hình sản phẩm, số liệu và chi tiết triển khai thuộc diện bảo mật không được đưa lên.'
       }
     },
     {
@@ -215,8 +215,8 @@ window.PORTFOLIO_DATA = {
         }
       ],
       disclosure: {
-        en: 'Public CV summary. Operational screens and infrastructure-sensitive details are not shown.',
-        vi: 'Tóm tắt từ CV công khai. Không hiển thị màn hình vận hành và các chi tiết nhạy cảm về hạ tầng.'
+        en: 'Summary only. Operational screens and infrastructure-sensitive details are not shown.',
+        vi: 'Chỉ là bản tóm tắt. Màn hình vận hành và các chi tiết nhạy cảm về hạ tầng không được hiển thị.'
       }
     },
     {
@@ -281,7 +281,7 @@ window.PORTFOLIO_DATA = {
       ],
       disclosure: {
         en: 'Client names and operational details are grouped and generalized for privacy.',
-        vi: 'Tên khách hàng và chi tiết vận hành được gộp nhóm và khái quát hoá để bảo vệ quyền riêng tư.'
+        vi: 'Tên khách hàng và chi tiết vận hành được gộp lại và nói khái quát để bảo vệ quyền riêng tư.'
       }
     },
     {
@@ -340,8 +340,8 @@ window.PORTFOLIO_DATA = {
         }
       ],
       disclosure: {
-        en: 'Public CV summary. Vendor details and internal integration documentation are omitted.',
-        vi: 'Tóm tắt từ CV công khai. Thông tin nhà cung cấp và tài liệu tích hợp nội bộ được lược bỏ.'
+        en: 'Summary only. Vendor details and internal integration documentation are left out.',
+        vi: 'Chỉ là bản tóm tắt. Thông tin nhà cung cấp và tài liệu tích hợp nội bộ không được đưa lên.'
       }
     }
   ],
