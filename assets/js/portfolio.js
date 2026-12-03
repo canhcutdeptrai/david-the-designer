@@ -323,8 +323,272 @@
   }
 
   // ── Case study ───────────────────────────────────────────
+  function headingHtml(number, label, title, lead) {
+    return '<div class="case-heading"><div><p class="section-kicker">' + number + ' · ' + label + '</p><h2>' + title + '</h2></div><p>' + lead + '</p></div>';
+  }
+
   function caseHeading(number, labelKey, titleKey, lead) {
-    return '<div class="case-heading"><div><p class="section-kicker">' + number + ' · ' + uiText(labelKey) + '</p><h2>' + uiText(titleKey) + '</h2></div><p>' + lead + '</p></div>';
+    return headingHtml(number, uiText(labelKey), uiText(titleKey), lead);
+  }
+
+  // Một trường song ngữ (hoặc chuỗi) đã có nội dung chưa
+  function filled(value) {
+    if (!value) return false;
+    return typeof value === 'string' ? value.trim() !== '' : !!(value.en || value.vi);
+  }
+
+  function hasItems(list) { return !!(list && list.length); }
+
+  // Ô giữ chỗ cho phần chưa có nội dung
+  function caseEmpty() {
+    return '<p class="case-empty">' + uiText('case.empty') + '</p>';
+  }
+
+  // Bối cảnh công khai của dự án: số liệu, các bên, nguồn. Dự án chưa có dữ liệu thì hiện ô giữ chỗ.
+  function caseContext(project) {
+    var head = '<h3 class="case-subhead">' + uiText('case.publicContext') + '</h3>';
+    if (!hasItems(project.facts) && !hasItems(project.parties)) return '<div class="case-context">' + head + caseEmpty() + '</div>';
+    return '<div class="case-context">' + head +
+      (hasItems(project.facts) ? '<dl class="case-stats">' + project.facts.map(function (fact) {
+        return '<div class="case-stat"><dt>' + text(fact.label) + '</dt><dd>' + plain(fact.value) + '</dd></div>';
+      }).join('') + '</dl>' : '') +
+      (hasItems(project.parties) ? '<h3 class="case-subhead">' + uiText('case.parties') + '</h3><dl class="case-parties">' + project.parties.map(function (party) {
+        return '<div><dt>' + escapeHtml(party.name) + '</dt><dd>' + text(party.role) + '</dd></div>';
+      }).join('') + '</dl>' : '') +
+      (hasItems(project.sources) ? '<p class="case-sources">' + uiText('case.sources') + ' ' + project.sources.map(function (source) {
+        return '<a href="' + escapeHtml(source.url) + '" target="_blank" rel="noopener">' + plain(source.label) + '</a>';
+      }).join(' · ') + '</p>' : '') +
+    '</div>';
+  }
+
+  // ── Sơ đồ MINH HOẠ cho mục "Thực tế" ─────────────────────
+  // Mọi sơ đồ dùng chung khung 700 × 236 và các class .mm-* trong portfolio.css.
+  // Bố cục, phân vùng, thiết bị và giá trị đều dựng riêng cho trang, không phải dữ liệu dự án.
+  var MM_LEFT = 30, MM_ZONE = 110, MM_TUBES = [24, 118];
+
+  function mmX(zone) { return MM_LEFT + zone * MM_ZONE; }
+
+  function mmSvg(alt, body) {
+    return '<svg class="tunnel-mimic" viewBox="0 0 700 236" role="img" aria-label="' + escapeHtml(alt) + '">' + body + '</svg>';
+  }
+
+  function mmLabel(x, y, value, anchor) {
+    return '<text class="mm-label" x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '">' + escapeHtml(value) + '</text>';
+  }
+
+  function mmCar(cx, cy, cls) {
+    return '<rect class="' + (cls || 'mm-car') + '" x="' + (cx - 11) + '" y="' + (cy - 5) + '" width="22" height="10" rx="3"/>';
+  }
+
+  // Nền chung: hai ống hầm (N, S), sáu vùng Z1–Z6
+  function mmBase() {
+    var out = '';
+    for (var zone = 0; zone < 6; zone += 1) out += mmLabel(mmX(zone) + MM_ZONE / 2, 14, 'Z' + (zone + 1));
+    MM_TUBES.forEach(function (top, index) {
+      out += '<rect class="mm-tube" x="' + MM_LEFT + '" y="' + top + '" width="' + (MM_ZONE * 6) + '" height="72" rx="10"/>';
+      [24, 48].forEach(function (dy) { out += '<line class="mm-lane" x1="' + (MM_LEFT + 8) + '" x2="' + (MM_LEFT + MM_ZONE * 6 - 8) + '" y1="' + (top + dy) + '" y2="' + (top + dy) + '"/>'; });
+      for (var i = 1; i < 6; i += 1) out += '<line class="mm-zone" x1="' + mmX(i) + '" x2="' + mmX(i) + '" y1="' + top + '" y2="' + (top + 72) + '"/>';
+      out += mmLabel(MM_LEFT - 8, top + 40, index ? 'S' : 'N', 'end');
+    });
+    return out;
+  }
+
+  // Sự cố: xe dừng ở làn 2 ống dưới, làn đóng phía trước, tốc độ hạ ở ba vùng
+  function visualIncident(alt) {
+    var svg = mmBase();
+    [[70, 36], [170, 60], [250, 84], [350, 36], [470, 60], [560, 84], [640, 36]].forEach(function (p) { svg += mmCar(p[0], p[1]); });
+    svg += '<rect class="mm-closed-lane" x="' + (mmX(3) + 62) + '" y="143" width="' + (mmX(6) - mmX(3) - 70) + '" height="22" rx="4"/>';
+    [mmX(4) + 55, mmX(5) + 55].forEach(function (cx) {
+      svg += '<g class="mm-closed"><line x1="' + (cx - 6) + '" y1="148" x2="' + (cx + 6) + '" y2="160"/><line x1="' + (cx + 6) + '" y1="148" x2="' + (cx - 6) + '" y2="160"/></g>';
+    });
+    [[80, 130], [190, 178], [300, 130], [500, 130], [600, 178], [660, 130]].forEach(function (p) { svg += mmCar(p[0], p[1]); });
+    svg += '<circle class="mm-pulse" cx="' + (mmX(3) + 40) + '" cy="154" r="9"/>' + mmCar(mmX(3) + 40, 154, 'mm-stopped');
+    [80, 80, 80, 60, 60, 60].forEach(function (limit, zone) {
+      var cx = mmX(zone) + MM_ZONE / 2;
+      svg += '<circle class="' + (limit === 60 ? 'mm-sign mm-sign-low' : 'mm-sign') + '" cx="' + cx + '" cy="216" r="12"/><text class="mm-sign-text" x="' + cx + '" y="220" text-anchor="middle">' + limit + '</text>';
+    });
+    return mmSvg(alt, svg);
+  }
+
+  // Bản đồ hệ thống: cùng một nền, mỗi lớp một nhóm thiết bị. Lớp đang chọn có class is-on.
+  function visualMaps(alt, layers) {
+    var groups = { vent: '', light: '', power: '', water: '', other: '' };
+    MM_TUBES.forEach(function (top, index) {
+      var cy = top + 36, dir = index ? -1 : 1;
+      // Thông gió: quạt phản lực và hướng gió theo chiều xe
+      [0, 2, 4].forEach(function (zone, n) {
+        var cx = mmX(zone) + 55;
+        groups.vent += '<g class="mm-dev' + (index === 1 && n === 1 ? ' mm-dev-warn' : '') + '"><circle cx="' + cx + '" cy="' + cy + '" r="10"/><line x1="' + (cx - 6) + '" y1="' + (cy - 6) + '" x2="' + (cx + 6) + '" y2="' + (cy + 6) + '"/><line x1="' + (cx + 6) + '" y1="' + (cy - 6) + '" x2="' + (cx - 6) + '" y2="' + (cy + 6) + '"/></g>';
+      });
+      [1, 3, 5].forEach(function (zone) {
+        var ax = mmX(zone) + 55;
+        groups.vent += '<path class="mm-flow" d="M' + (ax - 14 * dir) + ' ' + cy + 'H' + (ax + 14 * dir) + 'M' + (ax + 7 * dir) + ' ' + (cy - 6) + 'L' + (ax + 14 * dir) + ' ' + cy + 'L' + (ax + 7 * dir) + ' ' + (cy + 6) + '"/>';
+      });
+      // Chiếu sáng: dãy đèn hai bên, sáng hơn ở hai vùng gần cửa hầm
+      for (var lx = MM_LEFT + 14; lx < MM_LEFT + MM_ZONE * 6 - 14; lx += 22) {
+        var edge = lx < mmX(1) || lx > mmX(5);
+        [6, 62].forEach(function (dy) { groups.light += '<rect class="mm-lum' + (edge ? '' : ' mm-lum-dim') + '" x="' + lx + '" y="' + (top + dy) + '" width="12" height="4" rx="2"/>'; });
+      }
+      // Nước: ống chữa cháy dọc ống hầm, họng nước ở ranh giới vùng
+      groups.water += '<line class="mm-pipe" x1="' + (MM_LEFT + 10) + '" x2="' + (MM_LEFT + MM_ZONE * 6 - 10) + '" y1="' + (top + 62) + '" y2="' + (top + 62) + '"/>';
+      for (var h = 1; h < 6; h += 1) groups.water += '<circle class="mm-dot" cx="' + mmX(h) + '" cy="' + (top + 62) + '" r="4"/>';
+      // Thiết bị khác: thanh chắn ở cửa vào của từng ống
+      var gate = index ? mmX(6) - 14 : MM_LEFT + 14;
+      groups.other += '<line class="mm-gate" x1="' + gate + '" x2="' + gate + '" y1="' + (top + 8) + '" y2="' + (top + 64) + '"/>';
+    });
+    // Điện: trạm biến áp giữa hai ống, nối bằng một tuyến cáp
+    groups.power += '<line class="mm-wire" x1="' + (mmX(0) + 55) + '" x2="' + (mmX(5) + 55) + '" y1="107" y2="107"/>';
+    [0, 2.5, 5].forEach(function (zone) {
+      var px = mmX(zone) + 55;
+      groups.power += '<line class="mm-wire" x1="' + px + '" x2="' + px + '" y1="96" y2="118"/><rect class="mm-dev-solid" x="' + (px - 9) + '" y="98" width="18" height="18" rx="4"/>';
+    });
+    for (var z = 0; z < 6; z += 1) groups.power += '<circle class="mm-dot" cx="' + (mmX(z) + 55) + '" cy="' + (z % 2 ? 60 : 154) + '" r="4"/>';
+    // Nước: bơm thoát nước ở điểm thấp nhất
+    groups.water += '<g class="mm-dev"><circle cx="' + mmX(3) + '" cy="107" r="9"/></g>' + '<text class="mm-sign-text" x="' + mmX(3) + '" y="111" text-anchor="middle">P</text>';
+    // Thiết bị khác: cửa ngách thoát hiểm giữa hai ống
+    for (var d = 1; d < 6; d += 1) groups.other += '<rect class="mm-dev' + (d === 4 ? ' mm-dev-warn' : '') + ' mm-door" x="' + (mmX(d) - 7) + '" y="97" width="14" height="20" rx="3"/>';
+    var svg = mmBase();
+    layers.forEach(function (layer) {
+      svg += '<g class="mm-layer' + (layer.id === activeLayer ? ' is-on' : '') + '" data-scenario-layer-group="' + escapeHtml(layer.id) + '">' + (groups[layer.id] || '') + (layer.note ? mmLabel(350, 216, tr(layer.note)) : '') + '</g>';
+    });
+    return mmSvg(alt, svg);
+  }
+
+  // Màn hình lớn và bàn điều hành: cùng một sự kiện, hai mức chi tiết
+  function visualWall(alt) {
+    var svg = '<rect class="mm-screen" x="30" y="20" width="430" height="170" rx="8"/>';
+    [137.5, 245, 352.5].forEach(function (x) { svg += '<line class="mm-zone" x1="' + x + '" x2="' + x + '" y1="20" y2="190"/>'; });
+    svg += '<line class="mm-zone" x1="30" x2="460" y1="105" y2="105"/>';
+    [40, 68].forEach(function (y) {
+      svg += '<rect class="mm-tube" x="48" y="' + y + '" width="394" height="20" rx="6"/><line class="mm-lane" x1="56" x2="434" y1="' + (y + 10) + '" y2="' + (y + 10) + '"/>';
+    });
+    [80, 150, 215, 330, 400].forEach(function (x, i) { svg += '<rect class="mm-car" x="' + x + '" y="' + (i % 2 ? 75 : 47) + '" width="12" height="6" rx="2"/>'; });
+    svg += '<rect class="mm-focus" x="262" y="62" width="60" height="32" rx="6"/><circle class="mm-pulse" cx="292" cy="78" r="7"/><rect class="mm-stopped" x="286" y="75" width="12" height="6" rx="2"/>';
+    [0, 1, 2, 3].forEach(function (i) {
+      var x = 44 + i * 104;
+      svg += '<rect class="mm-tile" x="' + x + '" y="120" width="90" height="56" rx="6"/><circle class="' + (i === 2 ? 'mm-state-warn' : 'mm-state-ok') + '" cx="' + (x + 14) + '" cy="136" r="4"/>' +
+        '<rect class="mm-bar" x="' + (x + 26) + '" y="133" width="50" height="6" rx="3"/><rect class="mm-bar" x="' + (x + 12) + '" y="150" width="66" height="5" rx="2.5"/><rect class="mm-bar" x="' + (x + 12) + '" y="162" width="42" height="5" rx="2.5"/>';
+    });
+    // Bàn điều hành: một module, phóng to vùng đang có sự kiện
+    svg += '<path class="mm-link" d="M322 78H490V96H520"/>' +
+      '<rect class="mm-screen" x="520" y="46" width="150" height="112" rx="8"/><line class="mm-stand" x1="595" x2="595" y1="158" y2="176"/><line class="mm-stand" x1="568" x2="622" y1="176" y2="176"/>' +
+      '<rect class="mm-tube" x="532" y="58" width="126" height="34" rx="6"/><line class="mm-lane" x1="538" x2="652" y1="75" y2="75"/>' +
+      '<rect class="mm-stopped" x="580" y="79" width="22" height="9" rx="3"/><rect class="mm-car" x="620" y="62" width="22" height="9" rx="3"/>' +
+      '<rect class="mm-bar" x="532" y="104" width="70" height="6" rx="3"/><rect class="mm-bar" x="532" y="118" width="54" height="6" rx="3"/><rect class="mm-bar" x="532" y="132" width="62" height="6" rx="3"/>' +
+      '<rect class="mm-dev-solid" x="616" y="126" width="42" height="18" rx="5"/>';
+    svg += mmLabel(245, 214, ui('case.vis.wall')) + mmLabel(595, 214, ui('case.vis.desk'));
+    return mmSvg(alt, svg);
+  }
+
+  // Bảng biển: ba nhóm biển ở hàng trên, trạng thái và kích thước ở hàng dưới
+  function visualSigns(alt) {
+    function head(x, y, size, cls) { return '<rect class="mm-sign' + (cls ? ' ' + cls : '') + '" x="' + x + '" y="' + y + '" width="' + size + '" height="' + size + '" rx="6"/>'; }
+    function arrowDown(cx, cy, cls) { return '<path class="' + cls + '" d="M' + cx + ' ' + (cy - 13) + 'V' + (cy + 12) + 'M' + (cx - 10) + ' ' + (cy + 2) + 'L' + cx + ' ' + (cy + 13) + 'L' + (cx + 10) + ' ' + (cy + 2) + '"/>'; }
+    function speed(cx, cy, r, value, size) { return '<circle class="mm-sign mm-speed" cx="' + cx + '" cy="' + cy + '" r="' + r + '" style="stroke-width:' + (r / 5) + 'px"/><text class="mm-sign-text" x="' + cx + '" y="' + (cy + size * .36) + '" text-anchor="middle" style="font-size:' + size + 'px">' + value + '</text>'; }
+    var svg = mmLabel(30, 18, ui('case.vis.lanes'), 'start') + mmLabel(262, 18, ui('case.vis.speed'), 'start') + mmLabel(480, 18, ui('case.vis.message'), 'start');
+    // Tín hiệu làn: đi thẳng, chuyển làn, đóng làn
+    svg += head(30, 30, 56) + arrowDown(58, 58, 'mm-glyph-ok') +
+      head(98, 30, 56) + '<path class="mm-glyph-warn" d="M138 46L114 70M114 56V70H128"/>' +
+      head(166, 30, 56) + '<path class="mm-glyph-stop" d="M182 46L206 70M206 46L182 70"/>';
+    svg += speed(290, 58, 28, 80, 20) + speed(358, 58, 28, 60, 20) + speed(426, 58, 28, 40, 20);
+    // Biển thông báo: chữ trên biển giữ tiếng Anh như biển thật
+    svg += '<rect class="mm-vms" x="480" y="30" width="190" height="56" rx="6"/><text class="mm-vms-text" x="575" y="54" text-anchor="middle">LANE 2 CLOSED</text><text class="mm-vms-text" x="575" y="72" text-anchor="middle">MERGE LEFT</text>';
+    svg += '<line class="mm-zone" x1="30" x2="670" y1="112" y2="112"/>' + mmLabel(30, 134, ui('case.vis.states'), 'start') + mmLabel(350, 134, ui('case.vis.sizes'), 'start');
+    // Trạng thái: bật, tắt, lỗi. Hình dạng khác nhau, không chỉ khác màu
+    svg += head(30, 146, 48) + arrowDown(54, 170, 'mm-glyph-ok') +
+      head(130, 146, 48) + arrowDown(154, 170, 'mm-glyph-off') +
+      head(230, 146, 48, 'mm-sign-fault') + '<path class="mm-glyph-stop" d="M254 158V174M254 182V183"/>';
+    svg += mmLabel(54, 212, ui('case.vis.on')) + mmLabel(154, 212, ui('case.vis.off')) + mmLabel(254, 212, ui('case.vis.fault'));
+    svg += speed(376, 170, 24, 60, 17) + speed(440, 170, 16, 60, 12) + speed(486, 170, 10, 60, 8);
+    svg += mmLabel(376, 212, ui('case.vis.wall')) + mmLabel(463, 212, ui('case.vis.desk'));
+    return mmSvg(alt, svg);
+  }
+
+  // Toàn hệ thống: đường hầm ở giữa, các nhóm thiết bị do cùng một hệ thống quản trị ở hai bên (tối đa tám)
+  function visualNetwork(alt, nodes) {
+    var svg = '<rect class="mm-focus" x="214" y="24" width="272" height="178" rx="12"/>' + mmLabel(350, 14, ui('case.vis.scope'));
+    [86, 126].forEach(function (y, index) {
+      svg += '<rect class="mm-tube" x="236" y="' + y + '" width="228" height="26" rx="8"/>' + mmLabel(350, y + 17, index ? 'S' : 'N');
+    });
+    (nodes || []).slice(0, 8).forEach(function (node, i) {
+      var leftSide = i < 4, x = leftSide ? 30 : 530, y = 26 + (i % 4) * 46, cy = y + 18;
+      svg += '<line class="mm-link" x1="' + (leftSide ? 170 : 486) + '" x2="' + (leftSide ? 214 : 530) + '" y1="' + cy + '" y2="' + cy + '"/>' +
+        '<rect class="mm-tile" x="' + x + '" y="' + y + '" width="140" height="36" rx="8"/>' +
+        '<circle class="' + (node.tone === 'alert' ? 'mm-state-warn' : 'mm-state-ok') + '" cx="' + (x + 14) + '" cy="' + cy + '" r="4"/>' +
+        mmLabel(x + 24, cy + 3.5, tr(node.label), 'start');
+    });
+    return mmSvg(alt, svg);
+  }
+
+  function scenarioVisual(item) {
+    var alt = tr(item.alt) || '';
+    if (item.visual === 'wall') return visualWall(alt);
+    if (item.visual === 'signs') return visualSigns(alt);
+    if (item.visual === 'maps') return visualMaps(alt, item.layers || []);
+    if (item.visual === 'incident') return visualIncident(alt);
+    if (item.visual === 'network') return visualNetwork(alt, item.nodes);
+    return '';
+  }
+
+  // Trạng thái của mục "Thực tế": mảng đang mở và lớp bản đồ đang chọn. Giữ qua các lần dựng lại trang.
+  var activeCase = null, activeLayer = null;
+
+  function chip(attr, id, label, pressed) {
+    return '<button class="filter-chip" type="button" ' + attr + '="' + escapeHtml(id) + '" aria-pressed="' + (pressed ? 'true' : 'false') + '">' + plain(label) + '</button>';
+  }
+
+  function scenarioPanel(item) {
+    var visual = scenarioVisual(item);
+    return '<div class="scenario-panel" data-scenario-panel="' + escapeHtml(item.id) + '"' + (item.id === activeCase ? '' : ' hidden') + '>' +
+      (visual || hasItems(item.status) ? '<div class="scenario-visual">' +
+        '<span class="p-tag scenario-flag">' + plain({ en: uiIn('en', 'case.illustrative'), vi: uiIn('vi', 'case.illustrative') }) + '</span>' +
+        (hasItems(item.layers) ? '<div class="scenario-layers" role="group" aria-label="' + escapeHtml(ui('case.layers')) + '">' + item.layers.map(function (layer) {
+          return chip('data-scenario-layer', layer.id, layer.label, layer.id === activeLayer);
+        }).join('') + '</div>' : '') +
+        (visual ? '<div class="scenario-scroll">' + visual + '</div>' : '') +
+        (hasItems(item.status) ? '<ul class="scenario-status">' + item.status.map(function (entry) {
+          return '<li class="scenario-chip scenario-chip-' + escapeHtml(entry.tone) + '"><span>' + plain(entry.label) + '</span><strong>' + plain(entry.value) + '</strong></li>';
+        }).join('') + '</ul>' : '') +
+      '</div>' : '') +
+      '<div class="scenario-body">' +
+        '<div><h3>' + text(item.title) + '</h3><p>' + text(item.text) + '</p></div>' +
+        (hasItems(item.points) ? '<ul class="scenario-points">' + item.points.map(function (point) { return '<li>' + text(point) + '</li>'; }).join('') + '</ul>' : '') +
+      '</div>' +
+      (hasItems(item.steps) ? '<ol class="scenario-steps">' + item.steps.map(function (step) {
+        return '<li><strong>' + text(step.name) + '</strong><span>' + text(step.text) + '</span></li>';
+      }).join('') + '</ol>' : '') +
+    '</div>';
+  }
+
+  // Mục "Thực tế": có ở mọi dự án. Thiếu `cases` thì hiện tiêu đề mặc định và ô giữ chỗ.
+  function caseScenario(project, number) {
+    var scenario = project.scenario || {};
+    var cases = scenario.cases || [];
+    var heading = headingHtml(number, uiText('case.scenario'),
+      filled(scenario.title) ? text(scenario.title) : uiText('case.scenarioTitle'),
+      filled(scenario.lead) ? text(scenario.lead) : uiText('case.scenarioLead'));
+    if (!cases.length) return '<section class="case-block" id="scenario">' + heading + caseEmpty() + '</section>';
+    if (!cases.some(function (item) { return item.id === activeCase; })) activeCase = cases[0].id;
+    cases.forEach(function (item) {
+      if (hasItems(item.layers) && !item.layers.some(function (layer) { return layer.id === activeLayer; })) activeLayer = item.layers[0].id;
+    });
+    return '<section class="case-block" id="scenario">' + heading +
+      '<figure class="case-scenario">' +
+        (cases.length > 1 ? '<div class="filter-row scenario-tabs" role="group" aria-label="' + escapeHtml(ui('case.cases')) + '">' + cases.map(function (item) {
+          return chip('data-scenario-case', item.id, item.name, item.id === activeCase);
+        }).join('') + '</div>' : '') +
+        cases.map(scenarioPanel).join('') +
+        (filled(scenario.caption) ? '<figcaption class="scenario-caption">' + text(scenario.caption) + '</figcaption>' : '') +
+      '</figure>' +
+    '</section>';
+  }
+
+  // Đổi mảng hoặc đổi lớp bản đồ mà không dựng lại cả trang
+  function applyScenarioState() {
+    each('[data-scenario-case]', function (node) { node.setAttribute('aria-pressed', node.getAttribute('data-scenario-case') === activeCase ? 'true' : 'false'); });
+    each('[data-scenario-panel]', function (node) { node.hidden = node.getAttribute('data-scenario-panel') !== activeCase; });
+    each('[data-scenario-layer]', function (node) { node.setAttribute('aria-pressed', node.getAttribute('data-scenario-layer') === activeLayer ? 'true' : 'false'); });
+    each('[data-scenario-layer-group]', function (node) { node.classList.toggle('is-on', node.getAttribute('data-scenario-layer-group') === activeLayer); });
   }
 
   function renderCaseStudy() {
@@ -332,7 +596,8 @@
     if (!host) return;
     var requested = new URLSearchParams(window.location.search).get('project');
     var project = data.projects.find(function (item) { return item.slug === requested; }) || data.projects[0];
-    var sections = ['challenge', 'contribution', 'deliverables', 'outcomes'];
+    var sections = ['challenge', 'contribution', 'scenario', 'deliverables', 'outcomes'];
+    function number(id) { return '0' + (sections.indexOf(id) + 1); }
     document.title = tr(project.title) + ui('case.titleSuffix');
     host.innerHTML =
       '<header class="case-hero"><div class="portfolio-wrap"><p class="portfolio-eyebrow">' + uiText('case.eyebrow') + ' · ' + text(project.timeframe) + '</p><h1>' + text(project.title) + '</h1><p>' + text(project.summary) + '</p>' +
@@ -348,10 +613,11 @@
           sections.map(function (id, index) { return '<li><a href="#' + id + '">0' + (index + 1) + ' · ' + uiText('case.' + id) + '</a></li>'; }).join('') +
         '</ol></nav>' +
         '<div class="case-content">' +
-          '<section class="case-block" id="challenge">' + caseHeading('01', 'case.challenge', 'case.challengeTitle', text(project.challenge)) + '<article class="content-card"><h3>' + uiText('case.context') + '</h3><p>' + text(project.summary) + '</p><p><strong>' + uiText('case.myRole') + '</strong> ' + text(project.role) + '</p></article></section>' +
-          '<section class="case-block" id="contribution">' + caseHeading('02', 'case.contribution', 'case.contributionTitle', uiText('case.contributionLead')) + '<article class="content-card"><h3>' + uiText('case.responsibilities') + '</h3>' + listMarkup(project.contributions) + '</article></section>' +
-          '<section class="case-block" id="deliverables">' + caseHeading('03', 'case.deliverables', 'case.deliverablesTitle', uiText('case.deliverablesLead')) + '<div class="tag-list">' + project.deliverables.map(function (item) { return '<span class="p-tag">' + plain(item) + '</span>'; }).join('') + '</div></section>' +
-          '<section class="case-block" id="outcomes">' + caseHeading('04', 'case.outcomes', 'case.outcomesTitle', uiText('case.outcomesLead')) + '<article class="content-card"><h3>' + uiText('case.impact') + '</h3>' + listMarkup(project.outcomes) + '</article><div class="note-box mt-16">' + text(project.disclosure) + '</div><div class="portfolio-actions"><a class="p-button primary" href="' + pageHref('work.html') + '">' + uiText('case.back', null, 'arrow_back') + '</a></div></section>' +
+          '<section class="case-block" id="challenge">' + caseHeading(number('challenge'), 'case.challenge', 'case.challengeTitle', text(project.challenge)) + '<article class="content-card"><h3>' + uiText('case.context') + '</h3><p>' + text(project.summary) + '</p><p><strong>' + uiText('case.myRole') + '</strong> ' + text(project.role) + '</p></article>' + caseContext(project) + '</section>' +
+          '<section class="case-block" id="contribution">' + caseHeading(number('contribution'), 'case.contribution', 'case.contributionTitle', uiText('case.contributionLead')) + '<article class="content-card"><h3>' + uiText('case.responsibilities') + '</h3>' + listMarkup(project.contributions) + '</article></section>' +
+          caseScenario(project, number('scenario')) +
+          '<section class="case-block" id="deliverables">' + caseHeading(number('deliverables'), 'case.deliverables', 'case.deliverablesTitle', uiText('case.deliverablesLead')) + '<div class="tag-list">' + project.deliverables.map(function (item) { return '<span class="p-tag">' + plain(item) + '</span>'; }).join('') + '</div></section>' +
+          '<section class="case-block" id="outcomes">' + caseHeading(number('outcomes'), 'case.outcomes', 'case.outcomesTitle', uiText('case.outcomesLead')) + '<article class="content-card"><h3>' + uiText('case.impact') + '</h3>' + listMarkup(project.outcomes) + '</article><div class="note-box mt-16">' + text(project.disclosure) + '</div><div class="portfolio-actions"><a class="p-button primary" href="' + pageHref('work.html') + '">' + uiText('case.back', null, 'arrow_back') + '</a></div></section>' +
         '</div>' +
       '</div></section>';
   }
@@ -423,7 +689,7 @@
 
   // Một bộ lắng nghe cho cả trang, nên không mất khi header và thẻ được dựng lại
   function handleClick(event) {
-    var target = event.target.closest('[data-lang-option], [data-nav-toggle], [data-project-filter], [data-print-profile]');
+    var target = event.target.closest('[data-lang-option], [data-nav-toggle], [data-project-filter], [data-print-profile], [data-scenario-case], [data-scenario-layer]');
     if (!target) return;
 
     if (target.hasAttribute('data-lang-option')) {
@@ -438,6 +704,13 @@
     } else if (target.hasAttribute('data-project-filter')) {
       activeFilter = target.getAttribute('data-project-filter');
       withTransition(applyProjectFilter);
+    } else if (target.hasAttribute('data-scenario-case')) {
+      activeCase = target.getAttribute('data-scenario-case');
+      withTransition(applyScenarioState);
+    } else if (target.hasAttribute('data-scenario-layer')) {
+      // Lớp bản đồ tự hoà mờ bằng CSS (.mm-layer), không cần chuyển cảnh cả trang
+      activeLayer = target.getAttribute('data-scenario-layer');
+      applyScenarioState();
     } else if (target.hasAttribute('data-print-profile')) {
       window.print();
     }

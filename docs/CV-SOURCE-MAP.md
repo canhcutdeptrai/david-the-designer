@@ -30,7 +30,7 @@ Since 2026-11-27 the site frames this positioning around the delivery workflow: 
 | Project | Public focus | Disclosure decision |
 |---|---|---|
 | BeeTrade AI Trading Platform | Trading workflows, realtime dashboards, design system, requirements, API logic, UAT | Screens, metrics, and confidential logic omitted |
-| Western Harbour Tunnel System | Operational standards, HMI, realtime monitoring, accessibility, documentation | Infrastructure-sensitive details omitted |
+| Western Harbour Tunnel System | Operational standards, HMI, realtime monitoring, accessibility, documentation, design system (the system and its design team are both referred to as "Yunex OMCS" on the site, per the owner). Areas of work in "In practice" (video wall and desk modules, sign system, system maps, incident control, one system managing all tunnel equipment and the adjoining traffic systems) as described by the portfolio owner. Public context (tunnel length, lanes, parties, OMCS on Yutraffic Varia) from the Yunex Traffic newsroom article of 21 Dec 2023 and the Yunex Traffic Australia page | Infrastructure-sensitive details omitted. All schematics in "In practice" are illustrative and labelled as such on the page |
 | Thanh Hoa SME Digital Transformation | Customer journeys, workflows, websites, CRM/automation opportunities | Client details grouped and generalized |
 | Tribe Fintech | Third-party API assessment, requirements, feasibility, risk | Vendor and integration details omitted |
 

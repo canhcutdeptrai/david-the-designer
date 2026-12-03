@@ -55,6 +55,19 @@ Mỗi object là một dự án. Thêm object mới thì trang Work và Case stu
 | `outcomes[]` | Kết quả định tính (mục 04) |
 | `disclosure` | Ghi chú về phần đã lược vì bảo mật |
 
+Các trường dưới đây có ở mọi dự án. Hiện chỉ `western-harbour` có nội dung; ba dự án còn lại để mảng rỗng và chuỗi rỗng, trang hiện ô giữ chỗ "Phần này đang được viết" (`case.empty`) cho tới khi điền.
+
+Khối "Bối cảnh công khai" hiện ô giữ chỗ khi cả `facts` và `parties` đều rỗng. Mục "Thực tế" hiện ô giữ chỗ khi `scenario.cases` rỗng; `title` và `lead` rỗng thì dùng câu mặc định `case.scenarioTitle`, `case.scenarioLead`.
+
+| Trường | Ý nghĩa | Hiện ở |
+|---|---|---|
+| `facts[]` | Số liệu công khai của dự án: `{ value, label }`. Mỗi dòng phải có trong `sources` | Khối "Bối cảnh công khai" trong mục 01 |
+| `parties[]` | Các bên tham gia: `{ name, role }`. Dòng cuối là vai trò của chủ portfolio | Bảng "Các bên tham gia" trong mục 01 |
+| `sources[]` | Nguồn công khai: `{ label, url }` | Dòng nguồn dưới bảng các bên |
+| `scenario` | `title`, `lead`, `caption` và `cases[]`: các mảng việc, mỗi mảng là một chip chọn. Một mảng gồm `id`, `name` (nhãn chip), `title`, `text`, `points[]`, và tuỳ chọn `visual`, `alt`, `status[]` (`tone`: `ok` hoặc `alert`, `label`, `value`), `steps[]` (`name`, `text`), `layers[]` (`id`, `label`, `note`: chú giải dưới sơ đồ), `nodes[]` (`tone`, `label`) | Mục 03 "Thực tế", giữa Đóng góp và Bàn giao |
+
+`visual` của một mảng nhận `wall`, `signs`, `maps`, `incident`, `network`: các sơ đồ SVG vẽ trong `portfolio.js` (nhóm hàm `visual*`), đều thuộc dự án hầm. Bỏ trống `visual` thì mảng chỉ có chữ. `maps` cần `layers[]` với `id` thuộc `vent`, `light`, `power`, `water`, `other`; `network` nhận tối đa tám `nodes[]`. Sơ đồ là dựng để minh hoạ, nên `caption` phải nói rõ điều đó. Nhãn chữ trong sơ đồ nằm ở `case.vis.*` của `i18n.js`.
+
 Thứ tự trong mảng là thứ tự hiển thị. Dự án đầu tiên là dự án mặc định khi `slug` trên URL không khớp.
 
 ## `experience[]`
