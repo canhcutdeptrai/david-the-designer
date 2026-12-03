@@ -221,7 +221,14 @@
   }
 
   // ── Dự án ────────────────────────────────────────────────
+  function projectImage(asset, alt, loading) {
+    return '<img src="' + escapeHtml(asset.src) + '" alt="' + escapeHtml(alt) + '"' +
+      (asset.width && asset.height ? ' width="' + asset.width + '" height="' + asset.height + '"' : '') +
+      ' loading="' + loading + '" decoding="async">';
+  }
+
   function renderVisual(project) {
+    if (project.cover) return projectImage(project.cover, '', 'lazy') + '<span class="project-cover-caption">' + uiText('case.illustrative') + '</span>';
     var cells = project.visual === 'control' ? 4 : 3;
     var bars = project.visual === 'api' ? 4 : 2;
     return '<div class="artifact-frame" aria-hidden="true">' +
@@ -240,7 +247,7 @@
 
   function projectCard(project, index, featured) {
     return '<a class="project-card project-card-index-' + (index + 1) + (featured ? ' project-card-featured' : '') + '" href="' + pageHref('case-study.html') + '?project=' + encodeURIComponent(project.slug) + '" data-project-disciplines="' + escapeHtml(project.disciplines.join(' ')) + '">' +
-      '<div class="project-visual project-visual-' + escapeHtml(project.visual) + '">' + renderVisual(project) + '</div>' +
+      '<div class="project-visual project-visual-' + escapeHtml(project.visual) + (project.cover ? ' project-visual-cover' : '') + '">' + renderVisual(project) + '</div>' +
       '<div class="project-content">' +
         '<div class="project-meta"><span class="project-type">' + text(project.timeframe) + '</span><span class="p-tag">' + disciplineLabels(project, 'short') + '</span></div>' +
         '<h3>' + text(project.title) + '</h3>' +
@@ -361,23 +368,96 @@
     '</div>';
   }
 
+  function caseDesignDecisions(decisions) {
+    if (!hasItems(decisions)) return '';
+    return '<article class="content-card case-decisions mt-16"><h3>' + uiText('case.designDecisions') + '</h3>' +
+      '<dl class="case-decision-grid">' + decisions.map(function (decision) {
+        return '<div><dt>' + text(decision.title) + '</dt><dd>' + text(decision.detail) + '</dd></div>';
+      }).join('') + '</dl></article>';
+  }
+
+  function caseProcess(process, number) {
+    return '<section class="case-block" id="process">' + headingHtml(number, uiText('case.process'), text(process.title), text(process.lead)) +
+      '<ol class="case-process-list" role="list">' + process.steps.map(function (step) {
+        return '<li class="content-card"><h3>' + text(step.title) + '</h3><p>' + text(step.detail) + '</p>' +
+          '<p class="case-process-artifact">' + text(step.artifact) + '</p></li>';
+      }).join('') + '</ol></section>';
+  }
+
+  var activeElementChoices = {};
+
+  function caseElementChoices(element, cases) {
+    if (element.id === 'signal') {
+      return ['on', 'off', 'fault'].map(function (state) {
+        var label = ui('case.vis.' + state);
+        return { id: state, label: label, content: '<div class="case-element-signal"><span class="case-signal-symbol case-signal-' + state + '" aria-hidden="true">' +
+          (state === 'fault' ? '!' : '↓') + '</span><strong>' + escapeHtml(label) + '</strong></div>' };
+      });
+    }
+    var sample = cases.find(function (item) { return item.id === element.caseId; });
+    if (!sample) return [];
+    if (element.id === 'device') {
+      return (sample.layers || []).filter(function (layer) { return layer.device; }).map(function (layer) {
+        return { id: layer.id, label: layer.label, content: '<strong class="case-element-device-name">' + text(layer.device.name) + '</strong>' +
+          scenarioDeviceFacts(layer.device) };
+      });
+    }
+    var step = (sample.steps || []).find(function (item) { return item.id === element.stepId; });
+    if (!step || !step.comparison) return [];
+    var fields = scenarioPlanFields(step.comparison);
+    return [
+      { id: 'compare', label: ui('case.planCompare'), content: scenarioFacts(fields) },
+      { id: 'current', label: fields[0].label, content: scenarioFacts([fields[0]]) },
+      { id: 'proposed', label: fields[1].label, content: scenarioFacts([fields[1]]) }
+    ];
+  }
+
+  function caseElementDemo(element, choices) {
+    if (!choices.length) return '';
+    var active = activeElementChoices[element.id] || choices[0].id;
+    return '<div class="case-element-demo" data-element-demo="' + escapeHtml(element.id) + '">' +
+      '<div class="case-element-options" role="group" aria-label="' + escapeHtml(tr(element.title)) + '">' +
+        choices.map(function (choice) { return chip('data-element-choice', choice.id, choice.label, choice.id === active); }).join('') +
+      '</div><div class="case-element-examples" aria-live="polite" aria-atomic="true">' + choices.map(function (choice) {
+        return '<div class="case-element-example" data-element-example="' + escapeHtml(choice.id) + '"' +
+          (choice.id === active ? '' : ' hidden') + '>' + choice.content + '</div>';
+      }).join('') + '</div></div>';
+  }
+
+  function caseElements(project, number) {
+    var cases = (project.scenario && project.scenario.cases) || [];
+    return '<section class="case-block" id="elements">' + caseHeading(number, 'case.elements', 'case.elementsTitle', uiText('case.elementsLead')) +
+      '<div class="case-element-grid">' + project.elements.map(function (element) {
+        return '<article class="case-element"><div class="case-element-copy"><h3>' + text(element.title) + '</h3><p>' + text(element.detail) + '</p></div>' +
+          caseElementDemo(element, caseElementChoices(element, cases)) + '</article>';
+      }).join('') + '</div></section>';
+  }
+
+  function selectElementExample(button) {
+    var demo = button.closest('[data-element-demo]');
+    var selected = button.getAttribute('data-element-choice');
+    activeElementChoices[demo.getAttribute('data-element-demo')] = selected;
+    demo.querySelectorAll('[data-element-choice]').forEach(function (option) {
+      option.setAttribute('aria-pressed', option === button ? 'true' : 'false');
+    });
+    demo.querySelectorAll('[data-element-example]').forEach(function (example) {
+      example.hidden = example.getAttribute('data-element-example') !== selected;
+    });
+  }
+
   // ── Sơ đồ MINH HOẠ cho mục "Thực tế" ─────────────────────
-  // Mọi sơ đồ dùng chung khung 700 × 236 và các class .mm-* trong portfolio.css.
+  // Các sơ đồ dùng chung chiều rộng 700 và các class .mm-* trong portfolio.css.
   // Bố cục, phân vùng, thiết bị và giá trị đều dựng riêng cho trang, không phải dữ liệu dự án.
   var MM_LEFT = 30, MM_ZONE = 110, MM_TUBES = [24, 118];
 
   function mmX(zone) { return MM_LEFT + zone * MM_ZONE; }
 
-  function mmSvg(alt, body) {
-    return '<svg class="tunnel-mimic" viewBox="0 0 700 236" role="img" aria-label="' + escapeHtml(alt) + '">' + body + '</svg>';
+  function mmSvg(alt, body, height) {
+    return '<svg class="tunnel-mimic" viewBox="0 0 700 ' + (height || 236) + '" role="img" aria-label="' + escapeHtml(alt) + '">' + body + '</svg>';
   }
 
   function mmLabel(x, y, value, anchor) {
     return '<text class="mm-label" x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '">' + escapeHtml(value) + '</text>';
-  }
-
-  function mmCar(cx, cy, cls) {
-    return '<rect class="' + (cls || 'mm-car') + '" x="' + (cx - 11) + '" y="' + (cy - 5) + '" width="22" height="10" rx="3"/>';
   }
 
   // Nền chung: hai ống hầm (N, S), sáu vùng Z1–Z6
@@ -393,21 +473,12 @@
     return out;
   }
 
-  // Sự cố: xe dừng ở làn 2 ống dưới, làn đóng phía trước, tốc độ hạ ở ba vùng
+  // Giữ cùng vị trí minh hoạ khi hồ sơ chuyển trạng thái.
   function visualIncident(alt) {
-    var svg = mmBase();
-    [[70, 36], [170, 60], [250, 84], [350, 36], [470, 60], [560, 84], [640, 36]].forEach(function (p) { svg += mmCar(p[0], p[1]); });
-    svg += '<rect class="mm-closed-lane" x="' + (mmX(3) + 62) + '" y="143" width="' + (mmX(6) - mmX(3) - 70) + '" height="22" rx="4"/>';
-    [mmX(4) + 55, mmX(5) + 55].forEach(function (cx) {
-      svg += '<g class="mm-closed"><line x1="' + (cx - 6) + '" y1="148" x2="' + (cx + 6) + '" y2="160"/><line x1="' + (cx + 6) + '" y1="148" x2="' + (cx - 6) + '" y2="160"/></g>';
-    });
-    [[80, 130], [190, 178], [300, 130], [500, 130], [600, 178], [660, 130]].forEach(function (p) { svg += mmCar(p[0], p[1]); });
-    svg += '<circle class="mm-pulse" cx="' + (mmX(3) + 40) + '" cy="154" r="9"/>' + mmCar(mmX(3) + 40, 154, 'mm-stopped');
-    [80, 80, 80, 60, 60, 60].forEach(function (limit, zone) {
-      var cx = mmX(zone) + MM_ZONE / 2;
-      svg += '<circle class="' + (limit === 60 ? 'mm-sign mm-sign-low' : 'mm-sign') + '" cx="' + cx + '" cy="216" r="12"/><text class="mm-sign-text" x="' + cx + '" y="220" text-anchor="middle">' + limit + '</text>';
-    });
-    return mmSvg(alt, svg);
+    var zoneStart = mmX(2);
+    return mmSvg(alt, mmBase() +
+      '<rect class="mm-focus" x="' + zoneStart + '" y="118" width="' + MM_ZONE + '" height="72" rx="8"/>' +
+      '<circle class="mm-event-marker" cx="' + (zoneStart + MM_ZONE / 2) + '" cy="154" r="11"/>', 204);
   }
 
   // Bản đồ hệ thống: cùng một nền, mỗi lớp một nhóm thiết bị. Lớp đang chọn có class is-on.
@@ -447,9 +518,13 @@
     groups.water += '<g class="mm-dev"><circle cx="' + mmX(3) + '" cy="107" r="9"/></g>' + '<text class="mm-sign-text" x="' + mmX(3) + '" y="111" text-anchor="middle">P</text>';
     // Thiết bị khác: cửa ngách thoát hiểm giữa hai ống
     for (var d = 1; d < 6; d += 1) groups.other += '<rect class="mm-dev' + (d === 4 ? ' mm-dev-warn' : '') + ' mm-door" x="' + (mmX(d) - 7) + '" y="97" width="14" height="20" rx="3"/>';
+    var devicePins = { vent: [mmX(2) + 55, 154], light: [204, 32], power: [mmX(2) + 55, 154], water: [mmX(3), 107], other: [mmX(4), 107] };
     var svg = mmBase();
     layers.forEach(function (layer) {
-      svg += '<g class="mm-layer' + (layer.id === activeLayer ? ' is-on' : '') + '" data-scenario-layer-group="' + escapeHtml(layer.id) + '">' + (groups[layer.id] || '') + (layer.note ? mmLabel(350, 216, tr(layer.note)) : '') + '</g>';
+      var pin = devicePins[layer.id];
+      var marker = layer.device && pin ? '<circle class="mm-device-selection" cx="' + pin[0] + '" cy="' + pin[1] + '" r="15"/>' : '';
+      svg += '<g class="mm-layer' + (layer.id === activeLayer ? ' is-on' : '') + '" data-scenario-layer-group="' + escapeHtml(layer.id) + '">' +
+        (groups[layer.id] || '') + marker + (layer.note ? mmLabel(350, 216, tr(layer.note)) : '') + '</g>';
     });
     return mmSvg(alt, svg);
   }
@@ -530,33 +605,79 @@
     return '';
   }
 
-  // Trạng thái của mục "Thực tế": mảng đang mở và lớp bản đồ đang chọn. Giữ qua các lần dựng lại trang.
-  var activeCase = null, activeLayer = null;
+  // Giữ mảng việc, lớp bản đồ và bước minh hoạ qua các lần dựng lại trang.
+  var activeCase = null, activeLayer = null, activeStep = null;
 
   function chip(attr, id, label, pressed) {
     return '<button class="filter-chip" type="button" ' + attr + '="' + escapeHtml(id) + '" aria-pressed="' + (pressed ? 'true' : 'false') + '">' + plain(label) + '</button>';
   }
 
+  function scenarioFacts(fields) {
+    return '<dl class="scenario-facts">' + fields.map(function (field) {
+      return '<div><dt>' + text(field.label) + '</dt><dd>' + text(field.value) + '</dd></div>';
+    }).join('') + '</dl>';
+  }
+
+  function scenarioDeviceFacts(device) {
+    return scenarioFacts([
+      { label: { en: uiIn('en', 'case.deviceArea'), vi: uiIn('vi', 'case.deviceArea') }, value: device.area },
+      { label: { en: uiIn('en', 'case.deviceState'), vi: uiIn('vi', 'case.deviceState') }, value: device.state }
+    ]);
+  }
+
+  function scenarioPlanFields(comparison) {
+    return [
+      { label: { en: uiIn('en', 'case.planCurrent'), vi: uiIn('vi', 'case.planCurrent') }, value: comparison.current },
+      { label: { en: uiIn('en', 'case.planProposed'), vi: uiIn('vi', 'case.planProposed') }, value: comparison.proposed }
+    ];
+  }
+
+  function scenarioDevices(layers) {
+    return layers.filter(function (layer) { return layer.device; }).map(function (layer) {
+      var device = layer.device;
+      return '<div class="scenario-device" data-scenario-device="' + escapeHtml(layer.id) + '"' + (layer.id === activeLayer ? '' : ' hidden') + '>' +
+        '<div><span>' + uiText('case.deviceDetail') + '</span><strong>' + text(device.name) + '</strong></div>' +
+        scenarioDeviceFacts(device) + '</div>';
+    }).join('');
+  }
+
+  function scenarioWalkthrough(steps, visual) {
+    if (!steps.some(function (step) { return step.id === activeStep; })) activeStep = steps[0].id;
+    return '<div class="scenario-walkthrough" data-scenario-walkthrough>' +
+      '<div class="scenario-step-controls" role="group" aria-label="' + escapeHtml(ui('case.walkthroughSteps')) + '">' +
+        steps.map(function (step) { return chip('data-scenario-step', step.id, step.name, step.id === activeStep); }).join('') +
+      '</div><figure class="scenario-overview">' + visual +
+        '<figcaption><span class="scenario-overview-marker" aria-hidden="true"></span>' + uiText('case.eventMarker') + '</figcaption>' +
+      '</figure>' +
+      '<p class="sr-only" role="status" data-scenario-announcement></p>' +
+      steps.map(function (step) {
+        var fields = step.comparison ? scenarioPlanFields(step.comparison) : step.fields;
+        return '<section class="scenario-stage" data-scenario-stage="' + escapeHtml(step.id) + '" data-stage-announcement="' + escapeHtml(tr(step.status) + '. ' + tr(step.title)) + '"' + (step.id === activeStep ? '' : ' hidden') + '>' +
+          '<div><span class="scenario-stage-label">' + plain(step.status) + '</span><h4>' + text(step.title) + '</h4><p>' + text(step.text) + '</p></div>' +
+          scenarioFacts(fields) + '</section>';
+      }).join('') +
+    '</div>';
+  }
+
   function scenarioPanel(item) {
     var visual = scenarioVisual(item);
+    var diagram = visual ? '<div class="scenario-scroll">' + visual + '</div>' : '';
+    var hasSteps = hasItems(item.steps);
+    var story = '<div class="scenario-body' + (hasSteps ? ' scenario-intro' : '') + '">' +
+      '<div><h3>' + text(item.title) + '</h3><p>' + text(item.text) + '</p></div>' +
+      (hasItems(item.points) ? '<ul class="scenario-points">' + item.points.map(function (point) { return '<li>' + text(point) + '</li>'; }).join('') + '</ul>' : '') +
+    '</div>';
     return '<div class="scenario-panel" data-scenario-panel="' + escapeHtml(item.id) + '"' + (item.id === activeCase ? '' : ' hidden') + '>' +
-      (visual || hasItems(item.status) ? '<div class="scenario-visual">' +
+      (hasSteps ? story : '') +
+      (visual || hasSteps ? '<div class="scenario-visual">' +
         '<span class="p-tag scenario-flag">' + plain({ en: uiIn('en', 'case.illustrative'), vi: uiIn('vi', 'case.illustrative') }) + '</span>' +
         (hasItems(item.layers) ? '<div class="scenario-layers" role="group" aria-label="' + escapeHtml(ui('case.layers')) + '">' + item.layers.map(function (layer) {
           return chip('data-scenario-layer', layer.id, layer.label, layer.id === activeLayer);
         }).join('') + '</div>' : '') +
-        (visual ? '<div class="scenario-scroll">' + visual + '</div>' : '') +
-        (hasItems(item.status) ? '<ul class="scenario-status">' + item.status.map(function (entry) {
-          return '<li class="scenario-chip scenario-chip-' + escapeHtml(entry.tone) + '"><span>' + plain(entry.label) + '</span><strong>' + plain(entry.value) + '</strong></li>';
-        }).join('') + '</ul>' : '') +
+        (hasSteps ? scenarioWalkthrough(item.steps, diagram) : diagram) +
+        (hasItems(item.layers) ? scenarioDevices(item.layers) : '') +
       '</div>' : '') +
-      '<div class="scenario-body">' +
-        '<div><h3>' + text(item.title) + '</h3><p>' + text(item.text) + '</p></div>' +
-        (hasItems(item.points) ? '<ul class="scenario-points">' + item.points.map(function (point) { return '<li>' + text(point) + '</li>'; }).join('') + '</ul>' : '') +
-      '</div>' +
-      (hasItems(item.steps) ? '<ol class="scenario-steps">' + item.steps.map(function (step) {
-        return '<li><strong>' + text(step.name) + '</strong><span>' + text(step.text) + '</span></li>';
-      }).join('') + '</ol>' : '') +
+      (hasSteps ? '' : story) +
     '</div>';
   }
 
@@ -568,11 +689,14 @@
       filled(scenario.title) ? text(scenario.title) : uiText('case.scenarioTitle'),
       filled(scenario.lead) ? text(scenario.lead) : uiText('case.scenarioLead'));
     if (!cases.length) return '<section class="case-block" id="scenario">' + heading + caseEmpty() + '</section>';
-    if (!cases.some(function (item) { return item.id === activeCase; })) activeCase = cases[0].id;
+    if (!cases.some(function (item) { return item.id === activeCase; })) {
+      var initial = cases.find(function (item) { return item.id === scenario.initialCase; }) || cases[0];
+      activeCase = initial.id;
+    }
     cases.forEach(function (item) {
       if (hasItems(item.layers) && !item.layers.some(function (layer) { return layer.id === activeLayer; })) activeLayer = item.layers[0].id;
     });
-    return '<section class="case-block" id="scenario">' + heading +
+    return '<section class="case-block" id="scenario" tabindex="-1">' + heading +
       '<figure class="case-scenario">' +
         (cases.length > 1 ? '<div class="filter-row scenario-tabs" role="group" aria-label="' + escapeHtml(ui('case.cases')) + '">' + cases.map(function (item) {
           return chip('data-scenario-case', item.id, item.name, item.id === activeCase);
@@ -589,6 +713,19 @@
     each('[data-scenario-panel]', function (node) { node.hidden = node.getAttribute('data-scenario-panel') !== activeCase; });
     each('[data-scenario-layer]', function (node) { node.setAttribute('aria-pressed', node.getAttribute('data-scenario-layer') === activeLayer ? 'true' : 'false'); });
     each('[data-scenario-layer-group]', function (node) { node.classList.toggle('is-on', node.getAttribute('data-scenario-layer-group') === activeLayer); });
+    each('[data-scenario-device]', function (node) { node.hidden = node.getAttribute('data-scenario-device') !== activeLayer; });
+  }
+
+  function selectScenarioStep(button) {
+    activeStep = button.getAttribute('data-scenario-step');
+    var walkthrough = button.closest('[data-scenario-walkthrough]');
+    walkthrough.querySelectorAll('[data-scenario-step]').forEach(function (node) {
+      node.setAttribute('aria-pressed', node === button ? 'true' : 'false');
+    });
+    walkthrough.querySelectorAll('[data-scenario-stage]').forEach(function (stage) {
+      stage.hidden = stage.getAttribute('data-scenario-stage') !== activeStep;
+      if (!stage.hidden) walkthrough.querySelector('[data-scenario-announcement]').textContent = stage.getAttribute('data-stage-announcement');
+    });
   }
 
   function renderCaseStudy() {
@@ -596,16 +733,25 @@
     if (!host) return;
     var requested = new URLSearchParams(window.location.search).get('project');
     var project = data.projects.find(function (item) { return item.slug === requested; }) || data.projects[0];
-    var sections = ['challenge', 'contribution', 'scenario', 'deliverables', 'outcomes'];
+    var sections = ['challenge', 'contribution'];
+    if (project.process) sections.push('process');
+    if (hasItems(project.elements)) sections.push('elements');
+    sections.push('scenario', 'deliverables', 'outcomes');
     function number(id) { return '0' + (sections.indexOf(id) + 1); }
     document.title = tr(project.title) + ui('case.titleSuffix');
+    var intro = '<p class="portfolio-eyebrow">' + uiText('case.eyebrow') + ' · ' + text(project.timeframe) + '</p><h1>' + text(project.title) + '</h1><p>' + text(project.summary) + '</p>';
+    var hero = project.cover ? '<div class="case-hero-intro"><div class="case-hero-copy">' + intro +
+      '</div><figure class="case-hero-image">' + projectImage(project.cover, tr(project.cover.alt), 'eager') +
+        '<figcaption>' + text(project.cover.caption) + '</figcaption></figure></div>' : intro;
+    var context = hasItems(project.facts) || hasItems(project.parties) ? '' :
+      '<article class="content-card"><h3>' + uiText('case.context') + '</h3><p>' + text(project.summary) + '</p><p><strong>' + uiText('case.myRole') + '</strong> ' + text(project.role) + '</p></article>';
     host.innerHTML =
-      '<header class="case-hero"><div class="portfolio-wrap"><p class="portfolio-eyebrow">' + uiText('case.eyebrow') + ' · ' + text(project.timeframe) + '</p><h1>' + text(project.title) + '</h1><p>' + text(project.summary) + '</p>' +
+      '<header class="case-hero"><div class="portfolio-wrap">' + hero +
         '<dl class="case-facts">' +
           '<div class="case-fact"><dt>' + uiText('case.role') + '</dt><dd>' + text(project.role) + '</dd></div>' +
           '<div class="case-fact"><dt>' + uiText('case.focus') + '</dt><dd>' + disciplineLabels(project, 'focus', true) + '</dd></div>' +
           '<div class="case-fact"><dt>' + uiText('case.timeline') + '</dt><dd>' + text(project.timeframe) + '</dd></div>' +
-          '<div class="case-fact"><dt>' + uiText('case.disclosure') + '</dt><dd>' + uiText('case.disclosureValue') + '</dd></div>' +
+          '<div class="case-fact"><dt>' + uiText('case.disclosure') + '</dt><dd>' + (project.disclosureValue ? text(project.disclosureValue) : uiText('case.disclosureValue')) + '</dd></div>' +
         '</dl>' +
       '</div></header>' +
       '<section class="portfolio-section"><div class="portfolio-wrap case-layout">' +
@@ -613,8 +759,11 @@
           sections.map(function (id, index) { return '<li><a href="#' + id + '">0' + (index + 1) + ' · ' + uiText('case.' + id) + '</a></li>'; }).join('') +
         '</ol></nav>' +
         '<div class="case-content">' +
-          '<section class="case-block" id="challenge">' + caseHeading(number('challenge'), 'case.challenge', 'case.challengeTitle', text(project.challenge)) + '<article class="content-card"><h3>' + uiText('case.context') + '</h3><p>' + text(project.summary) + '</p><p><strong>' + uiText('case.myRole') + '</strong> ' + text(project.role) + '</p></article>' + caseContext(project) + '</section>' +
-          '<section class="case-block" id="contribution">' + caseHeading(number('contribution'), 'case.contribution', 'case.contributionTitle', uiText('case.contributionLead')) + '<article class="content-card"><h3>' + uiText('case.responsibilities') + '</h3>' + listMarkup(project.contributions) + '</article></section>' +
+          '<section class="case-block" id="challenge">' + caseHeading(number('challenge'), 'case.challenge', 'case.challengeTitle', text(project.challenge)) + context + caseContext(project) + '</section>' +
+          '<section class="case-block" id="contribution">' + caseHeading(number('contribution'), 'case.contribution', 'case.contributionTitle', uiText('case.contributionLead')) + '<article class="content-card"><h3>' + uiText('case.responsibilities') + '</h3>' + listMarkup(project.contributions) + '</article>' +
+            caseDesignDecisions(project.designDecisions) + '</section>' +
+          (project.process ? caseProcess(project.process, number('process')) : '') +
+          (hasItems(project.elements) ? caseElements(project, number('elements')) : '') +
           caseScenario(project, number('scenario')) +
           '<section class="case-block" id="deliverables">' + caseHeading(number('deliverables'), 'case.deliverables', 'case.deliverablesTitle', uiText('case.deliverablesLead')) + '<div class="tag-list">' + project.deliverables.map(function (item) { return '<span class="p-tag">' + plain(item) + '</span>'; }).join('') + '</div></section>' +
           '<section class="case-block" id="outcomes">' + caseHeading(number('outcomes'), 'case.outcomes', 'case.outcomesTitle', uiText('case.outcomesLead')) + '<article class="content-card"><h3>' + uiText('case.impact') + '</h3>' + listMarkup(project.outcomes) + '</article><div class="note-box mt-16">' + text(project.disclosure) + '</div><div class="portfolio-actions"><a class="p-button primary" href="' + pageHref('work.html') + '">' + uiText('case.back', null, 'arrow_back') + '</a></div></section>' +
@@ -689,7 +838,7 @@
 
   // Một bộ lắng nghe cho cả trang, nên không mất khi header và thẻ được dựng lại
   function handleClick(event) {
-    var target = event.target.closest('[data-lang-option], [data-nav-toggle], [data-project-filter], [data-print-profile], [data-scenario-case], [data-scenario-layer]');
+    var target = event.target.closest('[data-lang-option], [data-nav-toggle], [data-project-filter], [data-print-profile], [data-scenario-case], [data-scenario-layer], [data-scenario-step], [data-element-choice]');
     if (!target) return;
 
     if (target.hasAttribute('data-lang-option')) {
@@ -711,6 +860,10 @@
       // Lớp bản đồ tự hoà mờ bằng CSS (.mm-layer), không cần chuyển cảnh cả trang
       activeLayer = target.getAttribute('data-scenario-layer');
       applyScenarioState();
+    } else if (target.hasAttribute('data-scenario-step')) {
+      selectScenarioStep(target);
+    } else if (target.hasAttribute('data-element-choice')) {
+      selectElementExample(target);
     } else if (target.hasAttribute('data-print-profile')) {
       window.print();
     }

@@ -173,9 +173,16 @@ window.PORTFOLIO_DATA = {
       role: 'UX Consultant · Business Analyst',
       disciplines: ['design', 'analysis', 'systems'],
       visual: 'control',
+      cover: {
+        src: 'assets/images/western-harbour/cover.webp',
+        width: 1440, height: 960,
+        alt: { en: 'Illustrative road tunnel with a curve and rows of ceiling lights', vi: 'Ảnh minh hoạ hầm đường bộ uốn cong với các dãy đèn trần' },
+        caption: { en: 'AI-generated illustration of a road tunnel', vi: 'Ảnh minh hoạ hầm đường bộ tạo bằng AI' }
+      },
+      disclosureValue: { en: 'Overview and simulation', vi: 'Tổng quan và mô phỏng' },
       summary: {
-        en: 'HMI and operator workflows for the control system of Sydney\'s twin 6.5 km Western Harbour Tunnel, with strict governance, accessibility, and audit needs.',
-        vi: 'Giao diện HMI và quy trình vận hành cho hệ thống điều khiển hầm đôi Western Harbour dài 6,5 km ở Sydney, với yêu cầu chặt về quản trị, accessibility và kiểm toán.'
+        en: 'Yunex OMCS brings the tunnel overview, equipment status, and incident workflows into a shared control-room interface for Sydney’s Western Harbour Tunnel.',
+        vi: 'Yunex OMCS đưa tổng quan đường hầm, trạng thái thiết bị và luồng sự cố về cùng một giao diện điều hành cho hầm Western Harbour ở Sydney.'
       },
       // Bối cảnh công khai: mọi dòng ở facts/parties đều lấy từ sources bên dưới
       facts: [
@@ -194,17 +201,18 @@ window.PORTFOLIO_DATA = {
         { label: { en: 'Yunex Traffic newsroom, 21 Dec 2023', vi: 'Tin từ Yunex Traffic, 21/12/2023' }, url: 'https://www.yunextraffic.com/newsroom/yunex-traffic-western-harbour-tunnel-sydney/' },
         { label: { en: 'Yunex Traffic in Australia', vi: 'Yunex Traffic tại Úc' }, url: 'https://www.yunextraffic.com/worldwide/australia/' }
       ],
-      // Mục "Thực tế": các mảng việc do chủ portfolio mô tả; sơ đồ là MINH HOẠ, không phải dữ liệu hay màn hình dự án
+      // Mục "Thực tế": sơ đồ và prototype dùng dữ liệu giả định.
       scenario: {
         title: { en: 'One control room, five design problems.', vi: 'Một phòng điều khiển, năm bài toán thiết kế.' },
         lead: {
-          en: 'The main areas of the design work, each with a schematic drawn for this page. They show the kind of problem handled, not the delivered screens.',
-          vi: 'Các mảng chính của phần thiết kế, mỗi mảng kèm một sơ đồ vẽ riêng cho trang này. Chúng cho thấy kiểu bài toán đã xử lý, không phải màn hình bàn giao.'
+          en: 'Walk through an incident, then explore the system maps, equipment details, signs, and room overview that give operators context.',
+          vi: 'Đi qua một tình huống sự cố, rồi xem cách bản đồ, chi tiết thiết bị, bảng biển và màn hình lớn cung cấp ngữ cảnh cho điều hành viên.'
         },
         caption: {
-          en: 'Illustrative schematics. Layouts, zones, devices, and values are invented for this page and are not project data.',
-          vi: 'Sơ đồ minh hoạ. Bố cục, phân vùng, thiết bị và giá trị được dựng riêng cho trang này, không phải dữ liệu dự án.'
+          en: 'Portfolio reconstruction with fictional layouts, zones, equipment, and incident records.',
+          vi: 'Minh hoạ dựng cho portfolio với bố cục, phân vùng, thiết bị và hồ sơ sự cố giả định.'
         },
+        initialCase: 'incident',
         cases: [
           {
             id: 'wall',
@@ -248,62 +256,120 @@ window.PORTFOLIO_DATA = {
             id: 'maps',
             visual: 'maps',
             name: { en: 'System maps', vi: 'Bản đồ hệ thống' },
-            title: { en: 'One tunnel, a separate map for each system.', vi: 'Một đường hầm, mỗi hệ thống một bản đồ.' },
+            title: { en: 'Find the location, then inspect the system.', vi: 'Định vị trước, xem chi tiết hệ thống sau.' },
             text: {
-              en: 'Ventilation, lighting, power, water, and the other automated equipment each get their own map. All share one tunnel base, so a position means the same thing on every map.',
-              vi: 'Thông gió, chiếu sáng, điện, nước và các thiết bị tự động khác đều có bản đồ riêng. Tất cả dùng chung một nền đường hầm, nên một vị trí có cùng ý nghĩa trên mọi bản đồ.'
+              en: 'The geographic map provides location context. System schematics group equipment by function so operators can read ventilation, lighting, power, or water in more detail.',
+              vi: 'Bản đồ địa lý giúp định vị trong toàn tuyến. Sơ đồ gom thiết bị theo chức năng để điều hành viên xem kỹ hơn từng hệ thống thông gió, chiếu sáng, điện hoặc nước.'
             },
             alt: {
               en: 'A twin tunnel with six zones. Buttons switch the devices shown: fans, lights, power, water, or other equipment.',
               vi: 'Hầm đôi chia sáu vùng. Các nút đổi nhóm thiết bị đang hiện: quạt, đèn, điện, nước hoặc thiết bị khác.'
             },
             layers: [
-              { id: 'vent', label: { en: 'Ventilation', vi: 'Thông gió' }, note: { en: 'Jet fans and airflow direction · amber: needs attention', vi: 'Quạt phản lực và hướng gió · màu cam: cần chú ý' } },
-              { id: 'light', label: { en: 'Lighting', vi: 'Chiếu sáng' }, note: { en: 'Luminaires · brighter in the zones next to the portals', vi: 'Dãy đèn · sáng hơn ở các vùng gần cửa hầm' } },
-              { id: 'power', label: { en: 'Power', vi: 'Điện' }, note: { en: 'Substations, feeder cable, and distribution points', vi: 'Trạm biến áp, tuyến cáp và điểm phân phối' } },
-              { id: 'water', label: { en: 'Water', vi: 'Nước' }, note: { en: 'Fire main with hydrants · P: drainage pump', vi: 'Ống chữa cháy và họng nước · P: bơm thoát nước' } },
-              { id: 'other', label: { en: 'Other equipment', vi: 'Thiết bị khác' }, note: { en: 'Entry barriers and cross-passage doors · amber: door open', vi: 'Thanh chắn cửa vào và cửa ngách · màu cam: cửa đang mở' } }
+              {
+                id: 'vent', label: { en: 'Ventilation', vi: 'Thông gió' },
+                note: { en: 'Jet fans and airflow direction', vi: 'Quạt phản lực và hướng gió' },
+                device: { name: { en: 'Jet fan', vi: 'Quạt phản lực' }, area: 'Z3 · S', state: { en: 'Needs review', vi: 'Cần kiểm tra' } }
+              },
+              {
+                id: 'light', label: { en: 'Lighting', vi: 'Chiếu sáng' },
+                note: { en: 'Luminaires by zone', vi: 'Dãy đèn theo khu vực' },
+                device: { name: { en: 'Lighting group', vi: 'Cụm đèn' }, area: 'Z2 · N', state: { en: 'On', vi: 'Đang bật' } }
+              },
+              {
+                id: 'power', label: { en: 'Power', vi: 'Điện' },
+                note: { en: 'Substations and distribution points', vi: 'Trạm biến áp và điểm phân phối' },
+                device: { name: { en: 'Distribution point', vi: 'Điểm phân phối' }, area: 'Z3 · S', state: { en: 'Available', vi: 'Sẵn sàng' } }
+              },
+              {
+                id: 'water', label: { en: 'Water', vi: 'Nước' },
+                note: { en: 'Water line and drainage equipment', vi: 'Tuyến ống và thiết bị thoát nước' },
+                device: { name: { en: 'Drainage pump', vi: 'Bơm thoát nước' }, area: 'Z3 / Z4', state: { en: 'Standby', vi: 'Đang chờ' } }
+              },
+              {
+                id: 'other', label: { en: 'Other equipment', vi: 'Thiết bị khác' },
+                note: { en: 'Entry barriers and cross-passage doors', vi: 'Thanh chắn cửa vào và cửa ngách' },
+                device: { name: { en: 'Cross-passage door', vi: 'Cửa ngách' }, area: 'Z4 / Z5', state: { en: 'Open', vi: 'Đang mở' } }
+              }
             ],
             points: [
-              { en: 'A shared base: tubes, zones, and direction never move.', vi: 'Nền chung: ống hầm, phân vùng và hướng xe không đổi.' },
-              { en: 'Each map shows only its own devices and their current state.', vi: 'Mỗi bản đồ chỉ hiện thiết bị của mình và trạng thái hiện tại.' },
-              { en: 'Devices are controlled from the map they appear on.', vi: 'Thiết bị được điều khiển ngay trên bản đồ chứa nó.' }
+              { en: 'Zoom levels give the overview and close-up different roles.', vi: 'Mỗi mức thu phóng phục vụ một góc nhìn tổng quan hoặc chi tiết.' },
+              { en: 'Filters adjust the information visible on the map.', vi: 'Bộ lọc điều chỉnh lượng thông tin đang hiện trên bản đồ.' },
+              { en: 'Choose a layer to inspect a sample device while the map stays in view.', vi: 'Chọn lớp để xem thiết bị mẫu trong khi bản đồ vẫn hiện bên trên.' }
             ]
           },
           {
             id: 'incident',
             visual: 'incident',
             name: { en: 'Incidents', vi: 'Sự cố' },
-            title: { en: 'Unexpected incidents, handled in one view.', vi: 'Sự cố bất ngờ, xử lý trong một màn hình.' },
+            title: { en: 'From a map alert to an incident record.', vi: 'Từ cảnh báo trên bản đồ đến hồ sơ sự cố.' },
             text: {
-              en: 'Control workflows cover the events nobody schedules, such as a stationary vehicle, a blocked lane, or a fire. The example here follows one from the first alarm to the audit record.',
-              vi: 'Các nghiệp vụ điều khiển bao quát những việc không ai lên lịch, như xe dừng, làn bị chặn hay hoả hoạn. Ví dụ ở đây đi theo một sự cố từ cảnh báo đầu tiên đến bản ghi kiểm toán.'
+              en: 'The workshops connect the map, incident list, and response plan. Choose a stage to see what the operator needs to know as the record changes.',
+              vi: 'Workshop nối bản đồ, danh sách sự cố và phương án ứng phó. Chọn từng bước để xem điều hành viên cần biết gì khi hồ sơ đổi trạng thái.'
             },
             alt: {
-              en: 'Schematic of a twin tunnel with six zones. A stopped vehicle sits in lane 2 of the southbound tube; the lane is closed upstream and the speed limit is lowered to 60.',
-              vi: 'Sơ đồ hầm đôi chia sáu vùng. Một xe dừng ở làn 2 của ống hầm hướng nam; làn này được đóng phía trước và tốc độ giới hạn hạ xuống 60.'
+              en: 'Illustrative tunnel overview. An event marker is highlighted in zone Z3 of the lower tube.',
+              vi: 'Tổng quan hầm minh hoạ. Điểm sự kiện được đánh dấu ở vùng Z3 của ống hầm bên dưới.'
             },
-            status: [
-              { tone: 'alert', label: { en: 'Lane 2 southbound', vi: 'Làn 2 hướng nam' }, value: { en: 'Closed upstream', vi: 'Đã đóng phía trước' } },
-              { tone: 'ok', label: { en: 'Ventilation', vi: 'Thông gió' }, value: { en: 'Normal', vi: 'Bình thường' } },
-              { tone: 'ok', label: { en: 'Lighting', vi: 'Chiếu sáng' }, value: { en: 'Normal', vi: 'Bình thường' } }
-            ],
             steps: [
-              { name: { en: 'Detect', vi: 'Phát hiện' }, text: { en: 'A stopped vehicle is flagged in lane 2. The alarm lands on the tunnel overview with its exact location.', vi: 'Một xe dừng được phát hiện ở làn 2. Cảnh báo hiện trên sơ đồ tổng quan của hầm, kèm đúng vị trí.' } },
-              { name: { en: 'Assess', vi: 'Đánh giá' }, text: { en: 'The operator opens the incident and sees the affected zone and the matching response plan side by side.', vi: 'Điều hành viên mở sự cố và thấy vùng bị ảnh hưởng cùng kịch bản ứng phó tương ứng nằm cạnh nhau.' } },
-              { name: { en: 'Respond', vi: 'Ứng phó' }, text: { en: 'The plan closes the lane upstream and lowers the speed limit. The operator confirms each step.', vi: 'Kịch bản đóng làn phía trước và hạ tốc độ giới hạn. Điều hành viên xác nhận từng bước một.' } },
-              { name: { en: 'Coordinate', vi: 'Phối hợp' }, text: { en: 'Ventilation and lighting status stay visible in the same view, so nothing requires switching applications.', vi: 'Trạng thái thông gió và chiếu sáng vẫn hiện trong cùng màn hình, nên không phải chuyển sang ứng dụng khác.' } },
-              { name: { en: 'Record', vi: 'Ghi nhận' }, text: { en: 'Each action is time-stamped, ready for the incident report and a later audit.', vi: 'Mỗi thao tác được ghi kèm thời điểm, sẵn cho báo cáo sự cố và kiểm toán sau này.' } }
+              {
+                id: 'locate', name: { en: 'Locate', vi: 'Định vị' }, status: { en: 'New alert', vi: 'Cảnh báo mới' },
+                title: { en: 'Keep the event in view', vi: 'Giữ sự kiện trong tầm nhìn' },
+                text: {
+                  en: 'The map marker and detail panel refer to the same event. The operator can read what was reported while keeping the surrounding zone in view.',
+                  vi: 'Điểm đánh dấu và bảng chi tiết cùng trỏ tới một sự kiện. Điều hành viên đọc nội dung cảnh báo mà vẫn thấy khu vực xung quanh.'
+                },
+                fields: [
+                  { label: { en: 'Reported event', vi: 'Sự kiện được báo' }, value: { en: 'Stopped vehicle', vi: 'Xe dừng' } },
+                  { label: { en: 'Selected area', vi: 'Khu vực đang xem' }, value: 'Z3 · S' }
+                ]
+              },
+              {
+                id: 'verify', name: { en: 'Verify', vi: 'Xác minh' }, status: { en: 'Under review', vi: 'Đang xác minh' },
+                title: { en: 'Give verification its own state', vi: 'Dành trạng thái riêng cho bước xác minh' },
+                text: {
+                  en: 'The record keeps the initial report and the verification state visible together. The incident list can show which records still need review.',
+                  vi: 'Hồ sơ hiện cùng lúc thông tin báo ban đầu và trạng thái xác minh. Danh sách sự cố cho biết hồ sơ nào vẫn cần kiểm tra.'
+                },
+                fields: [
+                  { label: { en: 'Reported event', vi: 'Sự kiện được báo' }, value: { en: 'Stopped vehicle', vi: 'Xe dừng' } },
+                  { label: { en: 'Verification', vi: 'Xác minh' }, value: { en: 'Review pending', vi: 'Chờ kiểm tra' } }
+                ]
+              },
+              {
+                id: 'compare', name: { en: 'Compare plans', vi: 'So sánh phương án' }, status: { en: 'Plan preview', vi: 'Xem trước phương án' },
+                title: { en: 'Review both plans', vi: 'Đối chiếu hai phương án' },
+                text: {
+                  en: 'The workshop prototype gives each plan its own preview and includes a combined view. Operators can check what a draft would change before applying it.',
+                  vi: 'Prototype workshop cho xem riêng từng phương án và xem cả hai trong một góc nhìn. Điều hành viên có thể kiểm tra thay đổi của bản dự thảo trước khi áp dụng.'
+                },
+                comparison: {
+                  current: { en: 'Existing traffic advisory', vi: 'Thông báo giao thông hiện tại' },
+                  proposed: { en: 'Draft advisory for the incident', vi: 'Thông báo dự thảo cho sự cố' }
+                }
+              },
+              {
+                id: 'archive', name: { en: 'Archive', vi: 'Lưu hồ sơ' }, status: { en: 'Closed', vi: 'Đã đóng' },
+                title: { en: 'Keep closed records available for review', vi: 'Giữ hồ sơ đã đóng để tra cứu' },
+                text: {
+                  en: 'Active and archived incidents have separate lists. The active list can stay focused on open work while closed records remain available for review.',
+                  vi: 'Sự cố đang xử lý và đã lưu có danh sách riêng. Danh sách đang xử lý tập trung vào việc còn mở, còn hồ sơ đã đóng vẫn tra cứu được.'
+                },
+                fields: [
+                  { label: { en: 'Record status', vi: 'Trạng thái hồ sơ' }, value: { en: 'Closed', vi: 'Đã đóng' } },
+                  { label: { en: 'List', vi: 'Danh sách' }, value: { en: 'Archived incidents', vi: 'Sự cố đã lưu' } }
+                ]
+              }
             ]
           },
           {
             id: 'network',
             visual: 'network',
             name: { en: 'Whole system', vi: 'Toàn hệ thống' },
-            title: { en: 'One system runs every device in the tunnel.', vi: 'Một hệ thống quản trị mọi thiết bị trong hầm.' },
+            title: { en: 'One system brings equipment and traffic into view.', vi: 'Một hệ thống theo dõi cả thiết bị lẫn giao thông.' },
             text: {
-              en: 'Yunex OMCS manages every device in the tunnel\'s operation and can change its state: cameras, power, water, ventilation, the pedestrian tunnel, emergency equipment. Adjoining traffic systems sit in the same picture.',
-              vi: 'Yunex OMCS quản trị và có thể thay đổi mọi thiết bị trong hệ thống vận hành của hầm: camera, điện, nước, thông gió, hầm đi bộ, thiết bị khẩn cấp. Các hệ thống giao thông phụ trợ nối với hầm cũng nằm trong cùng bức tranh.'
+              en: 'Yunex OMCS brings tunnel equipment and adjoining traffic systems into a shared operator interface. Equipment views group status and details by subsystem or device.',
+              vi: 'Yunex OMCS đưa thiết bị trong hầm và hệ thống giao thông liền kề về cùng một giao diện. Màn hình thiết bị nhóm trạng thái và thông tin theo phân hệ hoặc thiết bị.'
             },
             alt: {
               en: 'The tunnel in the centre, inside one control system, linked to seven groups: cameras, power, water, ventilation, pedestrian tunnel, emergency, and adjoining traffic.',
@@ -319,57 +385,120 @@ window.PORTFOLIO_DATA = {
               { tone: 'ok', label: { en: 'Adjoining traffic', vi: 'Giao thông phụ trợ' } }
             ],
             points: [
-              { en: 'Every device group is reached the same way, in one interface.', vi: 'Mọi nhóm thiết bị mở theo cùng một cách, trong một giao diện.' },
-              { en: 'State is shown before a change, and each change is confirmed.', vi: 'Trạng thái hiện trước khi đổi, thay đổi nào cũng cần xác nhận.' },
-              { en: 'A clear line between what is controlled and what is view-only.', vi: 'Ranh giới rõ giữa phần được điều khiển và phần chỉ để xem.' }
+              { en: 'Subsystem views group related equipment together.', vi: 'Màn hình phân hệ gom những thiết bị liên quan vào cùng chỗ.' },
+              { en: 'Equipment panels bring status and related details together.', vi: 'Bảng thiết bị đặt trạng thái và thông tin liên quan cạnh nhau.' },
+              { en: 'Monitoring and control actions have distinct roles in the interface.', vi: 'Theo dõi và thao tác điều khiển có vai trò riêng trong giao diện.' }
             ]
           }
         ]
       },
       challenge: {
-        en: 'Operators run the whole tunnel from one application that integrates its sub-systems. Traffic standards and control-room procedures had to become requirements and HMI screens that stay legible while an incident unfolds.',
-        vi: 'Điều hành viên vận hành cả đường hầm từ một ứng dụng tích hợp các hệ thống con. Tiêu chuẩn giao thông và quy trình phòng điều khiển phải trở thành yêu cầu và màn hình HMI vẫn dễ đọc khi sự cố đang diễn ra.'
+        en: 'When an alert appears, the operator needs its location, the surrounding equipment state, and the next action. The interface had to preserve that context across maps, equipment details, and incident records.',
+        vi: 'Khi có cảnh báo, điều hành viên cần biết vị trí, trạng thái thiết bị xung quanh và bước tiếp theo. Giao diện cần giữ ngữ cảnh khi chuyển giữa bản đồ, chi tiết thiết bị và hồ sơ sự cố.'
       },
       contributions: [
         {
-          en: 'Converted operational standards into functional requirements, workflows, and implementation-ready documentation.',
-          vi: 'Chuyển tiêu chuẩn vận hành thành yêu cầu chức năng, quy trình và tài liệu sẵn sàng triển khai.'
+          en: 'Translated operational standards into functional requirements and coordinated them with operations, engineering, and delivery stakeholders.',
+          vi: 'Chuyển tiêu chuẩn vận hành thành yêu cầu chức năng và thống nhất với các bên vận hành, kỹ thuật và triển khai.'
         },
         {
-          en: 'Designed the overview for the control room\'s video wall and adapted each module for smaller operator screens.',
-          vi: 'Thiết kế tổng quan cho màn hình ghép lớn của phòng điều khiển và chỉnh từng module cho màn hình nhỏ hơn.'
+          en: 'Designed the video-wall overview and adapted modules for the operator desk, including signs, subsystem maps, and device details.',
+          vi: 'Thiết kế tổng quan cho màn hình ghép và điều chỉnh module tại bàn điều hành, gồm bảng biển, sơ đồ phân hệ và chi tiết thiết bị.'
         },
         {
-          en: 'Designed the system of signs and signals shown on the interface, with their states.',
-          vi: 'Thiết kế hệ thống bảng biển và tín hiệu hiển thị trên giao diện, kèm các trạng thái.'
+          en: 'Designed incident and traffic workflows and documented how operators move between monitoring, verification, and response review.',
+          vi: 'Thiết kế luồng sự cố và giao thông, đặc tả cách điều hành viên chuyển giữa theo dõi, xác minh và rà phương án ứng phó.'
         },
         {
-          en: 'Designed separate maps for ventilation, lighting, power, water, and other automated tunnel equipment.',
-          vi: 'Thiết kế các bản đồ riêng cho thông gió, chiếu sáng, điện, nước và những thiết bị tự động khác trong hầm.'
+          en: 'Built reusable OMCS navigation, symbols, and interface states with accessibility and information hierarchy in mind.',
+          vi: 'Xây dựng điều hướng, ký hiệu và trạng thái dùng lại cho OMCS, chú trọng khả năng tiếp cận và phân cấp thông tin.'
         },
         {
-          en: 'Designed control workflows for unexpected incidents and for the adjoining traffic systems connected to the tunnel.',
-          vi: 'Thiết kế nghiệp vụ điều khiển cho sự cố bất ngờ và cho các hệ thống giao thông phụ trợ nối trực tiếp với hầm.'
+          en: 'Prepared design specifications and maintained functional documentation for implementation, governance, and audit review.',
+          vi: 'Chuẩn bị đặc tả thiết kế và duy trì tài liệu chức năng phục vụ triển khai, quản trị và kiểm toán.'
+        }
+      ],
+      process: {
+        title: { en: 'From operator tasks to engineering handoff', vi: 'Từ nghiệp vụ điều hành đến bàn giao kỹ thuật' },
+        lead: {
+          en: 'The functional requirements gave each screen a purpose. The workshop prototypes made the decisions and state changes concrete enough to review.',
+          vi: 'Yêu cầu chức năng xác định mục đích của từng màn hình. Prototype workshop cụ thể hoá quyết định thiết kế và các bước chuyển trạng thái để rà soát.'
+        },
+        steps: [
+          {
+            title: { en: 'Define the operator tasks', vi: 'Xác định tác vụ điều hành' },
+            detail: { en: 'Identify the context operators need to locate an alert, inspect a device, and decide what to verify.', vi: 'Xác định thông tin cần có để định vị cảnh báo, xem thiết bị và quyết định nội dung cần xác minh.' },
+            artifact: { en: 'Functional requirements and workflow', vi: 'Yêu cầu chức năng và luồng nghiệp vụ' }
+          },
+          {
+            title: { en: 'Organise the views', vi: 'Tổ chức các góc nhìn' },
+            detail: { en: 'Give the wall overview, subsystem schematic, and detail panel clear roles while keeping the location recognisable.', vi: 'Phân vai trò cho màn hình lớn, sơ đồ phân hệ và bảng chi tiết, đồng thời giữ vị trí dễ nhận biết.' },
+            artifact: { en: 'Navigation variants and map views', vi: 'Biến thể điều hướng và góc nhìn bản đồ' }
+          },
+          {
+            title: { en: 'Prototype the state changes', vi: 'Dựng prototype chuyển trạng thái' },
+            detail: { en: 'Walk through incident verification, plan preview, and archiving to see what information carries forward at each step.', vi: 'Đi qua xác minh, xem trước phương án và lưu hồ sơ để rà thông tin cần giữ qua từng bước.' },
+            artifact: { en: 'Incident and equipment prototypes', vi: 'Prototype sự cố và chi tiết thiết bị' }
+          },
+          {
+            title: { en: 'Document for handoff', vi: 'Đặc tả để bàn giao' },
+            detail: { en: 'Record the shared patterns and screen details so engineering can trace UI decisions back to the operator tasks.', vi: 'Ghi lại mẫu dùng chung và chi tiết màn hình để kỹ thuật đối chiếu quyết định giao diện với tác vụ điều hành.' },
+            artifact: { en: 'Component library and handoff frames', vi: 'Thư viện component và frame bàn giao' }
+          }
+        ]
+      },
+      elements: [
+        {
+          id: 'signal',
+          title: { en: 'Lane signal states', vi: 'Trạng thái tín hiệu làn' },
+          detail: { en: 'Shape, colour, and labels show whether the signal is on, off, or faulty.', vi: 'Hình dạng, màu và nhãn cho biết tín hiệu đang bật, tắt hay lỗi.' }
         },
         {
-          en: 'Coordinated requirements across operational, engineering, and delivery stakeholders.',
-          vi: 'Điều phối yêu cầu giữa các bên liên quan ở mảng vận hành, kỹ thuật và triển khai.'
+          id: 'device',
+          title: { en: 'Device detail panel', vi: 'Bảng chi tiết thiết bị' },
+          detail: { en: 'The panel pairs each sample device’s status with its location.', vi: 'Bảng chi tiết hiển thị vị trí và trạng thái của thiết bị mẫu đang chọn.' },
+          caseId: 'maps'
         },
         {
-          en: 'Applied usability, information hierarchy, accessibility, ISO, and WCAG considerations to interface decisions.',
-          vi: 'Áp dụng các cân nhắc về tính khả dụng, phân cấp thông tin, accessibility, ISO và WCAG vào quyết định giao diện.'
+          id: 'plan',
+          title: { en: 'Response plan preview', vi: 'Xem trước phương án ứng phó' },
+          detail: { en: 'Review each example plan on its own, or compare both side by side.', vi: 'Xem riêng từng phương án mẫu hoặc đặt cả hai cạnh nhau để đối chiếu.' },
+          caseId: 'incident', stepId: 'compare'
+        }
+      ],
+      designDecisions: [
+        {
+          title: { en: 'Leave room for the map', vi: 'Dành chỗ cho bản đồ' },
+          detail: {
+            en: 'Expanded navigation keeps labels readable. Compact variants make room for the schematic, while subsystem icons identify each view.',
+            vi: 'Điều hướng mở rộng giúp đọc nhãn. Bản thu gọn dành chỗ cho sơ đồ, còn biểu tượng theo phân hệ giúp nhận ra từng màn hình.'
+          }
         },
         {
-          en: 'Built the Yunex OMCS design system: design standards, components, and interface documentation.',
-          vi: 'Xây dựng design system của Yunex OMCS: chuẩn thiết kế, component và tài liệu giao diện.'
+          title: { en: 'Keep location in view', vi: 'Giữ ngữ cảnh vị trí' },
+          detail: {
+            en: 'Zoom levels and filters reduce map clutter. Detail panels bring the selected item into focus while keeping the surrounding map in view.',
+            vi: 'Mức thu phóng và bộ lọc giúp bản đồ bớt dày thông tin. Bảng chi tiết làm rõ mục được chọn và giữ bản đồ xung quanh trong tầm nhìn.'
+          }
         },
         {
-          en: 'Maintained documentation supporting governance and audit activities.',
-          vi: 'Duy trì tài liệu phục vụ hoạt động quản trị và kiểm toán.'
+          title: { en: 'Distinguish status from interaction', vi: 'Phân biệt trạng thái và tương tác' },
+          detail: {
+            en: 'Pictograms and status markers represent equipment. Focus and disabled styles show which control has focus and which are unavailable.',
+            vi: 'Ký hiệu và chỉ báo thể hiện thiết bị cùng trạng thái. Kiểu focus và vô hiệu hóa cho biết nút nào đang nhận focus và nút nào không dùng được.'
+          }
+        },
+        {
+          title: { en: 'Review each incident transition', vi: 'Rà từng bước chuyển của sự cố' },
+          detail: {
+            en: 'Prototypes cover creating, verifying, and closing an incident. A response-plan preview shows current and proposed actions for review.',
+            vi: 'Prototype mô tả bước tạo, xác minh và đóng sự cố. Bản xem trước phương án ứng phó hiển thị thao tác hiện tại và đề xuất để rà soát.'
+          }
         }
       ],
       deliverables: [
         { en: 'Functional workflows', vi: 'Quy trình chức năng' },
+        { en: 'Workshop prototypes', vi: 'Prototype workshop' },
         { en: 'Video wall overview', vi: 'Tổng quan cho màn hình lớn' },
         { en: 'Operator desk modules', vi: 'Module cho bàn điều hành' },
         { en: 'Sign and signal library', vi: 'Thư viện bảng biển, tín hiệu' },
@@ -381,21 +510,21 @@ window.PORTFOLIO_DATA = {
       ],
       outcomes: [
         {
-          en: 'Created a clearer bridge between operational standards and implementable system behavior.',
-          vi: 'Tạo cầu nối rõ ràng hơn giữa tiêu chuẩn vận hành và hành vi hệ thống có thể triển khai.'
+          en: 'Workshop prototypes made map navigation, equipment details, and incident steps concrete enough for review.',
+          vi: 'Prototype workshop cụ thể hóa điều hướng bản đồ, chi tiết thiết bị và từng bước xử lý sự cố để đội dự án rà soát.'
         },
         {
-          en: 'Supported consistent monitoring workflows across a complex realtime environment.',
-          vi: 'Hỗ trợ quy trình giám sát nhất quán trong một môi trường thời gian thực phức tạp.'
+          en: 'A shared component library documented navigation, symbols, and states for reuse across operator views.',
+          vi: 'Thư viện component ghi lại điều hướng, ký hiệu và trạng thái để dùng lại giữa các màn hình điều hành.'
         },
         {
-          en: 'Produced structured documentation for stakeholder review and audit support.',
-          vi: 'Tạo bộ tài liệu có cấu trúc cho các bên liên quan review và phục vụ kiểm toán.'
+          en: 'Handoff frames and functional documentation gave engineering and delivery a reference to review.',
+          vi: 'Frame bàn giao và tài liệu chức năng tạo đầu mối để đội kỹ thuật và triển khai đối chiếu.'
         }
       ],
       disclosure: {
-        en: 'Project facts come from public announcements. Operational screens and infrastructure-sensitive details are not shown, and the schematics are illustrative.',
-        vi: 'Thông tin dự án lấy từ các thông báo công khai. Màn hình vận hành và chi tiết nhạy cảm về hạ tầng không được hiển thị, còn các sơ đồ chỉ là minh hoạ.'
+        en: 'Project facts come from public announcements. The interface examples, walkthrough, and diagrams use fictional layouts and records.',
+        vi: 'Thông tin dự án lấy từ thông báo công khai. Giao diện mô phỏng, luồng tương tác và sơ đồ dùng bố cục và dữ liệu giả định.'
       }
     },
     {

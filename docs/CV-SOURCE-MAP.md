@@ -30,9 +30,21 @@ Since 2026-11-27 the site frames this positioning around the delivery workflow: 
 | Project | Public focus | Disclosure decision |
 |---|---|---|
 | BeeTrade AI Trading Platform | Trading workflows, realtime dashboards, design system, requirements, API logic, UAT | Screens, metrics, and confidential logic omitted |
-| Western Harbour Tunnel System | Operational standards, HMI, realtime monitoring, accessibility, documentation, design system (the system and its design team are both referred to as "Yunex OMCS" on the site, per the owner). Areas of work in "In practice" (video wall and desk modules, sign system, system maps, incident control, one system managing all tunnel equipment and the adjoining traffic systems) as described by the portfolio owner. Public context (tunnel length, lanes, parties, OMCS on Yutraffic Varia) from the Yunex Traffic newsroom article of 21 Dec 2023 and the Yunex Traffic Australia page | Infrastructure-sensitive details omitted. All schematics in "In practice" are illustrative and labelled as such on the page |
+| Western Harbour Tunnel System | Operational standards, HMI, realtime monitoring, accessibility, documentation, and design system. Scope and role come from the portfolio owner. The Yunex Traffic newsroom article of 21 Dec 2023 and the Yunex Traffic Australia page support the public project facts. OMCS Workshop 1.1–1.5 support the design decisions and prototype descriptions | Summaries of workshop designs and original schematics with illustrative layouts and data |
 | Thanh Hoa SME Digital Transformation | Customer journeys, workflows, websites, CRM/automation opportunities | Client details grouped and generalized |
 | Tribe Fintech | Third-party API assessment, requirements, feasibility, risk | Vendor and integration details omitted |
+
+The OMCS workshops document design and handoff work by the team.
+
+| Workshop | Evidence used |
+|---|---|
+| 1.1 | Device detail prototypes and design-system references for navigation, device symbols, status, and interaction states |
+| 1.2 | Operator modules, handoff frames, and navigation icon alternatives for subsystem schematics |
+| 1.3 | Expanded and collapsed schematic navigation, device details in map views, and schematic zoom levels |
+| 1.4 | Updated navigation variants, selection lists, and navigation within equipment detail views |
+| 1.5 | Incident lists and prototypes for creation, verification, response-plan review, and closure, alongside map filters and incident detail views |
+
+The portfolio’s device inspector draws on the detail panels and schematic views in Workshops 1.1–1.4. The incident walkthrough draws on the map detail, verification, plan previews, and active and archived lists in Workshop 1.5. Both use fictional records and locations.
 
 ## Normalization decisions
 
