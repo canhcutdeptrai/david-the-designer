@@ -40,8 +40,8 @@ window.PORTFOLIO_DATA = {
       title: { en: 'UX & Product Design', vi: 'Thiết kế UX & sản phẩm' },
       icon: 'draw',
       statement: {
-        en: 'Design judgment paired with AI-assisted exploration gets from flows to tested prototypes faster.',
-        vi: 'Kết hợp con mắt thiết kế với AI để thử nhanh nhiều phương án, đi từ user flow tới prototype đã kiểm thử trong thời gian ngắn hơn.'
+        en: 'Design judgment paired with AI-assisted exploration gets from flows to tested prototypes in less time.',
+        vi: 'Kết hợp con mắt thiết kế với AI để thử nhiều phương án, đi nhanh hơn từ user flow tới prototype đã kiểm thử.'
       },
       skills: [
         { en: 'User flows', vi: 'User flow' },
@@ -59,7 +59,7 @@ window.PORTFOLIO_DATA = {
       icon: 'hub',
       statement: {
         en: 'Workflows, API behavior, data, and dashboards are defined in one spec that both people and AI tools can work from.',
-        vi: 'Luồng hệ thống, API, dữ liệu và dashboard được mô tả trong cùng một bản đặc tả, để cả người lẫn công cụ AI đều làm việc từ đó.'
+        vi: 'Luồng hệ thống, API, dữ liệu và dashboard được mô tả trong một bản đặc tả chung, dùng cho cả người lẫn công cụ AI.'
       },
       skills: [
         { en: 'System workflows', vi: 'Luồng hệ thống' },
@@ -76,7 +76,7 @@ window.PORTFOLIO_DATA = {
       title: { en: 'Delivery with AI', vi: 'Triển khai cùng AI' },
       icon: 'psychology',
       statement: {
-        en: 'Specs carry through to planning, UAT, and handoff, with AI tools handling documentation and automation and a person reviewing each step.',
+        en: 'Specs carry through to planning, UAT, and handoff. AI tools handle documentation and automation; a person reviews each step.',
         vi: 'Đưa đặc tả vào lập kế hoạch, UAT và bàn giao. Công cụ AI lo phần tài liệu và tự động hoá, còn mỗi bước đều có người rà soát.'
       },
       skills: [
@@ -104,12 +104,12 @@ window.PORTFOLIO_DATA = {
       },
       challenge: {
         en: 'Bring multiple high-density trading workflows into a coherent product experience while keeping business logic, interface behavior, and implementation aligned.',
-        vi: 'Đưa nhiều quy trình giao dịch dày đặc thông tin về một trải nghiệm sản phẩm thống nhất, đồng thời giữ cho logic nghiệp vụ, hành vi giao diện và phần triển khai khớp nhau.'
+        vi: 'Đưa nhiều quy trình giao dịch dày đặc thông tin về một trải nghiệm thống nhất, mà vẫn giữ logic nghiệp vụ, hành vi giao diện và phần triển khai khớp nhau.'
       },
       contributions: [
         {
           en: 'Defined requirements and end-to-end workflows across trading, wallet, transaction, reporting, and monitoring modules.',
-          vi: 'Xác định yêu cầu và quy trình từ đầu đến cuối cho các module giao dịch, ví, lịch sử giao dịch, báo cáo và giám sát.'
+          vi: 'Xác định yêu cầu và các quy trình từ đầu đến cuối cho những module giao dịch, ví, lịch sử giao dịch, báo cáo và giám sát.'
         },
         {
           en: 'Designed realtime dashboards, market monitoring, position tracking, and portfolio experiences for web platforms.',
@@ -152,7 +152,7 @@ window.PORTFOLIO_DATA = {
       ],
       disclosure: {
         en: 'Summary only. Product screens, metrics, and confidential implementation details are left out.',
-        vi: 'Chỉ là bản tóm tắt. Màn hình sản phẩm, số liệu và chi tiết triển khai thuộc diện bảo mật không được đưa lên.'
+        vi: 'Chỉ là bản tóm tắt. Màn hình sản phẩm, số liệu và chi tiết triển khai bảo mật không được đưa lên.'
       }
     },
     {
@@ -182,7 +182,7 @@ window.PORTFOLIO_DATA = {
         },
         {
           en: 'Coordinated requirements across operational, engineering, and delivery stakeholders.',
-          vi: 'Điều phối yêu cầu giữa các bên vận hành, kỹ thuật và triển khai.'
+          vi: 'Điều phối yêu cầu giữa các bên liên quan ở mảng vận hành, kỹ thuật và triển khai.'
         },
         {
           en: 'Applied usability, information hierarchy, accessibility, ISO, and WCAG considerations to interface decisions.',
@@ -216,7 +216,7 @@ window.PORTFOLIO_DATA = {
       ],
       disclosure: {
         en: 'Summary only. Operational screens and infrastructure-sensitive details are not shown.',
-        vi: 'Chỉ là bản tóm tắt. Màn hình vận hành và các chi tiết nhạy cảm về hạ tầng không được hiển thị.'
+        vi: 'Chỉ là bản tóm tắt. Màn hình vận hành và chi tiết nhạy cảm về hạ tầng không được hiển thị.'
       }
     },
     {
@@ -233,7 +233,7 @@ window.PORTFOLIO_DATA = {
       },
       challenge: {
         en: 'Help small businesses move from fragmented customer touchpoints and manual operations toward clearer journeys, digital workflows, and practical adoption roadmaps.',
-        vi: 'Giúp doanh nghiệp nhỏ chuyển từ các điểm chạm khách hàng rời rạc và vận hành thủ công sang hành trình rõ ràng hơn, quy trình số và lộ trình áp dụng khả thi.'
+        vi: 'Giúp các doanh nghiệp nhỏ chuyển từ những điểm chạm khách hàng rời rạc và vận hành thủ công sang hành trình rõ ràng hơn, quy trình số và lộ trình áp dụng khả thi.'
       },
       contributions: [
         {
@@ -242,7 +242,7 @@ window.PORTFOLIO_DATA = {
         },
         {
           en: 'Designed website structures, digital touchpoints, reporting dashboards, and implementation roadmaps.',
-          vi: 'Thiết kế cấu trúc website, điểm chạm số, dashboard báo cáo và lộ trình triển khai.'
+          vi: 'Thiết kế cấu trúc website, các điểm chạm số, dashboard báo cáo và lộ trình triển khai từng bước.'
         },
         {
           en: 'Identified practical opportunities for CRM, automation, AI-assisted operations, and future SaaS adoption.',
@@ -250,7 +250,7 @@ window.PORTFOLIO_DATA = {
         },
         {
           en: 'Coordinated implementation activities between business owners and delivery teams.',
-          vi: 'Điều phối hoạt động triển khai giữa chủ doanh nghiệp và đội thực hiện.'
+          vi: 'Điều phối các hoạt động triển khai giữa chủ doanh nghiệp và đội ngũ thực hiện.'
         },
         {
           en: 'Applied AI-assisted development and automation concepts to improve delivery speed and operational efficiency.',
@@ -268,7 +268,7 @@ window.PORTFOLIO_DATA = {
       outcomes: [
         {
           en: 'Turned broad digital-transformation goals into prioritized, actionable initiatives.',
-          vi: 'Biến mục tiêu chuyển đổi số chung chung thành các sáng kiến có thứ tự ưu tiên và làm được ngay.'
+          vi: 'Biến mục tiêu chuyển đổi số chung chung thành sáng kiến có ưu tiên, làm được ngay.'
         },
         {
           en: 'Connected customer-facing experience with internal operational improvements.',
@@ -294,7 +294,7 @@ window.PORTFOLIO_DATA = {
       visual: 'api',
       summary: {
         en: 'Business and technical analysis for third-party API integrations, feature feasibility, and delivery documentation in a fintech product context.',
-        vi: 'Phân tích nghiệp vụ và kỹ thuật cho việc tích hợp API bên thứ ba, đánh giá tính khả thi của tính năng và tài liệu triển khai trong bối cảnh sản phẩm fintech.'
+        vi: 'Phân tích nghiệp vụ và kỹ thuật cho tích hợp API bên thứ ba, đánh giá tính khả thi của tính năng và tài liệu triển khai trong bối cảnh sản phẩm fintech.'
       },
       challenge: {
         en: 'Translate third-party API capabilities and constraints into viable product workflows, integration requirements, and stakeholder decisions.',
@@ -307,7 +307,7 @@ window.PORTFOLIO_DATA = {
         },
         {
           en: 'Defined functional requirements, integration approaches, and supporting technical documentation.',
-          vi: 'Xác định yêu cầu chức năng, hướng tích hợp và tài liệu kỹ thuật đi kèm.'
+          vi: 'Xác định các yêu cầu chức năng, phương án tích hợp và bộ tài liệu kỹ thuật đi kèm.'
         },
         {
           en: 'Conducted risk analysis for new features and supported stakeholder review.',
@@ -336,7 +336,7 @@ window.PORTFOLIO_DATA = {
         },
         {
           en: 'Reduced ambiguity between product requirements and third-party API behavior.',
-          vi: 'Giảm sự mơ hồ giữa yêu cầu sản phẩm và hành vi của API bên thứ ba.'
+          vi: 'Giảm bớt sự mơ hồ giữa yêu cầu sản phẩm và hành vi thực tế của API bên thứ ba.'
         }
       ],
       disclosure: {
@@ -359,7 +359,7 @@ window.PORTFOLIO_DATA = {
       period: { en: '2022 — Present', vi: '2022 — Hiện tại' },
       title: {
         en: 'Independent Product & Digital Transformation Consultant',
-        vi: 'Tư vấn độc lập về sản phẩm & chuyển đổi số'
+        vi: 'Chuyên gia tư vấn độc lập về sản phẩm & chuyển đổi số'
       },
       organization: {
         en: 'Selected enterprise and SME engagements',
