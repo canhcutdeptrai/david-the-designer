@@ -25,8 +25,11 @@ Site tĩnh thuần HTML/CSS/JS: không build step, không phụ thuộc CDN. Dep
 │   └── fonts/               Geist, Geist Mono, Material Icons Outlined (tự host)
 ├── docs/                Tài liệu nội bộ và hồ sơ CV tổng hợp (có trên git, không deploy)
 ├── tools/check.mjs      Kiểm tra cấu trúc: dữ liệu dự án, bản dịch, biến CSS, skill (không deploy)
-├── CLAUDE.md            Luật phân xử cho Claude Code khi các nguồn chỉ dẫn mâu thuẫn (không deploy)
-├── .claude/skills/      Bộ skill của dự án: UX, thị giác, chuyển động (không deploy)
+├── AGENTS.md            Luật cho mọi công cụ AI: thứ tự ưu tiên, khung case study, cách chọn skill (không deploy)
+├── CLAUDE.md            Một dòng trỏ về AGENTS.md, để Claude Code đọc cùng bộ luật
+├── ai/PLAYBOOK.md       Mục lục bộ hướng dẫn cho mọi công cụ AI: việc nào đọc bài nào (không deploy)
+├── ai/playbook/         30 bài hướng dẫn (skill): UX, thị giác, chuyển động
+├── .claude/skills       Liên kết tới ai/playbook để Claude Code tự nạp
 └── _archive/            Kho lưu trữ cục bộ (không lên git, không deploy)
 ```
 
@@ -72,7 +75,7 @@ python3 -m http.server 4173
 
 ## Deploy
 
-Vercel: Framework Preset `Other`, Root Directory để trống (gốc repo), không cần Build Command. `.vercelignore` loại `docs/`, `tools/`, `_archive/`, `.claude/`, `CLAUDE.md` và `README.md` khỏi bản deploy.
+Vercel: Framework Preset `Other`, Root Directory để trống (gốc repo), không cần Build Command. `.vercelignore` loại `docs/`, `tools/`, `ai/`, `_archive/`, `.claude/`, `AGENTS.md`, `CLAUDE.md` và `README.md` khỏi bản deploy.
 
 ## Tài liệu
 
@@ -87,8 +90,9 @@ Vercel: Framework Preset `Other`, Root Directory để trống (gốc repo), kh�
 | [docs/CV.md](docs/CV.md) | Hồ sơ tổng hợp: nội dung 9 bản CV gộp thành một file, sắp theo ba vai trò chính (UI/UX · Product Design, Business Analysis · Product Owner, Solution · Consulting) và ba kỹ năng hỗ trợ (Graphic Design, Sales, Marketing) |
 | [docs/DAVID-AI-SDLC.md](docs/DAVID-AI-SDLC.md) | Ghi chú tham khảo: bản chép bộ 40 slide "AI trong SDLC — Chiến lược chuyển đổi" của OneMount. Không phải tác phẩm của chủ repo |
 | [docs/ARCHIVE.md](docs/ARCHIVE.md) | Những phần đã gỡ khỏi repo, đang nằm ở đâu, cách khôi phục |
-| [CLAUDE.md](CLAUDE.md) | Thứ tự ưu tiên giữa tài liệu, mã và skill; bộ giá trị chuyển động của site |
-| [.claude/skills/SOURCES.md](.claude/skills/SOURCES.md) | Danh sách skill, repo gốc, commit và giấy phép |
+| [AGENTS.md](AGENTS.md) | Luật cho mọi công cụ AI: thứ tự ưu tiên giữa tài liệu, mã và skill; khung case study; giá trị chuyển động và thị giác |
+| [ai/PLAYBOOK.md](ai/PLAYBOOK.md) | Mục lục Design Playbook: việc nào đọc bài hướng dẫn nào |
+| [ai/playbook/SOURCES.md](ai/playbook/SOURCES.md) | Danh sách skill, repo gốc, commit và giấy phép |
 
 ## Làm việc trên nhiều máy
 

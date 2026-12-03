@@ -1,7 +1,8 @@
-# Bộ skill của dự án
+# Nguồn của các bài trong Design Playbook
 
-Mỗi skill là một thư mục ngay dưới `.claude/skills/` (Claude Code chỉ tìm skill ở cấp này, nên không
-gom vào thư mục con). Luật phân xử khi các skill mâu thuẫn nhau nằm ở [CLAUDE.md](../../CLAUDE.md).
+Mục lục và cách dùng: [PLAYBOOK.md](../PLAYBOOK.md). Mỗi bài (skill) là một thư mục ngay dưới `ai/playbook/`, đọc được bằng mọi công cụ AI. `.claude/skills` là liên kết
+tới thư mục này để Claude Code tự nạp (Claude Code chỉ tìm skill ở một cấp, nên không
+gom vào thư mục con). Luật phân xử khi các skill mâu thuẫn nhau nằm ở [AGENTS.md](../../AGENTS.md).
 
 ## Viết riêng cho dự án
 

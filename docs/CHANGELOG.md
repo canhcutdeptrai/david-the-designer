@@ -35,7 +35,7 @@ Khung năm tab, cố định cho mọi dự án: 01 Yêu cầu, 02 Bài toán UX
 | File | Vai trò |
 |---|---|
 | `README.md` | Cấu trúc file, cách sửa nội dung, hai ngôn ngữ, deploy |
-| `CLAUDE.md` | Luật cho AI: thứ tự ưu tiên, mỗi thứ sửa ở một nơi, khung case study, giá trị chuyển động và thị giác, cách chọn skill |
+| `AGENTS.md` | Luật cho mọi công cụ AI (`CLAUDE.md` chỉ trỏ về đây): thứ tự ưu tiên, mỗi thứ sửa ở một nơi, khung case study, giá trị chuyển động và thị giác, cách chọn skill |
 | `docs/ADDING-A-PROJECT.md` | Bảy bước thêm dự án mới, khung dữ liệu để chép, bảng lỗi hay gặp |
 | `docs/CONTENT-GUIDE.md` | Cách viết case study, khung năm tab, bảo mật |
 | `docs/DATA-MODEL.md` | Từng trường trong `portfolio-data.js` |
@@ -43,9 +43,10 @@ Khung năm tab, cố định cho mọi dự án: 01 Yêu cầu, 02 Bài toán UX
 | `docs/CV.md`, `docs/CV-SOURCE-MAP.md` | Hồ sơ gốc và phần nào đã đưa lên site |
 | `docs/ARCHIVE.md` | Những gì đã gỡ khỏi repo và cách lấy lại |
 | `tools/check.mjs` | Bộ kiểm tra cấu trúc, chạy bằng `node tools/check.mjs` |
-| `.claude/skills/` | 30 skill, nguồn và giấy phép ở `SOURCES.md` |
+| `ai/PLAYBOOK.md` | Mục lục Design Playbook: việc nào đọc bài hướng dẫn nào. File đầu tiên một công cụ AI cần mở sau `AGENTS.md` |
+| `ai/playbook/` | 30 bài hướng dẫn (skill), nguồn và giấy phép ở `SOURCES.md` |
 
-### Bộ skill
+### Design Playbook (bộ skill)
 
 | Nhóm | Số skill | Nguồn |
 |---|---|---|
@@ -58,6 +59,19 @@ Khung năm tab, cố định cho mọi dự án: 01 Yêu cầu, 02 Bài toán UX
 Khi các skill nói khác nhau hoặc khác với site, `CLAUDE.md` quyết định: giá trị thật luôn lấy từ `theme.css` và `portfolio.css`, skill chỉ cung cấp nguyên tắc.
 
 ## 2. Lịch sử
+
+### 2026-12-03 · Bộ luật và skill không còn phụ thuộc Claude
+
+Mục tiêu: công cụ AI nào cũng làm tiếp được theo cùng bộ luật khi đổi công cụ.
+
+| Thay đổi | Chi tiết |
+|---|---|
+| `CLAUDE.md` đổi thành `AGENTS.md` | `AGENTS.md` là tên file mà nhiều công cụ AI tự đọc. `CLAUDE.md` còn một dòng `@AGENTS.md` để Claude Code nạp cùng nội dung |
+| `.claude/skills/` chuyển thành `ai/playbook/` | Bộ skill mang tên chung "Design Playbook". 30 bài giữ nguyên nội dung và tên file `SKILL.md`. `.claude/skills` là liên kết tới `ai/playbook` để Claude Code vẫn tự nạp |
+| Thêm mục lục `ai/PLAYBOOK.md` | Một file cho mọi công cụ AI: cách dùng, ba bảng việc nào đọc bài nào (UX, thị giác, chuyển động), lưu ý khi đọc bài chép từ repo ngoài, cách thêm bài mới |
+| Bộ kiểm tra | `tools/check.mjs` đọc bài ở `ai/playbook`, báo lỗi nếu một bài chưa có trong mục lục, một link trong mục lục trỏ sai, hoặc liên kết và dòng trỏ của Claude bị hỏng |
+
+Các mục cũ hơn bên dưới nhắc `CLAUDE.md` và `.claude/skills/`: đó là tên ở thời điểm ấy.
 
 ### 2026-12-03 · Gộp vào `main` và gom nguồn dự án về một file
 
@@ -97,7 +111,7 @@ Kết quả rà soát:
 | Trang Yunex OMCS từ bảy mục gộp về năm tab; nội dung cũ giữ nguyên, đổi chỗ | `portfolio.js` |
 | Thêm trường `business` và `ux` (đoạn dẫn và ba dòng có nhãn cố định) cho cả bốn dự án, thay trường `challenge` | `portfolio-data.js` |
 | Thêm danh mục "Prototype bao quát những gì" (sáu thẻ, mỗi thẻ mở một mảng mô phỏng) và mảng "Bố cục" cho Yunex OMCS | `portfolio-data.js`, `portfolio.js`, `portfolio.css` |
-| Ghi khung vào quy trình | `CLAUDE.md`, `docs/CONTENT-GUIDE.md`, `docs/DATA-MODEL.md`, `.claude/skills/ux-from-brief/SKILL.md` |
+| Ghi khung vào quy trình | `CLAUDE.md`, `docs/CONTENT-GUIDE.md`, `docs/DATA-MODEL.md`, `ai/playbook/ux-from-brief/SKILL.md` |
 
 Cần chủ portfolio duyệt: nội dung `business` và `ux` của bốn dự án được viết mới từ `docs/CV.md` và nguồn công khai; cách diễn đạt bài toán là suy luận, chưa được xác nhận. Giao diện trong danh mục prototype dựng từ mô tả các file workshop, chưa đối chiếu với Figma.
 

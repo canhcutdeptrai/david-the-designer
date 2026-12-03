@@ -146,19 +146,27 @@ const classes = new Set([...engine.matchAll(/class="([^"']+)"/g)].flatMap(m => m
 for (const name of classes) if (!cssText.includes('.' + name)) warn('portfolio.js', `class "${name}" không có luật CSS nào`);
 
 // ── 5. Skill ───────────────────────────────────────────────
-const skillDir = join(root, '.claude/skills');
+const skillDir = join(root, 'ai/playbook');
 if (existsSync(skillDir)) {
   const sources = readFileSync(join(skillDir, 'SOURCES.md'), 'utf8');
+  const index = read('ai/PLAYBOOK.md');
+  for (const m of index.matchAll(/\]\((playbook\/[^)]+)\)/g)) if (!existsSync(join(root, 'ai', m[1]))) err('ai/PLAYBOOK.md', `link trỏ tới file không có: ${m[1]}`);
   for (const name of readdirSync(skillDir)) {
     const dir = join(skillDir, name);
     if (!statSync(dir).isDirectory()) continue;
     const file = join(dir, 'SKILL.md');
-    if (!existsSync(file)) { err(`.claude/skills/${name}`, 'thiếu SKILL.md'); continue; }
+    if (!existsSync(file)) { err(`ai/playbook/${name}`, 'thiếu SKILL.md'); continue; }
     const declared = (readFileSync(file, 'utf8').match(/^name:\s*(.+)$/m) || [])[1];
-    if (declared && declared.trim() !== name) err(`.claude/skills/${name}`, `frontmatter ghi name "${declared.trim()}", khác tên thư mục`);
-    if (!sources.includes('`' + name + '`')) warn(`.claude/skills/${name}`, 'chưa được ghi trong SOURCES.md');
+    if (declared && declared.trim() !== name) err(`ai/playbook/${name}`, `frontmatter ghi name "${declared.trim()}", khác tên thư mục`);
+    if (!index.includes(`(playbook/${name}/SKILL.md)`)) err(`ai/playbook/${name}`, 'chưa có trong mục lục ai/PLAYBOOK.md');
+    if (!sources.includes('`' + name + '`')) warn(`ai/playbook/${name}`, 'chưa được ghi trong SOURCES.md');
   }
 }
+
+// Claude Code tìm skill qua .claude/skills; đường dẫn này phải trỏ về ai/playbook
+const link = join(root, '.claude/skills');
+if (!existsSync(join(link, 'SOURCES.md'))) err('.claude/skills', 'phải là liên kết tới ai/playbook (ln -s ../ai/playbook .claude/skills)');
+if (!read('CLAUDE.md').includes('@AGENTS.md')) err('CLAUDE.md', 'phải trỏ về AGENTS.md bằng dòng @AGENTS.md');
 
 // ── Kết quả ────────────────────────────────────────────────
 console.log(`Đã kiểm ${data.projects.length} dự án, ${en.length} khoá giao diện, ${pages.length} trang HTML.`);

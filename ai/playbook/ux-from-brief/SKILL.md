@@ -85,14 +85,14 @@ Chọn theo yêu cầu; nếu không nói rõ thì làm đủ chuỗi cho phạm
 | Bố cục từng màn | `../wireframe-spec/SKILL.md` |
 | Thành phần nhiều trạng thái | `../state-machine/SKILL.md` |
 | Nhãn, lỗi, trạng thái rỗng (EN và VI) | `../ux-writing/SKILL.md` |
-| Kể lại dự án thành case study | `../case-study/SKILL.md`, theo khung năm tab ở `CLAUDE.md` mục "Khung case study" |
+| Kể lại dự án thành case study | `../case-study/SKILL.md`, theo khung năm tab ở `AGENTS.md` mục "Khung case study" |
 | Tự soát trước khi giao | `../heuristic-evaluation/SKILL.md` |
 | Chuyển động | `../motion-design/SKILL.md`, `../animate/SKILL.md` |
 
 Trong mỗi sản phẩm đầu ra, gắn mã giả định (`G1`, `G2`…) ngay tại chỗ quyết định dựa vào nó,
 để khi giả định đổi thì biết phần nào phải sửa.
 
-Khi dựng thành giao diện thật: theo mục "Ràng buộc kỹ thuật" và "Chuyển động" trong `CLAUDE.md` ở gốc repo.
+Khi dựng thành giao diện thật: theo mục "Ràng buộc kỹ thuật" và "Chuyển động" trong `AGENTS.md` ở gốc repo.
 
 ## Bước 5 — Tự soát
 
