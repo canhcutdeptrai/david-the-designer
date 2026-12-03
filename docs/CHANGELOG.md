@@ -63,6 +63,7 @@ Khi các skill nói khác nhau hoặc khác với site, `CLAUDE.md` quyết đ�
 
 - Chủ portfolio quyết định: link Figma được ghi thẳng trong `docs/PROJECT-SOURCES.md`, vì chỉ tài khoản Figma của chủ portfolio mở được. Bỏ file `PROJECT-SOURCES.local.md` và dòng tương ứng trong `.gitignore`.
 - Gộp nhánh `case-study-areas` vào `main` cùng toàn bộ thay đổi ngày 2026-12-03 bên dưới.
+- Xoá ba nhánh đã nằm trọn trong `main`: `case-study-areas`, `motion-ux-skills-cleanup` (cả trên GitHub) và `restructure` (chỉ có ở máy). Repo chỉ còn nhánh `main`.
 - Sáu ảnh chụp prototype cũ (`device-detail`, `plan-preview`, `sign-states`, bản EN và VI) rời khỏi `assets/images/western-harbour/`; trang dùng mô phỏng tương tác thay cho ảnh. Bản sao nằm ở `_archive/omcs-ui-screenshots/`.
 
 ### 2026-12-03 · Rà cấu trúc, thêm bộ kiểm tra và quy trình thêm dự án
@@ -147,5 +148,4 @@ Commit `1657c2e` là bản đầy đủ trước khi dọn repo.
 | Đối chiếu Yunex OMCS với Figma | Cần ảnh xuất từ Figma đặt trong `_archive/` |
 | Duyệt nội dung `business` và `ux` | Bốn dự án |
 | Chín câu lệch một dòng giữa EN và VI trên desktop | Tám ở Yunex OMCS, một ở BeeTrade; nhiều câu khác lệch trên mobile |
-| Nhánh `case-study-areas`, `motion-ux-skills-cleanup` | Đã gộp vào `main`, có thể xoá |
 | Favicon | Chưa có |
