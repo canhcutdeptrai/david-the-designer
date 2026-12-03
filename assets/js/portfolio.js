@@ -356,6 +356,45 @@
       '</div></section>';
   }
 
+  // ── Chuyển động ──────────────────────────────────────────
+  // Style: mục "Chuyển động" trong portfolio.css
+  var REVEAL_BLOCKS = '.section-topline, .resume-aside, .case-block';
+  var REVEAL_GROUPS = '.project-grid, .discipline-grid, .audience-grid, .experience-list, .service-grid, .engagement-flow';
+  // Phần do script dựng chưa từng được vẽ ra, nên hiện dần được cả khi nằm ngay màn hình đầu
+  var RENDERED = '[data-project-grid], [data-capability-grid], [data-experience-list], .case-block';
+  var reducedMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+  function setupReveals() {
+    if (!('IntersectionObserver' in window)) return;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var node = entry.target;
+        observer.unobserve(node);
+        node.classList.add('in-view');
+        // Gỡ class sau khi chạy xong để transition và hover của thẻ trở lại như thường
+        window.setTimeout(function () { node.classList.remove('reveal', 'reveal-group', 'in-view'); }, 900);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+
+    function watch(selector, className) {
+      each(selector, function (node) {
+        // Phần viết sẵn trong HTML mà đã nằm trong màn hình đầu thì để nguyên, tránh nháy ẩn rồi hiện
+        if (!node.matches(RENDERED) && node.getBoundingClientRect().top < window.innerHeight) return;
+        node.classList.add(className);
+        observer.observe(node);
+      });
+    }
+    watch(REVEAL_BLOCKS, 'reveal');
+    watch(REVEAL_GROUPS, 'reveal-group');
+  }
+
+  // Hòa mờ giữa hai trạng thái trang (lọc dự án, đổi ngôn ngữ) khi trình duyệt hỗ trợ
+  function withTransition(update) {
+    if (document.startViewTransition && !reducedMotion.matches) document.startViewTransition(update);
+    else update();
+  }
+
   // ── Dựng trang, đổi ngôn ngữ ─────────────────────────────
   function renderAll() {
     document.documentElement.lang = lang;
@@ -373,10 +412,13 @@
     if (LANGS.indexOf(next) === -1 || next === lang) return;
     lang = next;
     saveLang(next);
-    renderAll();
-    // Header vừa được dựng lại: trả focus về nút ngôn ngữ đang chọn
-    var button = document.querySelector('[data-lang-option="' + next + '"]');
-    if (button) button.focus();
+    document.documentElement.classList.add('motion-done');
+    withTransition(function () {
+      renderAll();
+      // Header vừa được dựng lại: trả focus về nút ngôn ngữ đang chọn
+      var button = document.querySelector('[data-lang-option="' + next + '"]');
+      if (button) button.focus();
+    });
   }
 
   // Một bộ lắng nghe cho cả trang, nên không mất khi header và thẻ được dựng lại
@@ -395,7 +437,7 @@
       if (icon) icon.textContent = open ? 'menu' : 'close';
     } else if (target.hasAttribute('data-project-filter')) {
       activeFilter = target.getAttribute('data-project-filter');
-      applyProjectFilter();
+      withTransition(applyProjectFilter);
     } else if (target.hasAttribute('data-print-profile')) {
       window.print();
     }
@@ -403,5 +445,8 @@
 
   document.documentElement.lang = lang;
   document.addEventListener('click', handleClick);
-  document.addEventListener('DOMContentLoaded', renderAll);
+  document.addEventListener('DOMContentLoaded', function () {
+    renderAll();
+    setupReveals();
+  });
 })();

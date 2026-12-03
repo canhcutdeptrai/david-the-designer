@@ -15,16 +15,17 @@ Site tĩnh thuần HTML/CSS/JS: không build step, không phụ thuộc CDN. Dep
 ├── contact.html         Liên hệ
 ├── assets/
 │   ├── css/
-│   │   ├── theme.css        Giá trị gốc: màu, font, bo góc, bóng
-│   │   ├── tokens.css       Tên vai trò (--color-*, --surface-*…) trỏ về theme.css
+│   │   ├── theme.css        Giá trị gốc: màu, font, bo góc, bóng (nạp luôn hai bộ font)
 │   │   ├── base.css         Reset + vài utility dùng chung
-│   │   └── portfolio.css    Toàn bộ style của site
+│   │   └── portfolio.css    Toàn bộ style của site, gồm biến --p-* và phần chuyển động
 │   ├── js/
 │   │   ├── portfolio-data.js   NỘI DUNG: hồ sơ, năng lực, dự án, kinh nghiệm (song ngữ)
 │   │   ├── i18n.js             Bản tiếng Việt của chữ trong HTML + chữ của header/footer
 │   │   └── portfolio.js        Render header/footer, thẻ dự án, case study, đổi ngôn ngữ
 │   └── fonts/               Geist, Geist Mono, Material Icons Outlined (tự host)
 ├── docs/                Tài liệu nội bộ và hồ sơ CV tổng hợp (có trên git, không deploy)
+├── CLAUDE.md            Luật phân xử cho Claude Code khi các nguồn chỉ dẫn mâu thuẫn (không deploy)
+├── .claude/skills/      Bộ skill của dự án: UX và chuyển động (không deploy)
 └── _archive/            Kho lưu trữ cục bộ (không lên git, không deploy)
 ```
 
@@ -62,7 +63,7 @@ python3 -m http.server 4173
 
 ## Deploy
 
-Vercel: Framework Preset `Other`, Root Directory để trống (gốc repo), không cần Build Command. `.vercelignore` loại `docs/` và `_archive/` khỏi bản deploy.
+Vercel: Framework Preset `Other`, Root Directory để trống (gốc repo), không cần Build Command. `.vercelignore` loại `docs/`, `_archive/`, `.claude/`, `CLAUDE.md` và `README.md` khỏi bản deploy.
 
 ## Tài liệu
 
@@ -74,6 +75,8 @@ Vercel: Framework Preset `Other`, Root Directory để trống (gốc repo), kh�
 | [docs/CV.md](docs/CV.md) | Hồ sơ tổng hợp: nội dung 9 bản CV gộp thành một file, sắp theo ba vai trò chính (UI/UX · Product Design, Business Analysis · Product Owner, Solution · Consulting) và ba kỹ năng hỗ trợ (Graphic Design, Sales, Marketing) |
 | [docs/DAVID-AI-SDLC.md](docs/DAVID-AI-SDLC.md) | Ghi chú tham khảo: bản chép bộ 40 slide "AI trong SDLC — Chiến lược chuyển đổi" của OneMount. Không phải tác phẩm của chủ repo |
 | [docs/ARCHIVE.md](docs/ARCHIVE.md) | Những phần đã gỡ khỏi repo, đang nằm ở đâu, cách khôi phục |
+| [CLAUDE.md](CLAUDE.md) | Thứ tự ưu tiên giữa tài liệu, mã và skill; bộ giá trị chuyển động của site |
+| [.claude/skills/SOURCES.md](.claude/skills/SOURCES.md) | Danh sách skill, repo gốc, commit và giấy phép |
 
 ## Làm việc trên nhiều máy
 

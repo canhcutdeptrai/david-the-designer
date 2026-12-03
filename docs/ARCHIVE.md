@@ -50,7 +50,8 @@ Portfolio được dựng bên trong một bộ kit prototype cho portal doanh n
 | `prototype-kit/prototypes/portfolio/*.html` (5 trang) | `*.html` ở gốc |
 | `prototype-kit/prototypes/portfolio/portfolio.css` | `assets/css/portfolio.css` |
 | `prototype-kit/prototypes/portfolio/portfolio*.js` | `assets/js/` |
-| `design-system/core/styles/theme.css`, `tokens.css` | `assets/css/` |
+| `design-system/core/styles/theme.css` | `assets/css/theme.css` |
+| `design-system/core/styles/tokens.css` | Đã gỡ 2026-12-03: 188/193 biến không được dùng. Bảy chỗ còn tham chiếu đã trỏ thẳng về biến của `theme.css` hoặc `--p-*`. Lấy lại bằng `git log -- assets/css/tokens.css` |
 | Phần reset trong `layout.css`, biến `--sd-*` trong `sd-tokens.css`, 5 class trong `utilities.css` | `assets/css/base.css` |
 | `design-system/vendor/geist-fonts/` | `assets/fonts/geist/` |
 | Material Icons Outlined trong `vendor/sd-fonts/` | `assets/fonts/icons/` |

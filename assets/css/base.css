@@ -1,84 +1,11 @@
 /* ============================================================
    BASE — phần tối thiểu portfolio cần từ bộ prototype-kit cũ
    (rút gọn 2026-11-26 từ layout.css, utilities.css, sd-tokens.css; xem docs/ARCHIVE.md).
-   Thứ tự nạp: tokens.css → base.css → portfolio.css
+   Thứ tự nạp: theme.css → base.css → portfolio.css.
+   Màu, font, bo góc lấy thẳng từ biến của theme.css.
    ============================================================ */
 
-/* ── 1. Biến --sd-* (trỏ về theme.css) ───────────────────── */
-:root {
-  /* --- Color Tokens — THEME components.build (2026-11-18) ---
-     Mọi --sd-* trỏ về theme.css (token shadcn của vercel/components.build).
-     Builder 2026-11-18: hình ảnh (màu / font / bo góc / bóng) theo components.build;
-     catalog @sd-angular/core 19.0.10 chỉ còn là mốc API + hành vi component.
-     Giá trị hex trong var(..., #hex) là dự phòng khi trang không nạp tokens.css.
-     Bảng cũ (portal-fins: primary #ae7129, info #1890ff, error #f82c13…) — CHANGELOG v2.12.0, mục „THEME components.build“. --- */
-  --sd-primary:         var(--primary, #006bff);
-  --sd-primary-light:   var(--primary-subtle, #eff6ff);
-  --sd-primary-dark:    var(--primary-strong, #0051ed);
-
-  --sd-info:            var(--info, #155dfc);
-  --sd-info-light:      var(--info-subtle, #eff6ff);
-  --sd-info-dark:       var(--info-strong, #1447e6);
-
-  --sd-success:         var(--success, #008236);
-  --sd-success-light:   var(--success-subtle, #f0fdf4);
-  --sd-success-dark:    var(--success-strong, #016630);
-
-  --sd-warning:         var(--warning, #e17100);
-  --sd-warning-light:   var(--warning-subtle, #fffbeb);
-  --sd-warning-dark:    var(--warning-strong, #bb4d00);
-
-  --sd-error:           var(--destructive, #e7000b);
-  --sd-error-light:     var(--destructive-subtle, #fef2f2);
-  --sd-error-dark:      var(--destructive-strong, #c10007);
-
-  /* secondary = cặp secondary của shadcn: chữ gần đen trên nền xám nhạt */
-  --sd-secondary:       var(--secondary-foreground, #171717);
-  --sd-secondary-light: var(--secondary, #f5f5f5);
-  --sd-secondary-dark:  var(--muted-foreground, #737373);
-
-  --sd-light:           var(--neutral-50, #fafafa);
-  --sd-dark:            var(--neutral-800, #262626);
-
-  /* --- Neutral Scale --- */
-  --sd-black500:        var(--foreground, #0a0a0a);
-  --sd-black400:        var(--muted-foreground, #737373);
-  --sd-black300:        var(--neutral-300, #d4d4d4);
-  --sd-black200:        var(--border, #e5e5e5);
-  --sd-black100:        var(--muted, #f5f5f5);
-  /* `-contrast` (chữ trên nền màu đặc). */
-  --sd-primary-contrast:   var(--primary-foreground, #ffffff);
-  --sd-secondary-contrast: #ffffff;
-  --sd-info-contrast:      #ffffff;
-  --sd-success-contrast:   #ffffff;
-  --sd-warning-contrast:   #ffffff;
-  --sd-error-contrast:     #ffffff;
-
-  /* --- Component Dimensions (density -3, compact) --- */
-  /* Rà soát 2026-10-11 theo Core UI Catalog: ô nhập cỡ md (.sd-md) cao
-     43.5px (border-top 11.5 + dòng chữ 24 + padding-bottom 8), cỡ sm 32px.
-     Bản trước lấy 36/28 từ gói npm 22.2.12. */
-  --sd-input-height:   43.5px;
-  --sd-input-height-sm: 32px;
-  /* lg/xs là cỡ RIÊNG của kit (catalog chỉ có sd-sm và sd-md). Khi md lên
-     43.5px thì lg cũ 44px gần như trùng md, nên nâng theo cùng nhịp. */
-  --sd-input-height-lg: 52px;
-  --sd-input-height-xs: 24px;
-
-  /* Chiều cao nút theo đúng SCSS của thư viện (rà soát 2026-10-10):
-     sm 32 · md 40 · lg 48. Giá trị cũ 28/32/44 là số đo Figma, không
-     khớp bản thật. sd-button đọc thẳng trong khối riêng của nó; ba biến
-     này giữ lại cho chỗ khác muốn căn theo chiều cao nút. */
-  --sd-button-height-sm: 32px;
-  --sd-button-height:    40px;
-  --sd-button-height-lg: 48px;
-
-  /* Bo góc control (nút, ô nhập, menu) = rounded-md của components.build (8px). Trước: 4px (portal-fins). */
-  --sd-border-radius:  var(--radius-md, 8px);
-  --sd-font-family:    var(--font-sans, 'Geist', system-ui, sans-serif);
-}
-
-/* ── 2. Reset / reboot ───────────────────────────────────── */
+/* ── 1. Reset / reboot ───────────────────────────────────── */
 *,
 *::before,
 *::after {
@@ -97,7 +24,7 @@ body {
   font-size: 14px;
   font-weight: 400;
   line-height: 1.5;
-  color: var(--sd-black500);
+  color: var(--foreground);
   background-color: #fff;
   text-align: left;
 }
@@ -183,7 +110,7 @@ sup {
 }
 
 a {
-  color: var(--sd-primary);
+  color: var(--primary);
   text-decoration: none;
   background-color: transparent;
 }
@@ -202,7 +129,7 @@ pre,
 code,
 kbd,
 samp {
-  font-family: var(--font-family-mono); /* Geist Mono — theme components.build (trước: SFMono-Regular, Menlo…) */
+  font-family: var(--font-mono); /* Geist Mono — theme components.build (trước: SFMono-Regular, Menlo…) */
   font-size: 1em;
 }
 
@@ -234,7 +161,7 @@ table {
 caption {
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
-  color: var(--sd-black400);
+  color: var(--muted-foreground);
   text-align: left;
   caption-side: bottom;
 }
@@ -400,18 +327,18 @@ hr {
 
 /* Track */
 ::-webkit-scrollbar-track {
-  background: var(--sd-black100);
+  background: var(--muted);
 }
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  background: var(--sd-black300);
+  background: var(--neutral-300);
   border-radius: 50px;
 }
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--sd-black300);
+  background: var(--neutral-300);
 }
 
 /* ── Shell của kit (không phải sd-core) ─────────────────────── */
@@ -421,16 +348,16 @@ html {
 }
 
 body {
-  background: var(--surface-page);       /* nền khung portal #EBECED (sd-core: #fff) */
+  background: var(--neutral-50);       /* nền khung portal #EBECED (sd-core: #fff) */
   overflow: hidden;
   height: 100vh;
 }
 
 
-/* ── 3. Utility đang dùng ────────────────────────────────── */
+/* ── 2. Utility đang dùng ────────────────────────────────── */
 .mt-16{margin-top:16px !important}
 .mt-24{margin-top:24px !important}
-.text-black400{color:var(--sd-black400) !important}
+.text-black400{color:var(--muted-foreground) !important}
 .material-icons-outlined {
   font-family: 'Material Icons Outlined', 'Material Icons', sans-serif;
   font-weight: normal;
@@ -458,7 +385,7 @@ body {
   border: 0;
 }
 
-/* ── 4. Chữ và vùng chọn ─────────────────────────────────── */
+/* ── 3. Chữ và vùng chọn ─────────────────────────────────── */
 html { text-rendering: optimizeLegibility; }
 body { font-family: var(--font-sans); color: var(--foreground); }
 ::selection { background: color-mix(in oklab, var(--primary) 18%, transparent); }

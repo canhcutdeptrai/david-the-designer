@@ -1,5 +1,7 @@
 /* Font Geist + Geist Mono — tự host (vendor/geist-fonts/), không phụ thuộc Google Fonts */
 @import url('../fonts/geist/fonts.css');
+/* Font icon Material Icons Outlined — tự host */
+@import url('../fonts/icons/fonts.css');
 
 /* ============================================================
    THEME — components.build  (nguồn hình ảnh của kit từ 2026-11-18)
