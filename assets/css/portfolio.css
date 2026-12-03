@@ -1390,6 +1390,63 @@ p {
   line-height: 1.65;
 }
 
+/* Tab Yêu cầu và Bài toán UX: ba cột có nhãn cố định */
+.case-problem-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 0;
+}
+
+.case-problem-grid > div {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.case-problem-grid dt {
+  color: var(--p-meta);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.case-sublead {
+  margin: 0 0 16px;
+  color: var(--p-meta);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Danh mục prototype: mỗi thẻ dẫn tới một mảng trong phần mô phỏng */
+.case-inventory {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-inventory > li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.case-inventory h4 {
+  margin: 0;
+  color: var(--p-ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.case-inventory p {
+  flex: 1;
+  margin: 8px 0 16px;
+  color: var(--p-body);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
 .case-process-list,
 .case-element-grid {
   display: grid;
@@ -1436,7 +1493,7 @@ p {
 }
 
 .case-element-copy {
-  flex: 1;
+  min-height: 104px;
   padding: 16px;
 }
 
@@ -1452,6 +1509,8 @@ p {
 
 .case-element-demo {
   display: grid;
+  flex: 1;
+  grid-template-rows: auto 1fr;
   gap: 12px;
   padding: 16px;
   border-top: 1px solid var(--p-line);
@@ -1468,6 +1527,10 @@ p {
   min-height: 44px;
   padding: 6px 12px;
   font-size: 13px;
+}
+
+.case-element-examples {
+  display: grid;
 }
 
 .case-element-example {
@@ -1839,6 +1902,18 @@ p {
 
 .mm-bar {
   fill: var(--neutral-200);
+}
+
+.mm-bar-strong {
+  fill: var(--neutral-300);
+}
+
+.mm-nav {
+  fill: var(--neutral-100);
+}
+
+.mm-nav-active {
+  fill: var(--primary-subtle);
 }
 
 .mm-state-ok {
@@ -2483,12 +2558,22 @@ p {
 
   .case-decision-grid,
   .case-process-list,
-  .case-element-grid {
+  .case-element-grid,
+  .case-inventory {
     grid-template-columns: 1fr;
+  }
+
+  .case-problem-grid > div + div {
+    padding-top: 16px;
+    border-top: 1px solid var(--p-line);
   }
 
   .case-element:last-child:nth-child(odd) {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-element-copy {
+    min-height: 0;
   }
 
   .case-element:last-child:nth-child(odd) .case-element-demo {

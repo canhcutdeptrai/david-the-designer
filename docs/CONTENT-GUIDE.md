@@ -21,6 +21,18 @@ Mỗi dự án nên có ít nhất một artefact và một quyết định quan
 
 ## 3. Khung case study
 
+Trên site, mọi case study đi theo đúng năm tab dưới đây, đúng tên và đúng thứ tự (chủ portfolio chốt ngày 2026-12-03). Dự án mới thêm vào cũng dùng khung này, không thêm hay bớt tab. Hai tab đầu là trọng tâm: người đọc phải hiểu yêu cầu kinh doanh và bài toán UX trước khi thấy giải pháp.
+
+| Tab (VI) | Tab (EN) | Trả lời câu hỏi | Ứng với phần nào bên dưới |
+|---|---|---|---|
+| 01 Yêu cầu | Requirements | Doanh nghiệp cần gì, vì sao, trong ràng buộc nào | Snapshot, Problem |
+| 02 Bài toán UX | UX Research | Ai dùng, họ cần làm gì, điều gì cản trở | Problem, Discovery & analysis |
+| 03 Cách tiếp cận | Approach | Vai trò cá nhân và các bước đã làm | Discovery & analysis |
+| 04 Giải pháp | Solution | Quyết định thiết kế và giao diện, xem được ngay trên trang | Solution, AI layer |
+| 05 Kết quả | Outcomes | Công việc mang lại gì, đã bàn giao gì, phần nào đã lược | Outcome |
+
+Phần 04 phải đủ để người đọc hiểu dự án mà không cần mở prototype gốc: dựng lại giao diện bằng mô phỏng và sơ đồ dùng dữ liệu giả định, có nhãn "Minh hoạ".
+
 ### Snapshot
 
 - Tên dự án trung tính hoặc đã được phép công khai.

@@ -85,7 +85,7 @@ Chọn theo yêu cầu; nếu không nói rõ thì làm đủ chuỗi cho phạm
 | Bố cục từng màn | `../wireframe-spec/SKILL.md` |
 | Thành phần nhiều trạng thái | `../state-machine/SKILL.md` |
 | Nhãn, lỗi, trạng thái rỗng (EN và VI) | `../ux-writing/SKILL.md` |
-| Kể lại dự án thành case study | `../case-study/SKILL.md` |
+| Kể lại dự án thành case study | `../case-study/SKILL.md`, theo khung năm tab ở `CLAUDE.md` mục "Khung case study" |
 | Tự soát trước khi giao | `../heuristic-evaluation/SKILL.md` |
 | Chuyển động | `../motion-design/SKILL.md`, `../animate/SKILL.md` |
 

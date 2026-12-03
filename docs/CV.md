@@ -481,15 +481,13 @@ Chức danh và tên công ty theo từng bản:
 
 ### 4.1. Full Portfolio — Figma Portfolio (`UX` `VD`)
 
-[Full Portfolio](https://www.figma.com/proto/Q2DkoKerBYAlOgAsVNfKFm/David-Portfolio-Live-Preview?node-id=1-2&viewport=292%2C-194%2C0.52&t=ZDvkjzAgHeSh9eKd-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A2&page-id=0%3A1)
-
 Portfolio includes Web/Mobile Product Design, Trading Systems, Dashboard UX, Enterprise Systems, Realtime Interfaces, Design Systems, and UX Case Studies.
 
 ### 4.2. BeeTrade
 
 | Bản | Tên dự án | Thời gian |
 |---|---|---|
-| `UX` `VD` | [BeeTrade AI Trading Platform](https://www.figma.com/deck/qbSf3yAG6K4ajUmoVYGDrI) | Apr 2024 – Present |
+| `UX` `VD` | BeeTrade AI Trading Platform | Apr 2024 – Present |
 | `BACR` `DSC` | BeeTrade AI Trading Platform | Nov 2024 – Present |
 | `BA26` | BeeTrade AI Stock/Crypto Trading System | Nov 2024 – Present |
 | `SL` | BeeTrade AI Stock/Crypto Trading System | 11/2024 – Nay |
@@ -541,8 +539,6 @@ Portfolio includes Web/Mobile Product Design, Trading Systems, Dashboard UX, Ent
 - Hỗ trợ UAT, release planning và giảm lỗi phát sinh trong quá trình vận hành.
 
 ### 4.3. Western Harbour Tunnel System — Oct 2023 – Apr 2025
-
-Liên kết Figma (`UX` `VD`): [Western Harbour Tunnel System](https://www.figma.com/design/L9c1kS9Zf44m9GGmoXd6JW/OMCS-Design-System?node-id=2872-62030&t=unr95b7qe5qItBE8-1)
 
 #### UI/UX · Product Design
 

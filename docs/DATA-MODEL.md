@@ -38,7 +38,7 @@ Bốn mảng năng lực. `id` của mỗi mảng được dự án tham chiếu
 
 ## `projects[]`
 
-Mỗi object là một dự án. Thêm object mới thì trang Work và Case study tự có.
+Mỗi object là một dự án. Thêm object mới thì trang Work và Case study tự có. Các bước và khung mẫu để chép: [ADDING-A-PROJECT.md](ADDING-A-PROJECT.md). Sau khi sửa, chạy `node tools/check.mjs` để bắt trường thiếu, bản dịch thiếu và tham chiếu sai.
 
 | Trường | Ý nghĩa |
 |---|---|
@@ -47,33 +47,34 @@ Mỗi object là một dự án. Thêm object mới thì trang Work và Case stu
 | `timeframe` | Thời gian, dạng chữ tự do |
 | `role` | Vai trò trong dự án |
 | `disciplines[]` | Các `id` trong `capabilities` |
-| `visual` | Kiểu hình minh hoạ trên thẻ: `market`, `control`, `journey`, `api` |
+| `visual` | Kiểu hình minh hoạ trên thẻ khi không có `cover`: `control` và `api` có bố cục riêng, giá trị khác dùng bố cục mặc định |
 | `cover` | Tuỳ chọn. `src`, `width`, `height`, `alt`, `caption` cho ảnh bìa trên thẻ và đầu case study |
 | `summary` | Một đoạn tóm tắt, hiện trên thẻ |
-| `challenge` | Bài toán (mục 01 của case study) |
-| `contributions[]` | Đóng góp (mục 02) |
-| `designDecisions[]` | Tuỳ chọn. Mỗi mục gồm `title` và `detail` song ngữ, hiện trong mục 02 dưới phần đóng góp |
-| `process` | Tuỳ chọn. `title`, `lead` và `steps[]` với `title`, `detail`, `artifact` cho mỗi bước |
-| `elements[]` | Tuỳ chọn. `src` (đường dẫn chung hoặc song ngữ), `width`, `height`, `alt`, `title`, `detail`, `caseId` và `stepId` tuỳ chọn để mở đúng ví dụ trong mục Thực tế |
-| `deliverables[]` | Sản phẩm bàn giao |
-| `outcomes[]` | Kết quả định tính |
+| `business` | Yêu cầu (mục 01): `text` là đoạn dẫn, cùng ba dòng `context`, `goal`, `constraint`. Nhãn của ba dòng nằm ở `case.biz.*` trong `i18n.js` |
+| `ux` | Bài toán UX (mục 02): `text` là đoạn dẫn, cùng ba dòng `users`, `task`, `friction`. Nhãn nằm ở `case.uxp.*` |
+| `contributions[]` | Trách nhiệm chính (mục 03) |
+| `designDecisions[]` | Tuỳ chọn. Mỗi mục gồm `title` và `detail` song ngữ, hiện ở đầu mục 04 |
+| `process` | Tuỳ chọn, mục 03. `title` và `lead` thành tiêu đề của mục; `steps[]` với `title`, `detail`, `artifact` cho mỗi bước |
+| `elements[]` | Tuỳ chọn, mục 04. `id`, `title` và `detail` cho ví dụ UI tương tác. `signal` dùng ba trạng thái tín hiệu. `device` dùng thiết bị mẫu của `caseId`. `plan` dùng dữ liệu so sánh của `stepId` trong `caseId` |
+| `deliverables[]` | Sản phẩm bàn giao (mục 05) |
+| `outcomes[]` | Kết quả định tính (mục 05) |
 | `disclosureValue` | Tuỳ chọn. Nhãn phạm vi công khai ở phần mở đầu |
 | `disclosure` | Ghi chú về phần đã lược vì bảo mật |
 
-Mục Quy trình và Thành phần UI xuất hiện khi có dữ liệu. Mục lục và số thứ tự được tạo theo các mục thực tế của từng dự án.
+Mọi case study có đúng năm mục, theo thứ tự cố định: 01 Yêu cầu (`business`, kèm `facts`, `parties`, `sources`), 02 Bài toán UX (`ux`), 03 Cách tiếp cận (`contributions`, kèm `process` nếu có), 04 Giải pháp (`designDecisions`, `elements`, `scenario`), 05 Kết quả (`outcomes`, `deliverables`, `disclosure`). Trường tuỳ chọn nào thiếu thì khối con tương ứng không hiện; mục lục và số thứ tự không đổi.
 
 Các trường dưới đây có ở mọi dự án. Hiện chỉ `western-harbour` có nội dung; ba dự án còn lại để mảng rỗng và chuỗi rỗng, trang hiện ô giữ chỗ "Phần này đang được viết" (`case.empty`) cho tới khi điền.
 
-Khối "Bối cảnh công khai" hiện ô giữ chỗ khi cả `facts` và `parties` đều rỗng. Mục "Thực tế" hiện ô giữ chỗ khi `scenario.cases` rỗng; `title` và `lead` rỗng thì dùng câu mặc định `case.scenarioTitle`, `case.scenarioLead`.
+Khối "Bối cảnh công khai" hiện ô giữ chỗ khi cả `facts` và `parties` đều rỗng. Khối "Mô phỏng tương tác" hiện ô giữ chỗ khi `scenario.cases` rỗng; `title` và `lead` rỗng thì dùng câu mặc định `case.scenarioTitle`, `case.scenarioLead`.
 
 | Trường | Ý nghĩa | Hiện ở |
 |---|---|---|
 | `facts[]` | Số liệu công khai của dự án: `{ value, label }`. Mỗi dòng phải có trong `sources` | Khối "Bối cảnh công khai" trong mục 01 |
 | `parties[]` | Các bên tham gia: `{ name, role }`. Dòng cuối là vai trò của chủ portfolio | Bảng "Các bên tham gia" trong mục 01 |
 | `sources[]` | Nguồn công khai: `{ label, url }` | Dòng nguồn dưới bảng các bên |
-| `scenario` | `title`, `lead`, `caption`, `initialCase` (ID mảng mở đầu, tuỳ chọn) và `cases[]`. Mỗi mảng gồm `id`, `name` (nhãn chip), `title`, `text`, `points[]` và tuỳ chọn `visual`, `alt`, `steps[]`, `layers[]`, `nodes[]` (`tone`, `label`) | Mục "Thực tế", trước Bàn giao |
+| `scenario` | `title`, `lead` (tiêu đề và đoạn dẫn của mục 04), `caption`, `initialCase` (ID mảng mở đầu, tuỳ chọn), `inventory[]` (tuỳ chọn: danh mục những gì prototype bao quát, mỗi dòng gồm `title`, `detail`, `caseId` trỏ tới một mảng) và `cases[]`. Mỗi mảng gồm `id`, `name` (nhãn chip), `title`, `text`, `points[]` và tuỳ chọn `visual`, `alt`, `steps[]`, `layers[]`, `nodes[]` (`tone`, `label`) | Khối "Mô phỏng tương tác" trong mục 04 |
 
-`visual` của một mảng nhận `wall`, `signs`, `maps`, `incident`, `network`: các sơ đồ SVG vẽ trong `portfolio.js` (nhóm hàm `visual*`), đều thuộc dự án hầm. Bỏ trống `visual` thì mảng chỉ có chữ. `maps` cần `layers[]` với `id` thuộc `vent`, `light`, `power`, `water`, `other`; `network` nhận tối đa tám `nodes[]`. Sơ đồ là dựng để minh hoạ, nên `caption` phải nói rõ điều đó. Nhãn chữ trong sơ đồ nằm ở `case.vis.*` của `i18n.js`.
+`visual` của một mảng nhận `shell`, `wall`, `signs`, `maps`, `incident`, `network`: các sơ đồ SVG vẽ trong `portfolio.js` (nhóm hàm `visual*`), đều thuộc dự án hầm. Bỏ trống `visual` thì mảng chỉ có chữ. `maps` cần `layers[]` với `id` thuộc `vent`, `light`, `power`, `water`, `other`; `network` nhận tối đa tám `nodes[]`. Sơ đồ là dựng để minh hoạ, nên `caption` phải nói rõ điều đó. Nhãn chữ trong sơ đồ nằm ở `case.vis.*` của `i18n.js`.
 
 - `layers[]` gồm `id`, `label`, `note` và `device` tuỳ chọn gồm `name`, `area`, `state`. Chọn lớp để xem vị trí đánh dấu và thông tin thiết bị mẫu.
 - `steps[]` gồm `id`, `name`, `status`, `title`, `text` và `fields[]` với các cặp `label`, `value`. Bước so sánh dùng `comparison.current` và `comparison.proposed` để hiển thị hai phương án cạnh nhau.

@@ -10,7 +10,7 @@ Khi hai nguồn nói khác nhau, nguồn đứng trên thắng:
 
 1. Lời người dùng trong phiên làm việc.
 2. File này.
-3. Tài liệu dự án: `README.md`, `docs/CONTENT-GUIDE.md`, `docs/DATA-MODEL.md`.
+3. Tài liệu dự án: `README.md`, `docs/CONTENT-GUIDE.md`, `docs/DATA-MODEL.md`, `docs/ADDING-A-PROJECT.md`.
 4. Mã đang chạy: biến trong `assets/css/theme.css`, biến `--p-*` và các class trong `assets/css/portfolio.css`.
 5. Skill viết riêng cho dự án: `ux-from-brief`.
 6. Skill chép từ repo ngoài (danh sách ở `.claude/skills/SOURCES.md`).
@@ -56,6 +56,49 @@ Khi `motion-design` (LottieFiles) và nhóm skill của Emil Kowalski nói ngư�
 `motion-design` dùng để chọn cá tính, cảm xúc và cách kể chuyện của chuyển động. Con số và cách viết
 mã theo bảng trên và theo nhóm Emil.
 
+## Mỗi thứ sửa ở một nơi
+
+| Thứ cần sửa | Nơi duy nhất |
+| --- | --- |
+| Nội dung dự án, hồ sơ, năng lực | `assets/js/portfolio-data.js` |
+| Nhãn do script sinh ra (tên tab, nhãn dòng, chữ trong sơ đồ) | `ui.en` và `ui.vi` trong `assets/js/i18n.js`, luôn thêm cả hai |
+| Chữ viết thẳng trong HTML | File HTML (bản EN) và `vi` trong `i18n.js` |
+| Cách dựng trang, sơ đồ SVG | `assets/js/portfolio.js` |
+| Màu, font, bo góc, bóng | `assets/css/theme.css` |
+| Bố cục, khoảng cách, chuyển động | `assets/css/portfolio.css` |
+
+Không chép nội dung dự án vào `portfolio.js` hay HTML. Không thêm file dữ liệu, file CSS hay file JS mới
+khi chưa bàn với người dùng: mỗi file mới phải được nạp ở cả sáu trang HTML.
+
+Nhiều phiên AI có thể cùng sửa repo. Trước khi sửa một file lớn, đọc lại đoạn sắp sửa; chỉ commit file
+do chính phiên mình thay đổi (`git add <file>`, không `git add -A`).
+
+## Khung case study
+
+Mọi case study, kể cả dự án thêm sau này, có đúng năm tab theo thứ tự: 01 Yêu cầu (Requirements),
+02 Bài toán UX (UX Research), 03 Cách tiếp cận (Approach), 04 Giải pháp (Solution), 05 Kết quả (Outcomes).
+Không thêm, bớt hay đổi tên tab khi người dùng chưa yêu cầu. Nội dung từng tab: `docs/CONTENT-GUIDE.md`
+mục 3; trường dữ liệu: `docs/DATA-MODEL.md`; các bước thêm dự án: `docs/ADDING-A-PROJECT.md`. Skill `case-study` và `ux-from-brief` đưa ra khung khác
+thì theo khung này.
+
+## Thiết kế thị giác: giá trị của dự án
+
+Các skill về màu, chữ, lưới, minh hoạ và icon được viết để dựng hệ thống mới từ đầu. Repo này đã có
+hệ thống, nên dùng chúng để lấy nguyên tắc và để soát, không để thay giá trị:
+
+| Chủ đề | Skill nói | Dùng |
+| --- | --- | --- |
+| Màu | `color-system` dựng bảng màu và thang tông mới | Biến sẵn có của `theme.css`. Thiếu màu thì đề xuất với người dùng, không tự thêm |
+| Chữ | `typography-scale`, `frontend-design` chọn typeface và thang cỡ mới | Geist và Geist Mono qua `--font-sans`, `--font-mono`; cỡ chữ theo các class đang có. Không tải thêm font |
+| Lưới, khoảng cách | `layout-grid` đặt lưới và breakpoint mới | Biến `--p-*` và các mốc 1080, 860, 560px trong `portfolio.css` |
+| Icon | `icon-system` dựng bộ icon riêng | Material Icons Outlined đang dùng. Không thêm thư viện icon |
+| Minh hoạ | `illustration-style` định nghĩa phong cách | SVG viết thẳng trong mã, tô bằng biến của `theme.css`, theo mẫu các class `.mm-*`. Ảnh minh hoạ phải có nhãn "Minh hoạ" nếu không phải ảnh dự án |
+| Nhãn in hoa, số thứ tự mục, chữ mono cho nhãn nhỏ | `frontend-design` coi là dấu hiệu rập khuôn, nên tránh | Giữ ở những chỗ site đang dùng (`.section-kicker`, mục 01–05 của case study). Phần tử mới thì cân nhắc theo skill |
+| Chuyển động | `frontend-design` có lời khuyên riêng | Bảng "Chuyển động" ở trên |
+
+`frontend-design` yêu cầu lập kế hoạch thẩm mỹ rồi mới viết mã: áp dụng khi làm phần tử hoặc trang mới.
+Không dùng nó làm lý do để đổi phong cách các phần đang có khi người dùng không yêu cầu.
+
 ## Chọn skill
 
 | Việc | Skill |
@@ -68,6 +111,11 @@ mã theo bảng trên và theo nhóm Emil.
 | Câu chữ giao diện | `ux-writing` |
 | Soát UX | `heuristic-evaluation` |
 | Viết case study | `case-study`, nhưng khung và quy tắc bảo mật theo `docs/CONTENT-GUIDE.md` |
+| Thứ tự nhìn, điểm nhấn của một khối | `visual-hierarchy`; bố cục và lưới thì `layout-grid` |
+| Màu, chữ cho phần tử mới | `color-system`, `typography-scale`, nhưng giá trị theo mục "Thiết kế thị giác" |
+| Sơ đồ, hình minh hoạ, icon | `illustration-style`, `icon-system` |
+| Định hướng thẩm mỹ cho phần tử hoặc trang mới | `frontend-design` |
+| Soát phần nhìn của màn đã có | `critique-visual-hierarchy`, `critique-composition`, `critique-color`, `critique-typography` |
 | Tìm chỗ nên có chuyển động | `find-animation-opportunities` |
 | Viết một chuyển động | `animate`; nhiều phần tử cùng chạy thì `choreograph` |
 | Soát, lập kế hoạch sửa chuyển động | `review-animations`, `improve-animations` |
@@ -99,6 +147,8 @@ Các skill này được giữ nguyên bản để cập nhật bằng cách ch�
 
 ## Kiểm tra trước khi báo xong
 
+- `node tools/check.mjs` không báo lỗi. Thêm trường dữ liệu, sơ đồ hay khoá giao diện mới thì bổ sung
+  phép kiểm tương ứng vào script này.
 - `python3 -m http.server 4173` rồi mở từng trang ở cả EN và VI, cỡ 1280px và 390px.
 - Sửa CSS hoặc JS xong: không lỗi console, không cuộn ngang, không phần tử nào kẹt ở trạng thái ẩn.
 - Sửa câu chữ: hai bản xuống cùng số dòng trên desktop.

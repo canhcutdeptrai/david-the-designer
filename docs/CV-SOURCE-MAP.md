@@ -44,7 +44,7 @@ The OMCS workshops document design and handoff work by the team.
 | 1.4 | Updated navigation variants, selection lists, and navigation within equipment detail views |
 | 1.5 | Incident lists and prototypes for creation, verification, response-plan review, and closure, alongside map filters and incident detail views |
 
-The portfolio’s device inspector draws on the detail panels and schematic views in Workshops 1.1–1.4. The incident walkthrough draws on the map detail, verification, plan previews, and active and archived lists in Workshop 1.5. Both use fictional records and locations.
+The device inspector draws on the detail panels and schematic views in Workshops 1.1–1.4. The incident walkthrough draws on the map detail, verification, plan previews, and active and archived lists in Workshop 1.5. The portfolio demonstrates these patterns with embedded interface examples and fictional records and locations.
 
 ## Normalization decisions
 

@@ -1,12 +1,16 @@
 # Nguồn dự án cho portfolio
 
-Mỗi dự án có tên, `slug` tương ứng trong [dữ liệu portfolio](../assets/js/portfolio-data.js) và các link để AI đọc khi cập nhật case study. Khi thêm nguồn, ghi tên tài liệu, link trực tiếp và phần cần đọc. Với nguồn nội bộ, ghi rõ quyền truy cập và áp dụng [hướng dẫn biên tập portfolio](CONTENT-GUIDE.md) khi trích dẫn.
+Mỗi dự án có tên, `slug` tương ứng trong [dữ liệu portfolio](../assets/js/portfolio-data.js) và các link để AI đọc khi cập nhật case study. Ghi tên, link và phần cần đọc cho từng nguồn. Các link Figma chỉ mở được bằng tài khoản Figma của chủ portfolio; người khác có link cũng không xem được. Áp dụng [hướng dẫn biên tập portfolio](CONTENT-GUIDE.md) khi đưa nội dung từ các nguồn này lên site.
+
+## Full Portfolio
+
+- [Full Portfolio](https://www.figma.com/proto/Q2DkoKerBYAlOgAsVNfKFm/David-Portfolio-Live-Preview?node-id=1-2&viewport=292%2C-194%2C0.52&t=ZDvkjzAgHeSh9eKd-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A2&page-id=0%3A1)
 
 ## BeeTrade AI Trading Platform
 
 Slug `beetrade`
 
-- **Figma** — Chưa thêm link.
+- **Figma** — [Deck thiết kế BeeTrade AI Trading Platform](https://www.figma.com/deck/qbSf3yAG6K4ajUmoVYGDrI)
 - **Web** — Chưa thêm link.
 
 ## Western Harbour Tunnel System
@@ -15,7 +19,9 @@ Slug `western-harbour`
 
 ### Figma
 
-Các file workshop yêu cầu tài khoản Figma có quyền xem.
+- [OMCS Design System](https://www.figma.com/design/L9c1kS9Zf44m9GGmoXd6JW/OMCS-Design-System?node-id=2872-62030&t=unr95b7qe5qItBE8-1) — Design system của Yunex OMCS.
+
+Các file workshop:
 
 - [OMCS Workshop 1.1 (Copy)](https://www.figma.com/design/t6gKMVNITRoIZTkJfkn1aU/OMCS-Workshop-1.1--Copy-?node-id=0-1) — Workshop 01, prototype chi tiết thiết bị và design system.
 - [OMCS Workshop 1.2 (Copy)](https://www.figma.com/design/L4DqiENLRZTkmGDU4jZoym/OMCS-Workshop-1.2--Copy-) — Module điều hành, frame bàn giao và biểu tượng điều hướng theo phân hệ.
@@ -31,7 +37,7 @@ Các file workshop yêu cầu tài khoản Figma có quyền xem.
 ### Hình ảnh trên portfolio
 
 - Ảnh bìa `cover.webp` được tạo bằng ImageGen tích hợp. Đây là ảnh minh hoạ hầm đường bộ giả định.
-- Bộ ảnh trạng thái tín hiệu, bảng chi tiết thiết bị và phương án ứng phó là ảnh chụp từ prototype của portfolio. Có một bản Anh và một bản Việt cho mỗi ảnh. Các ảnh nằm trong [thư mục tài sản dự án](../assets/images/western-harbour/).
+- Trạng thái tín hiệu, chi tiết thiết bị và phương án ứng phó là các thành phần mô phỏng tương tác trực tiếp, dùng dữ liệu giả định.
 
 Prompt đã dùng cho ảnh bìa
 

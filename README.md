@@ -24,8 +24,9 @@ Site tĩnh thuần HTML/CSS/JS: không build step, không phụ thuộc CDN. Dep
 │   │   └── portfolio.js        Render header/footer, thẻ dự án, case study, đổi ngôn ngữ
 │   └── fonts/               Geist, Geist Mono, Material Icons Outlined (tự host)
 ├── docs/                Tài liệu nội bộ và hồ sơ CV tổng hợp (có trên git, không deploy)
+├── tools/check.mjs      Kiểm tra cấu trúc: dữ liệu dự án, bản dịch, biến CSS, skill (không deploy)
 ├── CLAUDE.md            Luật phân xử cho Claude Code khi các nguồn chỉ dẫn mâu thuẫn (không deploy)
-├── .claude/skills/      Bộ skill của dự án: UX và chuyển động (không deploy)
+├── .claude/skills/      Bộ skill của dự án: UX, thị giác, chuyển động (không deploy)
 └── _archive/            Kho lưu trữ cục bộ (không lên git, không deploy)
 ```
 
@@ -34,6 +35,14 @@ Site tĩnh thuần HTML/CSS/JS: không build step, không phụ thuộc CDN. Dep
 Hầu hết nội dung nằm trong `assets/js/portfolio-data.js`. Thêm một object vào `projects` là trang Work và Case study tự hiển thị. Mô tả từng trường: [docs/DATA-MODEL.md](docs/DATA-MODEL.md).
 
 Quy tắc viết case study và bảo vệ thông tin nhạy cảm: [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md).
+
+Thêm một dự án mới: làm theo [docs/ADDING-A-PROJECT.md](docs/ADDING-A-PROJECT.md). Mọi case study dùng chung khung năm tab (Yêu cầu, Bài toán UX, Cách tiếp cận, Giải pháp, Kết quả).
+
+Trước khi commit, chạy bộ kiểm tra (cần Node, không cần cài gì thêm):
+
+```bash
+node tools/check.mjs
+```
 
 ## Hai ngôn ngữ (EN / VI)
 
@@ -63,15 +72,17 @@ python3 -m http.server 4173
 
 ## Deploy
 
-Vercel: Framework Preset `Other`, Root Directory để trống (gốc repo), không cần Build Command. `.vercelignore` loại `docs/`, `_archive/`, `.claude/`, `CLAUDE.md` và `README.md` khỏi bản deploy.
+Vercel: Framework Preset `Other`, Root Directory để trống (gốc repo), không cần Build Command. `.vercelignore` loại `docs/`, `tools/`, `_archive/`, `.claude/`, `CLAUDE.md` và `README.md` khỏi bản deploy.
 
 ## Tài liệu
 
 | File | Nội dung |
 |---|---|
 | [docs/DATA-MODEL.md](docs/DATA-MODEL.md) | Cấu trúc dữ liệu trong `portfolio-data.js` |
-| [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md) | Hướng dẫn biên tập nội dung |
-| [docs/PROJECT-SOURCES.md](docs/PROJECT-SOURCES.md) | Link Figma và web theo từng dự án để AI đọc khi cập nhật portfolio |
+| [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md) | Hướng dẫn biên tập nội dung, khung năm tab của case study |
+| [docs/ADDING-A-PROJECT.md](docs/ADDING-A-PROJECT.md) | Các bước thêm một dự án mới, kèm khung dữ liệu để chép |
+| [docs/CHANGELOG.md](docs/CHANGELOG.md) | Lịch sử thay đổi và sơ đồ cấu trúc hiện tại của dự án |
+| [docs/PROJECT-SOURCES.md](docs/PROJECT-SOURCES.md) | Link Figma và nguồn web theo từng dự án |
 | [docs/CV-SOURCE-MAP.md](docs/CV-SOURCE-MAP.md) | Nội dung CV nào đã được đưa lên portfolio và vì sao |
 | [docs/CV.md](docs/CV.md) | Hồ sơ tổng hợp: nội dung 9 bản CV gộp thành một file, sắp theo ba vai trò chính (UI/UX · Product Design, Business Analysis · Product Owner, Solution · Consulting) và ba kỹ năng hỗ trợ (Graphic Design, Sales, Marketing) |
 | [docs/DAVID-AI-SDLC.md](docs/DAVID-AI-SDLC.md) | Ghi chú tham khảo: bản chép bộ 40 slide "AI trong SDLC — Chiến lược chuyển đổi" của OneMount. Không phải tác phẩm của chủ repo |
@@ -89,4 +100,4 @@ git pull        # trước khi bắt đầu làm
 git push        # sau khi commit
 ```
 
-Chỉ `_archive/` là không đồng bộ; bộ kit cũ trong đó lấy lại được từ lịch sử git, cách làm ở [docs/ARCHIVE.md](docs/ARCHIVE.md).
+`_archive/` lưu ảnh và tài liệu chỉ có ở máy cục bộ. Liên kết Figma của từng dự án nằm trong [docs/PROJECT-SOURCES.md](docs/PROJECT-SOURCES.md). Cách lấy lại bộ kit cũ từ lịch sử Git có trong [docs/ARCHIVE.md](docs/ARCHIVE.md).

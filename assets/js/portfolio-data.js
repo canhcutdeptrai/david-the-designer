@@ -112,9 +112,24 @@ window.PORTFOLIO_DATA = {
         cases: [],
         caption: { en: '', vi: '' }
       },
-      challenge: {
-        en: 'Bring multiple high-density trading workflows into a coherent product experience while keeping business logic, interface behavior, and implementation aligned.',
-        vi: 'Đưa nhiều quy trình giao dịch dày đặc thông tin về một trải nghiệm thống nhất, mà vẫn giữ logic nghiệp vụ, hành vi giao diện và phần triển khai khớp nhau.'
+      // Hai bài toán mở đầu case study: nhãn của từng dòng nằm ở `case.biz.*` và `case.uxp.*` trong i18n.js
+      business: {
+        text: {
+          en: 'BeeTrade is building a stock and crypto trading platform with AI features. Trading, wallet, transaction, reporting, and monitoring modules had to work as one product, with business logic, interface, and implementation aligned.',
+          vi: 'BeeTrade xây dựng nền tảng giao dịch chứng khoán và crypto có tính năng AI. Các module giao dịch, ví, lịch sử giao dịch, báo cáo và giám sát phải vận hành như một sản phẩm, với logic nghiệp vụ, giao diện và phần triển khai khớp nhau.'
+        },
+        context: { en: 'A stock and crypto trading platform with AI features, in development since 2024.', vi: 'Nền tảng giao dịch chứng khoán và crypto có tính năng AI, phát triển từ năm 2024.' },
+        goal: { en: 'Ship several business modules on one consistent product language, with fewer production issues.', vi: 'Phát hành nhiều module nghiệp vụ trên một ngôn ngữ sản phẩm thống nhất, ít lỗi lọt ra môi trường vận hành.' },
+        constraint: { en: 'Realtime data, settlement logic, and API behaviour that every design decision has to respect.', vi: 'Dữ liệu thời gian thực, logic settlement và hành vi API mà mọi quyết định thiết kế phải tuân theo.' }
+      },
+      ux: {
+        text: {
+          en: 'A trader follows prices, positions, balances, and orders at the same time. The interface has to keep dense, fast-changing data readable and make each step from placing an order to settlement clear.',
+          vi: 'Người giao dịch theo dõi giá, vị thế, số dư và lệnh cùng một lúc. Giao diện phải giữ cho dữ liệu dày và đổi liên tục vẫn dễ đọc, đồng thời làm rõ từng bước từ đặt lệnh đến settlement.'
+        },
+        users: { en: 'Traders who watch the market and manage orders, wallets, and portfolios on the web.', vi: 'Người giao dịch theo dõi thị trường và quản lý lệnh, ví, danh mục trên nền tảng web.' },
+        task: { en: 'Read the market, place and track orders, move funds, and review transactions and reports.', vi: 'Đọc thị trường, đặt và theo dõi lệnh, chuyển tiền, xem lại giao dịch và báo cáo.' },
+        friction: { en: 'High data density and realtime updates across many modules that must behave consistently.', vi: 'Mật độ dữ liệu cao và cập nhật thời gian thực trên nhiều module cần hành xử nhất quán.' }
       },
       contributions: [
         {
@@ -203,7 +218,7 @@ window.PORTFOLIO_DATA = {
       ],
       // Mục "Thực tế": sơ đồ và prototype dùng dữ liệu giả định.
       scenario: {
-        title: { en: 'One control room, five design problems.', vi: 'Một phòng điều khiển, năm bài toán thiết kế.' },
+        title: { en: 'One control room, one shared interface.', vi: 'Một phòng điều khiển, một giao diện chung.' },
         lead: {
           en: 'Walk through an incident, then explore the system maps, equipment details, signs, and room overview that give operators context.',
           vi: 'Đi qua một tình huống sự cố, rồi xem cách bản đồ, chi tiết thiết bị, bảng biển và màn hình lớn cung cấp ngữ cảnh cho điều hành viên.'
@@ -212,8 +227,36 @@ window.PORTFOLIO_DATA = {
           en: 'Portfolio reconstruction with fictional layouts, zones, equipment, and incident records.',
           vi: 'Minh hoạ dựng cho portfolio với bố cục, phân vùng, thiết bị và hồ sơ sự cố giả định.'
         },
+        // Danh mục gom nội dung các file workshop theo chủ đề; `caseId` trỏ tới mảng minh hoạ tương ứng
+        inventory: [
+          { caseId: 'shell', title: { en: 'Layout and navigation', vi: 'Bố cục và điều hướng' }, detail: { en: 'Expanded and compact navigation, subsystem icons, and the frames of the operations modules.', vi: 'Điều hướng mở rộng và thu gọn, biểu tượng theo phân hệ và các khung của module điều hành.' } },
+          { caseId: 'maps', title: { en: 'Maps and zoom levels', vi: 'Bản đồ và mức thu phóng' }, detail: { en: 'The geographic map, system schematics, their zoom levels, and the map filters.', vi: 'Bản đồ địa lý, sơ đồ hệ thống, các mức thu phóng và bộ lọc trên bản đồ.' } },
+          { caseId: 'maps', title: { en: 'Device details', vi: 'Chi tiết thiết bị' }, detail: { en: 'Device panels on the map, selection lists, and the device detail screens.', vi: 'Bảng thiết bị trên bản đồ, danh sách chọn và các màn hình chi tiết thiết bị.' } },
+          { caseId: 'incident', title: { en: 'Incidents', vi: 'Sự cố' }, detail: { en: 'Incident lists, creating and verifying a record, the response-plan preview, and closing.', vi: 'Danh sách sự cố, tạo và xác minh hồ sơ, xem trước phương án ứng phó và đóng sự cố.' } },
+          { caseId: 'signs', title: { en: 'Signs and components', vi: 'Bảng biển và component' }, detail: { en: 'Lane signals, sign states, and the component library shared by every view.', vi: 'Tín hiệu làn, trạng thái bảng biển và thư viện component dùng chung cho mọi màn hình.' } },
+          { caseId: 'wall', title: { en: 'Room overview', vi: 'Tổng quan phòng điều khiển' }, detail: { en: 'The video-wall overview and the subsystems brought into one interface.', vi: 'Tổng quan trên màn hình ghép và các phân hệ được đưa về cùng một giao diện.' } }
+        ],
         initialCase: 'incident',
         cases: [
+          {
+            id: 'shell',
+            visual: 'shell',
+            name: { en: 'Layout', vi: 'Bố cục' },
+            title: { en: 'Navigation that makes room for the map.', vi: 'Điều hướng nhường chỗ cho bản đồ.' },
+            text: {
+              en: 'Expanded navigation keeps the subsystem labels readable. The compact variant leaves more room for the schematic, and one icon per subsystem identifies each view.',
+              vi: 'Điều hướng mở rộng giúp đọc rõ nhãn của từng phân hệ. Bản thu gọn dành thêm chỗ cho sơ đồ, và mỗi phân hệ có một biểu tượng để nhận ra màn hình.'
+            },
+            alt: {
+              en: 'The same screen twice: with expanded navigation showing icons and labels, and with compact navigation showing icons only and a wider map.',
+              vi: 'Cùng một màn hình ở hai dạng: điều hướng mở rộng có biểu tượng và nhãn, điều hướng thu gọn chỉ có biểu tượng và bản đồ rộng hơn.'
+            },
+            points: [
+              { en: 'Two navigation states: expanded and compact.', vi: 'Hai trạng thái điều hướng: mở rộng và thu gọn.' },
+              { en: 'One icon per subsystem, reused across views.', vi: 'Mỗi phân hệ một biểu tượng, dùng lại ở mọi màn hình.' },
+              { en: 'The detail panel keeps the surrounding map in view.', vi: 'Bảng chi tiết vẫn giữ bản đồ xung quanh trong tầm nhìn.' }
+            ]
+          },
           {
             id: 'wall',
             visual: 'wall',
@@ -392,9 +435,24 @@ window.PORTFOLIO_DATA = {
           }
         ]
       },
-      challenge: {
-        en: 'When an alert appears, the operator needs its location, the surrounding equipment state, and the next action. The interface had to preserve that context across maps, equipment details, and incident records.',
-        vi: 'Khi có cảnh báo, điều hành viên cần biết vị trí, trạng thái thiết bị xung quanh và bước tiếp theo. Giao diện cần giữ ngữ cảnh khi chuyển giữa bản đồ, chi tiết thiết bị và hồ sơ sự cố.'
+      // Hai bài toán mở đầu case study: nhãn của từng dòng nằm ở `case.biz.*` và `case.uxp.*` trong i18n.js
+      business: {
+        text: {
+          en: 'A new 6.5 km motorway tunnel needs one system through which operators monitor and manage every tunnel sub-system. Operating standards had to become requirements and screens the project team could review, build, and audit.',
+          vi: 'Một hầm cao tốc mới dài 6,5 km cần một hệ thống để điều hành viên theo dõi và điều khiển mọi hệ thống con. Tiêu chuẩn vận hành phải trở thành yêu cầu và màn hình mà đội dự án có thể rà soát, xây dựng và kiểm toán.'
+        },
+        context: { en: 'Yunex Traffic delivers the tunnel\'s operations management and control system as a subcontractor to ACCIONA, for Transport for NSW.', vi: 'Yunex Traffic cung cấp hệ thống quản lý vận hành và điều khiển của hầm, là thầu phụ của ACCIONA, cho Transport for NSW.' },
+        goal: { en: 'Integrate the tunnel sub-systems in one application, so operators work from a single interface.', vi: 'Tích hợp các hệ thống con của hầm vào một ứng dụng, để điều hành viên làm việc trên một giao diện.' },
+        constraint: { en: 'Traffic and operating standards, ISO and WCAG requirements, and documentation that supports audits.', vi: 'Tiêu chuẩn giao thông và vận hành, yêu cầu ISO và WCAG, cùng tài liệu phải phục vụ được kiểm toán.' }
+      },
+      ux: {
+        text: {
+          en: 'When an alert appears, the operator needs its location, the surrounding equipment state, and the next action. The interface had to preserve that context across maps, equipment details, and incident records.',
+          vi: 'Khi có cảnh báo, điều hành viên cần biết vị trí, trạng thái thiết bị xung quanh và bước tiếp theo. Giao diện cần giữ ngữ cảnh khi chuyển giữa bản đồ, chi tiết thiết bị và hồ sơ sự cố.'
+        },
+        users: { en: 'Control-room operators, working between a shared video wall and the screens at their own desks.', vi: 'Điều hành viên phòng điều khiển, làm việc giữa màn hình ghép dùng chung và màn hình tại bàn của mình.' },
+        task: { en: 'Locate an alert, read the state of the equipment around it, verify it, and choose a response.', vi: 'Định vị cảnh báo, đọc trạng thái thiết bị xung quanh, xác minh rồi chọn phương án ứng phó.' },
+        friction: { en: 'Many sub-systems on dense maps: context is easily lost between the map, a device, and an incident record.', vi: 'Nhiều hệ thống con trên bản đồ dày thông tin: dễ mất ngữ cảnh giữa bản đồ, thiết bị và hồ sơ sự cố.' }
       },
       contributions: [
         {
@@ -549,9 +607,24 @@ window.PORTFOLIO_DATA = {
         cases: [],
         caption: { en: '', vi: '' }
       },
-      challenge: {
-        en: 'Help small businesses move from fragmented customer touchpoints and manual operations toward clearer journeys, digital workflows, and practical adoption roadmaps.',
-        vi: 'Giúp các doanh nghiệp nhỏ chuyển từ những điểm chạm khách hàng rời rạc và vận hành thủ công sang hành trình rõ ràng hơn, quy trình số và lộ trình áp dụng khả thi.'
+      // Hai bài toán mở đầu case study: nhãn của từng dòng nằm ở `case.biz.*` và `case.uxp.*` trong i18n.js
+      business: {
+        text: {
+          en: 'Small hospitality, tourism, media, and service businesses in Thanh Hoa ran on fragmented customer touchpoints and manual operations. They needed practical steps toward digital workflows, not one large system from day one.',
+          vi: 'Các doanh nghiệp nhỏ về lưu trú, du lịch, truyền thông và dịch vụ tại Thanh Hoá vận hành với điểm chạm khách hàng rời rạc và quy trình thủ công. Họ cần những bước khả thi để số hoá dần, không phải một hệ thống lớn ngay từ đầu.'
+        },
+        context: { en: 'Local small and medium businesses in hospitality, tourism, media, and services.', vi: 'Các doanh nghiệp nhỏ và vừa tại địa phương, ngành lưu trú, du lịch, truyền thông và dịch vụ.' },
+        goal: { en: 'Clearer customer journeys, digital workflows, and reporting that supports management decisions.', vi: 'Hành trình khách hàng rõ hơn, quy trình số và báo cáo phục vụ quyết định của người quản lý.' },
+        constraint: { en: 'Roadmaps had to be practical enough for a small business to adopt step by step.', vi: 'Lộ trình phải đủ thực tế để một doanh nghiệp nhỏ áp dụng được từng bước.' }
+      },
+      ux: {
+        text: {
+          en: 'Customers met each business through disconnected channels, while staff handled much of the service by hand. The work had to connect the customer-facing experience with the operations behind it.',
+          vi: 'Khách hàng gặp doanh nghiệp qua những kênh rời rạc, còn nhân viên xử lý phần lớn dịch vụ bằng tay. Công việc cần nối trải nghiệm phía khách hàng với phần vận hành nằm phía sau.'
+        },
+        users: { en: 'Customers of local businesses, and the owners and staff who serve them.', vi: 'Khách của doanh nghiệp địa phương, cùng chủ và nhân viên phục vụ họ.' },
+        task: { en: 'Find and use a service. On the business side: run that service and see how it performs.', vi: 'Tìm và dùng dịch vụ. Phía doanh nghiệp: vận hành dịch vụ đó và nắm được kết quả.' },
+        friction: { en: 'Fragmented touchpoints, with manual steps filling the gaps between them.', vi: 'Điểm chạm rời rạc, có các bước thủ công chen vào giữa.' }
       },
       contributions: [
         {
@@ -624,9 +697,24 @@ window.PORTFOLIO_DATA = {
         cases: [],
         caption: { en: '', vi: '' }
       },
-      challenge: {
-        en: 'Translate third-party API capabilities and constraints into viable product workflows, integration requirements, and stakeholder decisions.',
-        vi: 'Chuyển khả năng và giới hạn của API bên thứ ba thành quy trình sản phẩm khả thi, yêu cầu tích hợp và quyết định cho các bên liên quan.'
+      // Hai bài toán mở đầu case study: nhãn của từng dòng nằm ở `case.biz.*` và `case.uxp.*` trong i18n.js
+      business: {
+        text: {
+          en: 'A fintech product relied on third-party APIs for new features. Before committing to build, the team needed to know what each API could do, which integration model fit, and what risks came with it.',
+          vi: 'Một sản phẩm fintech dựa vào API bên thứ ba để làm tính năng mới. Trước khi cam kết xây dựng, đội dự án cần biết mỗi API làm được gì, mô hình tích hợp nào phù hợp và rủi ro nào đi kèm.'
+        },
+        context: { en: 'A fintech product extending its features through third-party API integrations.', vi: 'Một sản phẩm fintech mở rộng tính năng thông qua tích hợp API bên thứ ba.' },
+        goal: { en: 'Decide which features are feasible and how to integrate them, with the risks known in advance.', vi: 'Quyết định tính năng nào khả thi và tích hợp ra sao, với rủi ro được biết từ trước.' },
+        constraint: { en: 'Capabilities and limits set by the API providers, outside the team\'s control.', vi: 'Khả năng và giới hạn do bên cung cấp API đặt ra, ngoài tầm của đội.' }
+      },
+      ux: {
+        text: {
+          en: 'API capabilities and limits shape what a user can do in the product. They had to be translated into workflows that make sense to users and requirements that developers can build from.',
+          vi: 'Khả năng và giới hạn của API quyết định người dùng làm được gì trong sản phẩm. Chúng phải được chuyển thành quy trình hợp lý với người dùng và yêu cầu mà developer xây dựng được.'
+        },
+        users: { en: 'Stakeholders and developers who act on the analysis, and the product\'s end users.', vi: 'Các bên liên quan và developer dùng kết quả phân tích, cùng người dùng cuối của sản phẩm.' },
+        task: { en: 'Agree on scope, then build integrations from clear requirements.', vi: 'Thống nhất phạm vi, rồi xây phần tích hợp từ yêu cầu và tài liệu rõ ràng.' },
+        friction: { en: 'Technical constraints hard to see from the product side, and unclear documentation.', vi: 'Ràng buộc kỹ thuật khó nhìn thấy từ phía sản phẩm, và tài liệu cần rõ ràng hơn.' }
       },
       contributions: [
         {
