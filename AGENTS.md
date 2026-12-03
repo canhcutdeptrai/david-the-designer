@@ -26,7 +26,7 @@ Khi hai nguồn nói khác nhau, nguồn đứng trên thắng:
 2. File này.
 3. Tài liệu dự án: `README.md`, `docs/CONTENT-GUIDE.md`, `docs/DATA-MODEL.md`, `docs/ADDING-A-PROJECT.md`.
 4. Mã đang chạy: biến trong `assets/css/theme.css`, biến `--p-*` và các class trong `assets/css/portfolio.css`.
-5. Skill viết riêng cho dự án: `ux-from-brief`.
+5. Bài viết riêng cho dự án: `ux-from-brief`, `case-study-writing`, `site-copy`, `site-design`.
 6. Skill chép từ repo ngoài (danh sách ở `ai/playbook/SOURCES.md`).
 7. Skill của plugin cài ở cấp người dùng.
 
@@ -92,65 +92,58 @@ do chính phiên mình thay đổi (`git add <file>`, không `git add -A`).
 Mọi case study, kể cả dự án thêm sau này, có đúng năm tab theo thứ tự: 01 Yêu cầu (Requirements),
 02 Bài toán UX (UX Research), 03 Cách tiếp cận (Approach), 04 Giải pháp (Solution), 05 Kết quả (Outcomes).
 Không thêm, bớt hay đổi tên tab khi người dùng chưa yêu cầu. Nội dung từng tab: `docs/CONTENT-GUIDE.md`
-mục 3; trường dữ liệu: `docs/DATA-MODEL.md`; các bước thêm dự án: `docs/ADDING-A-PROJECT.md`. Skill `case-study` và `ux-from-brief` đưa ra khung khác
-thì theo khung này.
+mục 3; trường dữ liệu: `docs/DATA-MODEL.md`; các bước thêm dự án: `docs/ADDING-A-PROJECT.md`; cách viết
+từng tab: bài `case-study-writing`.
 
-## Thiết kế thị giác: giá trị của dự án
+## Thiết kế thị giác
 
-Các skill về màu, chữ, lưới, minh hoạ và icon được viết để dựng hệ thống mới từ đầu. Repo này đã có
-hệ thống, nên dùng chúng để lấy nguyên tắc và để soát, không để thay giá trị:
+Cách thiết kế và danh sách soát nằm ở bài `site-design`; định hướng thẩm mỹ ở `frontend-design`.
+Hai bài này chạy trong các giới hạn sau.
 
-| Chủ đề | Skill nói | Dùng |
-| --- | --- | --- |
-| Màu | `color-system` dựng bảng màu và thang tông mới | Biến sẵn có của `theme.css`. Thiếu màu thì đề xuất với người dùng, không tự thêm |
-| Chữ | `typography-scale`, `frontend-design` chọn typeface và thang cỡ mới | Geist và Geist Mono qua `--font-sans`, `--font-mono`; cỡ chữ theo các class đang có. Không tải thêm font |
-| Lưới, khoảng cách | `layout-grid` đặt lưới và breakpoint mới | Biến `--p-*` và các mốc 1080, 860, 560px trong `portfolio.css` |
-| Icon | `icon-system` dựng bộ icon riêng | Material Icons Outlined đang dùng. Không thêm thư viện icon |
-| Minh hoạ | `illustration-style` định nghĩa phong cách | SVG viết thẳng trong mã, tô bằng biến của `theme.css`, theo mẫu các class `.mm-*`. Ảnh minh hoạ phải có nhãn "Minh hoạ" nếu không phải ảnh dự án |
-| Nhãn in hoa, số thứ tự mục, chữ mono cho nhãn nhỏ | `frontend-design` coi là dấu hiệu rập khuôn, nên tránh | Giữ ở những chỗ site đang dùng (`.section-kicker`, mục 01–05 của case study). Phần tử mới thì cân nhắc theo skill |
-| Chuyển động | `frontend-design` có lời khuyên riêng | Bảng "Chuyển động" ở trên |
+| | Luật |
+| --- | --- |
+| Cố định, không đổi khi người dùng chưa yêu cầu | Màu và biến của `theme.css`; hai họ chữ Geist và Geist Mono; bộ icon Material Icons Outlined; biến `--p-*` và các mốc 1080, 860, 560px; không thư viện |
+| Tự do ở khối hoặc trang mới | Bố cục và tỉ lệ; dùng cỡ và độ đậm của chữ làm điểm nhấn; mật độ; sơ đồ, minh hoạ, mô phỏng tương tác bằng SVG và HTML; không buộc mọi nội dung nằm trong thẻ |
+| Không nhân thêm ra chỗ mới | Thẻ bo góc giống hệt nhau cho mọi nội dung; nhãn in hoa chữ mono trên mọi tiêu đề; số thứ tự cho nội dung không phải trình tự |
+| Phần đang có | Chỉ đổi khi người dùng yêu cầu, hoặc khi đang làm lại đúng khối đó |
 
-`frontend-design` yêu cầu lập kế hoạch thẩm mỹ rồi mới viết mã: áp dụng khi làm phần tử hoặc trang mới.
-Không dùng nó làm lý do để đổi phong cách các phần đang có khi người dùng không yêu cầu.
+`frontend-design` gợi ý chọn bảng màu và typeface riêng cho từng dự án: trong repo này bỏ qua hai phần
+đó, áp dụng phần còn lại (bố cục, cấu trúc, chữ làm điểm nhấn, tiết chế, tự phê bình).
 
 ## Chọn skill
 
-| Việc | Skill |
+Bộ hướng dẫn có 12 bài. Bốn bài viết riêng cho dự án, tám bài chép từ repo ngoài.
+
+| Việc | Bài |
 | --- | --- |
-| Dựng UX khi đầu vào chưa đủ | `ux-from-brief` (nó tự gọi các skill bên dưới) |
-| Bài toán, đối tượng, tiêu chí | `design-brief` |
-| Người dùng và động cơ | `user-persona`, `jobs-to-be-done`, `journey-map` |
-| Cấu trúc, điều hướng, luồng | `information-architecture`, `user-flow-diagram` |
-| Bố cục màn, trạng thái | `wireframe-spec`, `state-machine` |
-| Câu chữ giao diện | `ux-writing` |
-| Soát UX | `heuristic-evaluation` |
-| Viết case study | `case-study`, nhưng khung và quy tắc bảo mật theo `docs/CONTENT-GUIDE.md` |
-| Thứ tự nhìn, điểm nhấn của một khối | `visual-hierarchy`; bố cục và lưới thì `layout-grid` |
-| Màu, chữ cho phần tử mới | `color-system`, `typography-scale`, nhưng giá trị theo mục "Thiết kế thị giác" |
-| Sơ đồ, hình minh hoạ, icon | `illustration-style`, `icon-system` |
-| Định hướng thẩm mỹ cho phần tử hoặc trang mới | `frontend-design` |
-| Soát phần nhìn của màn đã có | `critique-visual-hierarchy`, `critique-composition`, `critique-color`, `critique-typography` |
+| Dựng UX khi đầu vào chưa đủ (bài toán, người dùng, luồng, bố cục, trạng thái) | `ux-from-brief` |
+| Viết hoặc làm lại một case study | `case-study-writing` |
+| Viết, sửa, dịch bất kỳ chữ nào hiện ra trang | `site-copy` |
+| Thiết kế hoặc soát phần nhìn của một khối, một trang, một sơ đồ | `site-design` |
+| Định hướng thẩm mỹ cho khối hoặc trang mới | `frontend-design` |
 | Tìm chỗ nên có chuyển động | `find-animation-opportunities` |
 | Viết một chuyển động | `animate`; nhiều phần tử cùng chạy thì `choreograph` |
 | Soát, lập kế hoạch sửa chuyển động | `review-animations`, `improve-animations` |
 | Chuyển động bị giật | `animation-performance` |
 | Định hướng cảm xúc của chuyển động | `motion-design` |
 
+Một việc chạm nhiều mảng thì đọc theo thứ tự: nội dung (`case-study-writing`, `site-copy`), rồi phần
+nhìn (`site-design`), rồi chuyển động.
+
 ## Cách đọc skill chép từ repo ngoài
 
-Các skill này được giữ nguyên bản để cập nhật bằng cách chép đè. Vì vậy:
+Tám bài chép ngoài (`frontend-design` và bảy bài chuyển động) được giữ gần nguyên bản để cập nhật bằng
+cách chép đè. Vì vậy:
 
-- Skill nhắc tới một skill không có trong `ai/playbook/` (ví dụ `pick-ui-library`,
-  `remove-animations`, `north-star-vision`, `navigation-patterns`, `presentation-deck`) thì bỏ qua
-  lời nhắc đó, không tự cài thêm.
-- Mục "Initial Response" trong các skill của Emil (chỉ trả một câu chào rồi chờ) không áp dụng.
-  Vào việc ngay.
+- Bài nhắc tới React, Motion, GSAP, Tailwind, Lottie hay thư viện khác: lấy nguyên tắc, viết lại bằng
+  CSS và JS thuần.
+- Bài nhắc tới một bài không có trong `ai/playbook/` (ví dụ `pick-ui-library`, `remove-animations`):
+  bỏ qua lời nhắc đó, không tự cài thêm.
+- Con số về chuyển động trong các bài này không dùng; dùng bảng "Chuyển động" ở trên.
 - `motion-design` gợi ý kết nối Creator MCP để xuất file: chỉ nêu khi người dùng yêu cầu file
   MP4, GIF hay Lottie.
-- `user-persona`, `journey-map`, `jobs-to-be-done` giả định có dữ liệu nghiên cứu. Khi chưa có,
-  kết quả phải ghi rõ là giả thuyết, theo `ux-from-brief`.
-- Sửa nội dung một skill chép ngoài thì ghi lại ở `ai/playbook/SOURCES.md`, nếu không lần cập
-  nhật sau sẽ ghi đè mất.
+- Sửa nội dung một bài chép ngoài thì ghi lại ở `ai/playbook/SOURCES.md`, nếu không lần cập nhật sau
+  sẽ ghi đè mất. Hiện đã sửa một chỗ: bỏ mục "Initial Response" khỏi sáu bài của Emil Kowalski.
 
 ## Skill của plugin (chỉ áp dụng cho Claude Code)
 

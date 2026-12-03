@@ -5,8 +5,8 @@ description: Dựng UX (brief, persona, luồng, kiến trúc thông tin, wirefr
 
 # UX từ thông tin cho trước
 
-Skill điều phối. Nó quyết định làm gì với phần thông tin còn thiếu, rồi gọi các skill chuyên môn
-trong cùng thư mục cho từng sản phẩm đầu ra. Nguyên tắc: **làm tiếp với giả định có ghi nhãn,
+Bài điều phối. Nó quyết định làm gì với phần thông tin còn thiếu, rồi dựng từng sản phẩm đầu ra
+theo các khuôn ngắn ở Bước 4. Nguyên tắc: **làm tiếp với giả định có ghi nhãn,
 không dừng lại chờ**, trừ ba trường hợp ở mục "Khi nào phải hỏi".
 
 ## Bước 1 — Gom những gì đã có
@@ -73,21 +73,22 @@ Persona, journey và JTBD dựng khi chưa có nghiên cứu phải ghi rõ là 
 
 ## Bước 4 — Dựng sản phẩm đầu ra
 
-Chọn theo yêu cầu; nếu không nói rõ thì làm đủ chuỗi cho phạm vi nhỏ nhất dùng được.
+Chọn theo yêu cầu; nếu không nói rõ thì làm đủ chuỗi cho phạm vi nhỏ nhất dùng được. Mỗi sản phẩm
+ngắn gọn, đủ để ra quyết định, không viết thành tài liệu dài.
 
-| Cần | Đọc skill |
+| Sản phẩm | Khuôn |
 | --- | --- |
-| Bài toán, đối tượng, tiêu chí thành công | `../design-brief/SKILL.md` |
-| Người dùng và động cơ | `../user-persona/SKILL.md`, `../jobs-to-be-done/SKILL.md` |
-| Trải nghiệm đầu-cuối | `../journey-map/SKILL.md` |
-| Cấu trúc nội dung, điều hướng | `../information-architecture/SKILL.md` |
-| Đường đi theo màn, nhánh rẽ | `../user-flow-diagram/SKILL.md` |
-| Bố cục từng màn | `../wireframe-spec/SKILL.md` |
-| Thành phần nhiều trạng thái | `../state-machine/SKILL.md` |
-| Nhãn, lỗi, trạng thái rỗng (EN và VI) | `../ux-writing/SKILL.md` |
-| Kể lại dự án thành case study | `../case-study/SKILL.md`, theo khung năm tab ở `AGENTS.md` mục "Khung case study" |
-| Tự soát trước khi giao | `../heuristic-evaluation/SKILL.md` |
-| Chuyển động | `../motion-design/SKILL.md`, `../animate/SKILL.md` |
+| Bài toán | Một đoạn: ai cần gì, vì sao bây giờ, thế nào là xong. Kèm ràng buộc và những gì nằm ngoài phạm vi |
+| Người dùng và động cơ | Mỗi nhóm người dùng một dòng: vai trò, bối cảnh dùng, "khi … tôi muốn … để …". Chưa có nghiên cứu thì ghi **giả thuyết** trong tiêu đề, không đặt tên tuổi |
+| Hành trình | Bảng các chặng: người dùng làm gì, chạm vào đâu, vướng gì. Chỉ làm khi trải nghiệm trải qua nhiều kênh hoặc nhiều lần ghé |
+| Cấu trúc nội dung | Cây trang và mục, nhãn điều hướng bằng lời của người dùng, mỗi trang một việc chính |
+| Luồng | Danh sách bước đánh số theo màn, ghi rõ điểm rẽ nhánh, đường lỗi và điểm thoát |
+| Bố cục từng màn | Các vùng theo thứ tự ưu tiên từ trên xuống, mỗi vùng: nội dung, mẫu giao diện dùng lại, hành vi ở 390px |
+| Trạng thái | Bảng trạng thái × sự kiện cho thành phần phức tạp; luôn có rỗng, đang tải, lỗi, một phần |
+| Câu chữ (EN và VI) | Theo `../site-copy/SKILL.md` |
+| Case study | Theo `../case-study-writing/SKILL.md` và khung năm tab ở `AGENTS.md` |
+| Phần nhìn | Theo `../site-design/SKILL.md` và `../frontend-design/SKILL.md` |
+| Chuyển động | Theo `../motion-design/SKILL.md` (định hướng) và `../animate/SKILL.md` (viết mã) |
 
 Trong mỗi sản phẩm đầu ra, gắn mã giả định (`G1`, `G2`…) ngay tại chỗ quyết định dựa vào nó,
 để khi giả định đổi thì biết phần nào phải sửa.
@@ -99,7 +100,11 @@ Khi dựng thành giao diện thật: theo mục "Ràng buộc kỹ thuật" và
 - Mọi mục trong bảng khoảng trống đều có dữ kiện hoặc một mã giả định.
 - Mỗi màn có đủ trạng thái rỗng, đang tải, lỗi, và hiển thị đúng ở 390px.
 - Không còn nội dung thuộc mục "Không bao giờ tự bù" mà thiếu nguồn.
-- Chạy `heuristic-evaluation` trên kết quả; sửa lỗi mức nặng trước khi giao.
+- Soát nhanh tính dễ dùng, sửa lỗi nặng trước khi giao: người dùng luôn biết mình đang ở đâu và hệ
+  thống đang làm gì; nhãn dùng lời của người dùng; thao tác nào cũng có đường lui; cùng một việc
+  cùng một cách làm ở mọi nơi; lỗi nói rõ chuyện gì xảy ra và cách sửa; không bắt người dùng nhớ
+  thông tin từ màn trước.
+- Phần nhìn soát theo danh sách cuối bài `../site-design/SKILL.md`.
 
 ## Khi nào phải hỏi
 

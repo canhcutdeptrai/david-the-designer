@@ -6,23 +6,32 @@ gom vào thư mục con). Luật phân xử khi các skill mâu thuẫn nhau n�
 
 ## Viết riêng cho dự án
 
-| Skill | Việc |
+| Bài | Việc |
 | --- | --- |
-| `ux-from-brief` | Điều phối: dựng UX từ thông tin cho trước, bù phần thiếu bằng giả định có ghi nhãn |
+| `ux-from-brief` | Dựng UX từ thông tin cho trước, bù phần thiếu bằng giả định có ghi nhãn |
+| `case-study-writing` | Viết case study theo khung năm tab |
+| `site-copy` | Câu chữ hai ngôn ngữ của site |
+| `site-design` | Thiết kế và soát phần nhìn của site |
 
 ## Chép từ repo ngoài
 
-Chép nguyên bản ngày 2026-12-03, chưa sửa nội dung. Cập nhật: chép đè thư mục skill tương ứng từ repo gốc
+Chép ngày 2026-12-03. Cập nhật: chép đè thư mục skill tương ứng từ repo gốc
 rồi sửa cột Commit. Nếu có sửa tay một skill, ghi ở mục "Thay đổi so với bản gốc" bên dưới.
 
 | Nhóm | Skill | Repo | Commit | Giấy phép |
 | --- | --- | --- | --- | --- |
 | Định hướng chuyển động | `motion-design` | https://github.com/lottiefiles/motion-design-skill (`skills/motion-design`) | d77a9fc | MIT, `LICENSE-lottiefiles-motion-design` |
 | Viết và soát chuyển động | `find-animation-opportunities`, `animate`, `choreograph`, `review-animations`, `improve-animations`, `animation-performance` | https://github.com/emilkowalski/skills (`skills/<tên>`) | f2a50de | MIT, `LICENSE-emilkowalski-skills` |
-| UX | `design-brief`, `information-architecture` (từ `ux-strategy/skills/`); `user-persona`, `journey-map`, `jobs-to-be-done` (từ `design-research/skills/`); `user-flow-diagram`, `wireframe-spec`, `heuristic-evaluation` (từ `prototyping-testing/skills/`); `state-machine` (từ `interaction-design/skills/`); `ux-writing`, `case-study` (từ `designer-toolkit/skills/`) | https://github.com/Owl-Listener/designer-skills | 42241ae | MIT, `LICENSE-owl-listener-designer-skills` |
-| Thiết kế thị giác | `visual-hierarchy`, `color-system`, `typography-scale`, `layout-grid`, `illustration-style` (từ `ui-design/skills/`); `icon-system` (từ `design-systems/skills/`); `critique-visual-hierarchy`, `critique-composition`, `critique-color`, `critique-typography` (từ `visual-critique/skills/`) | https://github.com/Owl-Listener/designer-skills | 42241ae | MIT, `LICENSE-owl-listener-designer-skills` |
 | Định hướng thẩm mỹ | `frontend-design` | https://github.com/anthropics/skills (`skills/frontend-design`) | 6e83444 | Apache 2.0, `frontend-design/LICENSE.txt` |
 
 ## Thay đổi so với bản gốc
 
-Chưa có.
+| Bài | Thay đổi | Lý do |
+| --- | --- | --- |
+| `animate`, `animation-performance`, `choreograph`, `find-animation-opportunities`, `improve-animations`, `review-animations` | Bỏ mục "Initial Response" (chỉ trả một câu chào rồi chờ) | Công cụ AI chỉ đọc bài sẽ dừng lại thay vì làm việc. Khi chép đè bản mới từ repo gốc, bỏ lại mục này |
+
+## Đã gỡ khỏi bộ
+
+Ngày 2026-12-03 gỡ 21 bài chép từ https://github.com/Owl-Listener/designer-skills (commit `42241ae`): `design-brief`, `information-architecture`, `user-persona`, `journey-map`, `jobs-to-be-done`, `user-flow-diagram`, `wireframe-spec`, `heuristic-evaluation`, `state-machine`, `ux-writing`, `case-study`, `visual-hierarchy`, `color-system`, `typography-scale`, `layout-grid`, `illustration-style`, `icon-system`, `critique-visual-hierarchy`, `critique-composition`, `critique-color`, `critique-typography`.
+
+Lý do: mỗi bài chỉ 1 đến 3 KB hướng dẫn chung, nhiều bài dạy dựng mới màu, chữ, lưới, icon trong khi site đã cố định các thứ đó, và 17 bài trỏ tới bài không có trong bộ. Phần cần dùng đã được viết lại cụ thể cho site trong bốn bài riêng. Lấy lại bản cũ: `git show 8cf0b91:ai/playbook/<tên>/SKILL.md`.

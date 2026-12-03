@@ -44,21 +44,36 @@ Khung năm tab, cố định cho mọi dự án: 01 Yêu cầu, 02 Bài toán UX
 | `docs/ARCHIVE.md` | Những gì đã gỡ khỏi repo và cách lấy lại |
 | `tools/check.mjs` | Bộ kiểm tra cấu trúc, chạy bằng `node tools/check.mjs` |
 | `ai/PLAYBOOK.md` | Mục lục Design Playbook: việc nào đọc bài hướng dẫn nào. File đầu tiên một công cụ AI cần mở sau `AGENTS.md` |
-| `ai/playbook/` | 30 bài hướng dẫn (skill), nguồn và giấy phép ở `SOURCES.md` |
+| `ai/playbook/` | 12 bài hướng dẫn (skill), nguồn và giấy phép ở `SOURCES.md` |
 
 ### Design Playbook (bộ skill)
 
-| Nhóm | Số skill | Nguồn |
+| Nhóm | Bài | Nguồn |
 |---|---|---|
-| Điều phối UX (viết riêng) | 1 | `ux-from-brief` |
-| UX | 11 | Owl-Listener/designer-skills |
-| Thiết kế thị giác | 10 | Owl-Listener/designer-skills |
-| Định hướng thẩm mỹ | 1 | anthropics/skills (`frontend-design`) |
-| Chuyển động | 7 | lottiefiles/motion-design-skill, emilkowalski/skills |
+| Riêng của dự án | `ux-from-brief`, `case-study-writing`, `site-copy`, `site-design` | Viết cho repo này |
+| Định hướng thẩm mỹ | `frontend-design` | anthropics/skills |
+| Chuyển động | `motion-design` | lottiefiles/motion-design-skill |
+| Chuyển động | `find-animation-opportunities`, `animate`, `choreograph`, `review-animations`, `improve-animations`, `animation-performance` | emilkowalski/skills |
 
-Khi các skill nói khác nhau hoặc khác với site, `CLAUDE.md` quyết định: giá trị thật luôn lấy từ `theme.css` và `portfolio.css`, skill chỉ cung cấp nguyên tắc.
+Khi các bài nói khác nhau hoặc khác với site, `AGENTS.md` quyết định: màu, chữ, icon và con số chuyển động luôn lấy từ site; bố cục và cách trình bày của khối mới thì được tự do theo `site-design` và `frontend-design`.
 
 ## 2. Lịch sử
+
+### 2026-12-03 · Gọt Design Playbook từ 30 xuống 12 bài
+
+Lý do: kết quả AI làm ra chưa tốt ở cả phần nhìn, câu chữ và case study. Rà bộ bài cho thấy bốn nguyên nhân: các bài thị giác dạy dựng mới màu, chữ, lưới trong khi luật khoá các thứ đó; 21 bài UX và thị giác chỉ 1 đến 3 KB hướng dẫn chung; sáu bài có lệnh "chào rồi chờ"; 17 bài trỏ tới bài không có.
+
+| Thay đổi | Chi tiết |
+|---|---|
+| Gỡ 21 bài chép từ Owl-Listener/designer-skills | Danh sách và cách lấy lại ở `ai/playbook/SOURCES.md` |
+| Thêm `site-design` | Chọn dạng trình bày theo loại nội dung, nguyên liệu cố định, chỗ được tự do, cách vẽ sơ đồ và mô phỏng, danh sách soát thứ tự nhìn, bố cục, màu, chữ |
+| Thêm `site-copy` | Giọng văn, cách giữ EN và VI cùng số dòng, độ dài cho từng loại chữ, nhãn và trạng thái |
+| Thêm `case-study-writing` | Mỗi tab trả lời câu hỏi gì, điền trường nào, bằng chứng nào được viết |
+| `ux-from-brief` tự đủ | Các khuôn bài toán, người dùng, luồng, bố cục, trạng thái nằm ngay trong bài, không còn gọi mười bài khác |
+| Bỏ mục "Initial Response" khỏi sáu bài chuyển động | Ghi ở SOURCES.md, mục "Thay đổi so với bản gốc" |
+| Nới luật thị giác trong `AGENTS.md` | Màu, chữ, icon, biến vẫn cố định. Khối và trang mới được tự do về bố cục, tỉ lệ, cách dùng chữ làm điểm nhấn, sơ đồ; không nhân thêm thẻ giống nhau, nhãn in hoa, số thứ tự ra chỗ mới |
+
+Đã xác nhận Claude Code nạp được bài mới qua liên kết `.claude/skills`.
 
 ### 2026-12-03 · Bộ luật và skill không còn phụ thuộc Claude
 
@@ -67,7 +82,7 @@ Mục tiêu: công cụ AI nào cũng làm tiếp được theo cùng bộ luậ
 | Thay đổi | Chi tiết |
 |---|---|
 | `CLAUDE.md` đổi thành `AGENTS.md` | `AGENTS.md` là tên file mà nhiều công cụ AI tự đọc. `CLAUDE.md` còn một dòng `@AGENTS.md` để Claude Code nạp cùng nội dung |
-| `.claude/skills/` chuyển thành `ai/playbook/` | Bộ skill mang tên chung "Design Playbook". 30 bài giữ nguyên nội dung và tên file `SKILL.md`. `.claude/skills` là liên kết tới `ai/playbook` để Claude Code vẫn tự nạp |
+| `.claude/skills/` chuyển thành `ai/playbook/` | Bộ skill mang tên chung "Design Playbook". 30 bài (lúc đó) giữ nguyên nội dung và tên file `SKILL.md`. `.claude/skills` là liên kết tới `ai/playbook` để Claude Code vẫn tự nạp |
 | Thêm mục lục `ai/PLAYBOOK.md` | Một file cho mọi công cụ AI: cách dùng, ba bảng việc nào đọc bài nào (UX, thị giác, chuyển động), lưu ý khi đọc bài chép từ repo ngoài, cách thêm bài mới |
 | Bộ kiểm tra | `tools/check.mjs` đọc bài ở `ai/playbook`, báo lỗi nếu một bài chưa có trong mục lục, một link trong mục lục trỏ sai, hoặc liên kết và dòng trỏ của Claude bị hỏng |
 

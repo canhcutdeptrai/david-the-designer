@@ -11,42 +11,28 @@ Bộ hướng dẫn làm việc của dự án, dùng chung cho mọi công cụ
 
 Mỗi bài là một thư mục trong `ai/playbook/`, file chính tên `SKILL.md`. Tên file giữ nguyên vì hai lý do: Claude Code tự nạp các file tên này (qua liên kết `.claude/skills`), và bài chép từ repo ngoài được cập nhật bằng cách chép đè. Với công cụ khác, `SKILL.md` chỉ là một file Markdown thường.
 
-Phần đầu mỗi file, giữa hai dòng `---`, có `name` và `description` bằng tiếng Anh. Nội dung bài là tiếng Anh, trừ `ux-from-brief`.
+Phần đầu mỗi file, giữa hai dòng `---`, có `name` và `description` bằng tiếng Anh. 
 
-## 1. Hiểu bài toán và dựng UX
+Bộ có 12 bài. Bốn bài đầu viết riêng cho dự án, bằng tiếng Việt, và là nơi nên đọc trước; tám bài còn lại chép từ repo ngoài, bằng tiếng Anh.
 
-| Việc | Bài hướng dẫn | File kèm theo |
-|---|---|---|
-| Dựng UX khi đầu vào chưa đủ: tự bù phần thiếu bằng giả định có ghi nhãn, rồi gọi các bài bên dưới | [ux-from-brief](playbook/ux-from-brief/SKILL.md) | |
-| Viết brief: bài toán, ràng buộc, đối tượng, tiêu chí thành công | [design-brief](playbook/design-brief/SKILL.md) | |
-| Dựng persona: mục tiêu, khó chịu, hành vi của người dùng | [user-persona](playbook/user-persona/SKILL.md) | |
-| Tìm động cơ thật của người dùng (việc họ "thuê" sản phẩm làm) | [jobs-to-be-done](playbook/jobs-to-be-done/SKILL.md) | |
-| Vẽ hành trình từ đầu đến cuối của một persona | [journey-map](playbook/journey-map/SKILL.md) | |
-| Sắp xếp nội dung, đặt nhãn, mô hình điều hướng | [information-architecture](playbook/information-architecture/SKILL.md) | |
-| Vẽ luồng màn hình, điểm rẽ nhánh | [user-flow-diagram](playbook/user-flow-diagram/SKILL.md) | |
-| Đặc tả wireframe: thứ tự ưu tiên nội dung, vị trí component | [wireframe-spec](playbook/wireframe-spec/SKILL.md) | |
-| Liệt kê đủ trạng thái và chuyển trạng thái của một component | [state-machine](playbook/state-machine/SKILL.md) | |
-| Viết câu chữ giao diện: nhãn, lỗi, trạng thái rỗng, nút | [ux-writing](playbook/ux-writing/SKILL.md) | |
-| Soát UX theo heuristic của Nielsen, có mức độ nghiêm trọng | [heuristic-evaluation](playbook/heuristic-evaluation/SKILL.md) | |
-| Viết case study cho portfolio | [case-study](playbook/case-study/SKILL.md) | Khung năm tab ở AGENTS.md thắng khung của bài này |
+## 1. Bài riêng của dự án
 
-## 2. Thiết kế thị giác
+| Việc | Bài hướng dẫn |
+|---|---|
+| Dựng UX khi đầu vào chưa đủ: gom dữ kiện, bù phần thiếu bằng giả định có ghi nhãn, rồi dựng bài toán, người dùng, luồng, bố cục, trạng thái | [ux-from-brief](playbook/ux-from-brief/SKILL.md) |
+| Viết hoặc làm lại một case study theo khung năm tab; đưa prototype lên web | [case-study-writing](playbook/case-study-writing/SKILL.md) |
+| Viết, sửa, dịch chữ hiện ra trang: giọng văn, độ dài để EN và VI khớp số dòng, nhãn nút, trạng thái rỗng | [site-copy](playbook/site-copy/SKILL.md) |
+| Thiết kế hoặc soát phần nhìn: chọn dạng trình bày theo loại nội dung, nguyên liệu cố định, chỗ được tự do, sơ đồ và mô phỏng, danh sách soát | [site-design](playbook/site-design/SKILL.md) |
 
-Các bài này dạy cách dựng hệ thống mới. Site đã có hệ thống, nên chỉ lấy nguyên tắc; giá trị thật theo mục "Thiết kế thị giác" của [AGENTS.md](../AGENTS.md).
+Một việc chạm nhiều mảng thì đọc theo thứ tự: nội dung (`case-study-writing`, `site-copy`), rồi phần nhìn (`site-design`), rồi chuyển động.
+
+## 2. Định hướng thẩm mỹ
 
 | Việc | Bài hướng dẫn | File kèm theo |
 |---|---|---|
-| Định hướng thẩm mỹ cho phần tử hoặc trang mới, tránh vẻ rập khuôn | [frontend-design](playbook/frontend-design/SKILL.md) | `LICENSE.txt` |
-| Sắp thứ tự nhìn và điểm nhấn của một khối | [visual-hierarchy](playbook/visual-hierarchy/SKILL.md) | |
-| Lưới, cột, lề, hành vi theo breakpoint | [layout-grid](playbook/layout-grid/SKILL.md) | |
-| Hệ màu: thang tông, vai trò, độ tương phản | [color-system](playbook/color-system/SKILL.md) | |
-| Thang chữ: cỡ, độ đậm, khoảng dòng | [typography-scale](playbook/typography-scale/SKILL.md) | |
-| Phong cách minh hoạ và sơ đồ | [illustration-style](playbook/illustration-style/SKILL.md) | |
-| Hệ icon: lưới, cỡ, nét, cách đặt tên | [icon-system](playbook/icon-system/SKILL.md) | |
-| Soát thứ tự nhìn của một màn đã dựng | [critique-visual-hierarchy](playbook/critique-visual-hierarchy/SKILL.md) | |
-| Soát bố cục: cân bằng, khoảng trắng, nhịp | [critique-composition](playbook/critique-composition/SKILL.md) | |
-| Soát màu: tương phản, sự nhất quán, ý nghĩa | [critique-color](playbook/critique-color/SKILL.md) | |
-| Soát chữ: thang cỡ, độ dễ đọc, sự nhất quán | [critique-typography](playbook/critique-typography/SKILL.md) | |
+| Định hướng thẩm mỹ cho khối hoặc trang mới, tránh vẻ rập khuôn | [frontend-design](playbook/frontend-design/SKILL.md) | `LICENSE.txt` |
+
+Bài này gợi ý chọn bảng màu và typeface riêng: bỏ qua hai phần đó, vì site đã cố định màu và chữ. Áp dụng phần còn lại theo mục "Thiết kế thị giác" của [AGENTS.md](../AGENTS.md).
 
 ## 3. Chuyển động
 
@@ -64,12 +50,11 @@ Con số (thời lượng, đường cong, khoảng trễ) luôn lấy từ bả
 
 ## Lưu ý khi đọc bài chép từ repo ngoài
 
-29 trong 30 bài được chép nguyên bản từ repo công khai (nguồn, commit, giấy phép: [SOURCES.md](playbook/SOURCES.md)). Vì giữ nguyên bản nên:
+Tám bài ở mục 2 và 3 được chép từ repo công khai (nguồn, commit, giấy phép: [SOURCES.md](playbook/SOURCES.md)). Vì giữ gần nguyên bản nên:
 
-- Bài nhắc tới React, Motion, GSAP, Tailwind hay thư viện khác: lấy nguyên tắc, viết lại bằng CSS và JS thuần.
+- Bài nhắc tới React, Motion, GSAP, Tailwind, Lottie hay thư viện khác: lấy nguyên tắc, viết lại bằng CSS và JS thuần.
 - Bài nhắc tới một bài không có trong danh sách trên: bỏ qua lời nhắc đó.
-- Bài viết theo cách gọi của Claude Code ("skill", "invoke", "Initial Response"): hiểu là "bài hướng dẫn" và "đọc file tương ứng"; mục "Initial Response" không áp dụng, vào việc ngay.
-- Bài giả định có dữ liệu nghiên cứu (`user-persona`, `journey-map`, `jobs-to-be-done`): khi chưa có dữ liệu, kết quả phải ghi rõ là giả thuyết.
+- Bài viết theo cách gọi của Claude Code ("skill", "invoke"): hiểu là "bài hướng dẫn" và "đọc file tương ứng".
 
 ## Thêm hoặc cập nhật một bài
 
