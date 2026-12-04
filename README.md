@@ -28,7 +28,7 @@ Site tĩnh thuần HTML/CSS/JS: không build step, không phụ thuộc CDN. Dep
 ├── AGENTS.md            Luật cho mọi công cụ AI: thứ tự ưu tiên, khung case study, cách chọn skill (không deploy)
 ├── CLAUDE.md            Một dòng trỏ về AGENTS.md, để Claude Code đọc cùng bộ luật
 ├── ai/PLAYBOOK.md       Mục lục bộ hướng dẫn cho mọi công cụ AI: việc nào đọc bài nào (không deploy)
-├── ai/playbook/         12 bài hướng dẫn (skill): UX, case study, câu chữ, thị giác, chuyển động
+├── ai/playbook/         15 bài hướng dẫn (skill): UX, case study, câu chữ, thị giác, soát chất lượng, chuyển động
 ├── .claude/skills       Liên kết tới ai/playbook để Claude Code tự nạp
 └── _archive/            Kho lưu trữ cục bộ (không lên git, không deploy)
 ```

@@ -44,7 +44,7 @@ Khung năm tab, cố định cho mọi dự án: 01 Yêu cầu, 02 Bài toán UX
 | `docs/ARCHIVE.md` | Những gì đã gỡ khỏi repo và cách lấy lại |
 | `tools/check.mjs` | Bộ kiểm tra cấu trúc, chạy bằng `node tools/check.mjs` |
 | `ai/PLAYBOOK.md` | Mục lục Design Playbook: việc nào đọc bài hướng dẫn nào. File đầu tiên một công cụ AI cần mở sau `AGENTS.md` |
-| `ai/playbook/` | 12 bài hướng dẫn (skill), nguồn và giấy phép ở `SOURCES.md` |
+| `ai/playbook/` | 15 bài hướng dẫn (skill), nguồn và giấy phép ở `SOURCES.md` |
 
 ### Design Playbook (bộ skill)
 
@@ -52,12 +52,27 @@ Khung năm tab, cố định cho mọi dự án: 01 Yêu cầu, 02 Bài toán UX
 |---|---|---|
 | Riêng của dự án | `ux-from-brief`, `case-study-writing`, `site-copy`, `site-design` | Viết cho repo này |
 | Định hướng thẩm mỹ | `frontend-design` | anthropics/skills |
+| Soát chất lượng | `web-interface-guidelines` | vercel-labs/web-interface-guidelines |
+| Soát chất lượng | `copy-editing` | coreyhaines31/marketingskills |
+| Soát chất lượng | `humanizer` | blader/humanizer |
 | Chuyển động | `motion-design` | lottiefiles/motion-design-skill |
 | Chuyển động | `find-animation-opportunities`, `animate`, `choreograph`, `review-animations`, `improve-animations`, `animation-performance` | emilkowalski/skills |
 
 Khi các bài nói khác nhau hoặc khác với site, `AGENTS.md` quyết định: màu, chữ, icon và con số chuyển động luôn lấy từ site; bố cục và cách trình bày của khối mới thì được tự do theo `site-design` và `frontend-design`.
 
 ## 2. Lịch sử
+
+### 2026-12-04 · Thêm ba bài soát chất lượng (15 bài)
+
+Chọn sau khi tải và đọc bảy repo ứng viên; ba bài này có nội dung cụ thể và mỗi bài gắn vào đúng một bước soát.
+
+| Bài | Gắn vào | Giới hạn |
+|---|---|---|
+| `web-interface-guidelines` (Vercel, MIT) | Bước soát kỹ thuật cuối của `site-design` | Luật viết theo React, áp dụng ý cho HTML và JS thuần |
+| `copy-editing` (coreyhaines31/marketingskills, MIT) | Biên tập bản tiếng Anh trong `site-copy` | Bỏ phần chấm điểm bán hàng |
+| `humanizer` (blader, MIT) | Gỡ giọng máy viết khỏi bản tiếng Anh trong `site-copy` | Không xử lý tiếng Việt |
+
+Đã xem nhưng chưa thêm: `Leonxlnx/taste-skill` và `pbakaus/impeccable` (trùng vai với `frontend-design` và `site-design`, nên thử trên một khối thật trước); `ibelick/ui-skills` và `vercel-labs/agent-skills` (không hợp site tĩnh).
 
 ### 2026-12-03 · Gọt Design Playbook từ 30 xuống 12 bài
 

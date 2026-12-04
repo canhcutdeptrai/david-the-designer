@@ -15,7 +15,7 @@ gom vào thư mục con). Luật phân xử khi các skill mâu thuẫn nhau n�
 
 ## Chép từ repo ngoài
 
-Chép ngày 2026-12-03. Cập nhật: chép đè thư mục skill tương ứng từ repo gốc
+Chép ngày 2026-12-03; ba bài soát chất lượng chép ngày 2026-12-04. Cập nhật: chép đè thư mục skill tương ứng từ repo gốc
 rồi sửa cột Commit. Nếu có sửa tay một skill, ghi ở mục "Thay đổi so với bản gốc" bên dưới.
 
 | Nhóm | Skill | Repo | Commit | Giấy phép |
@@ -23,6 +23,9 @@ rồi sửa cột Commit. Nếu có sửa tay một skill, ghi ở mục "Thay �
 | Định hướng chuyển động | `motion-design` | https://github.com/lottiefiles/motion-design-skill (`skills/motion-design`) | d77a9fc | MIT, `LICENSE-lottiefiles-motion-design` |
 | Viết và soát chuyển động | `find-animation-opportunities`, `animate`, `choreograph`, `review-animations`, `improve-animations`, `animation-performance` | https://github.com/emilkowalski/skills (`skills/<tên>`) | f2a50de | MIT, `LICENSE-emilkowalski-skills` |
 | Định hướng thẩm mỹ | `frontend-design` | https://github.com/anthropics/skills (`skills/frontend-design`) | 6e83444 | Apache 2.0, `frontend-design/LICENSE.txt` |
+| Soát kỹ thuật giao diện | `web-interface-guidelines` (`GUIDELINES.md` là file `command.md` của repo; `SKILL.md` là phần viết riêng) | https://github.com/vercel-labs/web-interface-guidelines | 434b7f9 | MIT, `LICENSE-vercel-web-interface-guidelines` |
+| Biên tập tiếng Anh | `copy-editing` (`SKILL.md` và `references/`; không chép `evals/`) | https://github.com/coreyhaines31/marketingskills (`skills/copy-editing`) | 68882ca | MIT, `LICENSE-coreyhaines31-marketingskills` |
+| Gỡ giọng máy viết | `humanizer` (chỉ `SKILL.md`) | https://github.com/blader/humanizer | a32f244 | MIT, `LICENSE-blader-humanizer` |
 
 ## Thay đổi so với bản gốc
 

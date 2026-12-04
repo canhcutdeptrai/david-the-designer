@@ -125,3 +125,4 @@ Chụp ảnh trang ở 1280px và 390px, cả hai ngôn ngữ, rồi soát từn
 - `node tools/check.mjs` không báo lỗi.
 - Không lỗi console; không phần tử nào kẹt ở trạng thái ẩn.
 - Dùng được bằng bàn phím, thấy rõ vòng focus; bật "giảm chuyển động" thì không còn dịch chuyển.
+- Soát kỹ thuật đầy đủ (accessibility, focus, vùng chạm, ảnh, hiệu năng): `../web-interface-guidelines/SKILL.md`.

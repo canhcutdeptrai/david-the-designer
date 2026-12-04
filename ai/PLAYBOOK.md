@@ -13,7 +13,7 @@ Mỗi bài là một thư mục trong `ai/playbook/`, file chính tên `SKILL.md
 
 Phần đầu mỗi file, giữa hai dòng `---`, có `name` và `description` bằng tiếng Anh. 
 
-Bộ có 12 bài. Bốn bài đầu viết riêng cho dự án, bằng tiếng Việt, và là nơi nên đọc trước; tám bài còn lại chép từ repo ngoài, bằng tiếng Anh.
+Bộ có 15 bài. Bốn bài đầu viết riêng cho dự án, bằng tiếng Việt, và là nơi nên đọc trước; mười một bài còn lại chép từ repo ngoài, bằng tiếng Anh.
 
 ## 1. Bài riêng của dự án
 
@@ -34,7 +34,17 @@ Một việc chạm nhiều mảng thì đọc theo thứ tự: nội dung (`cas
 
 Bài này gợi ý chọn bảng màu và typeface riêng: bỏ qua hai phần đó, vì site đã cố định màu và chữ. Áp dụng phần còn lại theo mục "Thiết kế thị giác" của [AGENTS.md](../AGENTS.md).
 
-## 3. Chuyển động
+## 3. Soát chất lượng
+
+Dùng sau khi đã làm xong theo bài riêng của dự án. Ba bài này không biết luật của site; khi chúng nói khác `site-copy`, `site-design` hoặc [AGENTS.md](../AGENTS.md) thì bên kia thắng.
+
+| Việc | Bài hướng dẫn | File kèm theo |
+|---|---|---|
+| Soát kỹ thuật giao diện: accessibility, focus, vùng chạm, ảnh, hiệu năng | [web-interface-guidelines](playbook/web-interface-guidelines/SKILL.md) | `GUIDELINES.md` |
+| Biên tập bản tiếng Anh theo bảy lượt soát | [copy-editing](playbook/copy-editing/SKILL.md) | Thư mục `references/` |
+| Gỡ các mẫu câu chữ nghe như máy viết khỏi bản tiếng Anh | [humanizer](playbook/humanizer/SKILL.md) | |
+
+## 4. Chuyển động
 
 Con số (thời lượng, đường cong, khoảng trễ) luôn lấy từ bảng "Chuyển động" của [AGENTS.md](../AGENTS.md), không lấy từ các bài này.
 
@@ -50,7 +60,7 @@ Con số (thời lượng, đường cong, khoảng trễ) luôn lấy từ bả
 
 ## Lưu ý khi đọc bài chép từ repo ngoài
 
-Tám bài ở mục 2 và 3 được chép từ repo công khai (nguồn, commit, giấy phép: [SOURCES.md](playbook/SOURCES.md)). Vì giữ gần nguyên bản nên:
+Mười một bài ở mục 2, 3 và 4 được chép từ repo công khai (nguồn, commit, giấy phép: [SOURCES.md](playbook/SOURCES.md)). Vì giữ gần nguyên bản nên:
 
 - Bài nhắc tới React, Motion, GSAP, Tailwind, Lottie hay thư viện khác: lấy nguyên tắc, viết lại bằng CSS và JS thuần.
 - Bài nhắc tới một bài không có trong danh sách trên: bỏ qua lời nhắc đó.

@@ -112,14 +112,16 @@ Hai bài này chạy trong các giới hạn sau.
 
 ## Chọn skill
 
-Bộ hướng dẫn có 12 bài. Bốn bài viết riêng cho dự án, tám bài chép từ repo ngoài.
+Bộ hướng dẫn có 15 bài. Bốn bài viết riêng cho dự án, mười một bài chép từ repo ngoài.
 
 | Việc | Bài |
 | --- | --- |
 | Dựng UX khi đầu vào chưa đủ (bài toán, người dùng, luồng, bố cục, trạng thái) | `ux-from-brief` |
 | Viết hoặc làm lại một case study | `case-study-writing` |
 | Viết, sửa, dịch bất kỳ chữ nào hiện ra trang | `site-copy` |
+| Biên tập và soát bản tiếng Anh sau khi viết | `copy-editing`, rồi `humanizer`; luật của `site-copy` thắng |
 | Thiết kế hoặc soát phần nhìn của một khối, một trang, một sơ đồ | `site-design` |
+| Soát kỹ thuật: accessibility, focus, vùng chạm, ảnh, hiệu năng | `web-interface-guidelines` |
 | Định hướng thẩm mỹ cho khối hoặc trang mới | `frontend-design` |
 | Tìm chỗ nên có chuyển động | `find-animation-opportunities` |
 | Viết một chuyển động | `animate`; nhiều phần tử cùng chạy thì `choreograph` |
@@ -132,14 +134,18 @@ nhìn (`site-design`), rồi chuyển động.
 
 ## Cách đọc skill chép từ repo ngoài
 
-Tám bài chép ngoài (`frontend-design` và bảy bài chuyển động) được giữ gần nguyên bản để cập nhật bằng
-cách chép đè. Vì vậy:
+Mười một bài chép ngoài (`frontend-design`, `web-interface-guidelines`, `copy-editing`, `humanizer` và bảy
+bài chuyển động) được giữ gần nguyên bản để cập nhật bằng cách chép đè. Vì vậy:
 
 - Bài nhắc tới React, Motion, GSAP, Tailwind, Lottie hay thư viện khác: lấy nguyên tắc, viết lại bằng
   CSS và JS thuần.
 - Bài nhắc tới một bài không có trong `ai/playbook/` (ví dụ `pick-ui-library`, `remove-animations`):
   bỏ qua lời nhắc đó, không tự cài thêm.
 - Con số về chuyển động trong các bài này không dùng; dùng bảng "Chuyển động" ở trên.
+- `copy-editing` và `humanizer` chỉ dùng cho bản tiếng Anh, và chỉ sau khi đã viết theo `site-copy`.
+  `copy-editing` viết cho trang marketing: bỏ phần chấm điểm thuyết phục, CTA bán hàng và các bài nó
+  trỏ tới (`copywriting`, `cro`…); không tạo file `.agents/product-marketing.md` mà nó nhắc.
+- `web-interface-guidelines` viết theo React: áp dụng ý của luật cho HTML và JS thuần.
 - `motion-design` gợi ý kết nối Creator MCP để xuất file: chỉ nêu khi người dùng yêu cầu file
   MP4, GIF hay Lottie.
 - Sửa nội dung một bài chép ngoài thì ghi lại ở `ai/playbook/SOURCES.md`, nếu không lần cập nhật sau

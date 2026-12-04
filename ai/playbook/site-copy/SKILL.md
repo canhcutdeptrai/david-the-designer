@@ -62,6 +62,18 @@ Cách làm:
 
 Thêm khoá vào `ui.en` thì thêm luôn vào `ui.vi`. Tên riêng dùng chung cho hai ngôn ngữ thì viết chuỗi thường, không cần `{ en, vi }`. Trong chuỗi JS, dấu `'` viết thành `\'`.
 
+## Soát bản tiếng Anh
+
+Hai bài chép ngoài dùng cho bản EN, sau khi đã viết xong theo các mục trên:
+
+- `../copy-editing/SKILL.md`: quy trình biên tập bảy lượt (rõ nghĩa, giọng, cụ thể…). Bỏ qua phần chấm
+  điểm theo mục tiêu bán hàng và phần về trang marketing.
+- `../humanizer/SKILL.md`: các mẫu câu chữ nghe như máy viết và cách sửa.
+
+Hai bài này không biết luật của site. Khi chúng nói khác bài này (đại từ, kiểu viết hoa, chính tả
+kiểu Anh, độ dài), bài này thắng. Sửa bản EN xong thì cân lại độ dài với bản VI. Bản VI không có bài
+tương ứng: đọc to và sửa theo mục "Giọng văn".
+
 ## Soát trước khi giao
 
 - Không còn đại từ chỉ người viết, không còn tính từ khen chung chung.
